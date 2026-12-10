@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -16,6 +18,18 @@ val admobBannerId = providers.gradleProperty("ADMOB_BANNER_ID")
 val admobTestDeviceIds = providers.gradleProperty("ADMOB_TEST_DEVICE_IDS")
     .orElse("")
     .get()
+val uploadSigningPropertiesFile = rootProject.file("keystore.properties")
+val uploadSigningProperties = Properties().apply {
+    if (uploadSigningPropertiesFile.isFile) {
+        uploadSigningPropertiesFile.inputStream().use { load(it) }
+    }
+}
+val uploadKeystoreFile = uploadSigningProperties.getProperty("storeFile")
+    ?.let { rootProject.file(it) }
+val uploadStorePassword = uploadSigningProperties.getProperty("storePassword")
+val uploadKeyAlias = uploadSigningProperties.getProperty("keyAlias")
+val uploadKeyPassword = uploadSigningProperties.getProperty("keyPassword")
+val uploadStoreType = uploadSigningProperties.getProperty("storeType") ?: "JKS"
 
 android {
     namespace = "fitness.gymfreak.app"
@@ -32,12 +46,22 @@ android {
         buildConfigField("String", "ADMOB_TEST_DEVICE_IDS", "\"$admobTestDeviceIds\"")
     }
 
+    signingConfigs {
+        create("upload") {
+            storeFile = uploadKeystoreFile
+            storePassword = uploadStorePassword
+            keyAlias = uploadKeyAlias
+            keyPassword = uploadKeyPassword
+            storeType = uploadStoreType
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("upload")
         }
     }
     compileOptions {

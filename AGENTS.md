@@ -5,7 +5,8 @@ Android app (Kotlin, Jetpack Compose, Material 3, Room). See README.md for archi
 ## Commands (run from repo root, Git Bash on Windows)
 
 - Debug build: `./gradlew :app:assembleDebug` -> `app/build/outputs/apk/debug/app-debug.apk`
-- Release build (R8 minified, debug-signed): `./gradlew :app:assembleRelease`
+- Release APK (R8 minified, upload-key signed): `./gradlew :app:assembleRelease`
+- Release App Bundle for Play: `./gradlew :app:bundleRelease` -> `app/build/outputs/bundle/release/app-release.aab`
 - Unit tests: `./gradlew :app:testDebugUnitTest`
 - Install on device: `./gradlew :app:installDebug` (or `adb install -r app/build/outputs/apk/debug/app-debug.apk`)
 - Regenerate bundled exercise library: `python tools/build_exercise_library.py` (needs ffmpeg + internet)
@@ -31,7 +32,7 @@ Verification before finishing a change: `./gradlew :app:testDebugUnitTest :app:a
 - Prefix device paths with `MSYS_NO_PATHCONV=1` (otherwise `/sdcard/...` is rewritten to a Windows path).
 - Find tap targets with `adb shell uiautomator dump /sdcard/ui.xml` and read node `bounds`; don't guess from scaled screenshots.
 - App-private files: `adb shell run-as fitness.gymfreak.app ls files/images`.
-- Release and debug builds are both signed with the debug key, so they can be installed over each other without losing data.
+- Release signing reads the upload key from root `keystore.properties`; never commit that file or the keystore, and keep secure backups. Debug and release builds use different signing keys and cannot update each other directly.
 
 ## Target design: Feel Strong prototype
 
