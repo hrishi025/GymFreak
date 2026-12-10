@@ -1,6 +1,7 @@
 package com.gymfreak.app.ui.settings
 
 import android.Manifest
+import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -68,6 +69,8 @@ import com.gymfreak.app.ui.plan.switchColors
 import com.gymfreak.app.ui.stateIn
 import com.gymfreak.app.ui.theme.Brand
 import kotlinx.coroutines.launch
+
+private const val PRIVACY_POLICY_URL = "https://hrishi025.github.io/GymFreak/privacy-policy/"
 
 class SettingsViewModel(private val c: AppContainer) : ViewModel() {
     val settings = c.settings.settings.stateIn(this, AppSettings())
@@ -216,6 +219,9 @@ fun SettingsScreen(onBack: () -> Unit, openHealth: () -> Unit, openProfile: () -
                 val activity = androidx.activity.compose.LocalActivity.current
                 if (activity != null && com.gymfreak.app.ads.Ads.privacyOptionsRequired(context)) {
                     ActionRow("🛡️", "Ad privacy", "Change your ad consent choices", Brand.violet) { com.gymfreak.app.ads.Ads.showPrivacyOptions(activity) }
+                }
+                ActionRow("📄", "Privacy policy", "How GymFreak handles profile, workout, health and ad data", Brand.violet) {
+                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_POLICY_URL)))
                 }
                 ActionRow("📤", "Export backup", "Plans, exercises, photos & history in one .zip", Brand.ember) {
                     exportLauncher.launch("gymfreak-backup-${ProgramCalendar.format(ProgramCalendar.todayEpochDay(), "yyyy-MM-dd")}.zip")

@@ -255,7 +255,7 @@ fun OnboardingScreen(exercises: Map<String, com.gymfreak.app.data.db.ExerciseEnt
                     Step.Name -> NamePage(name, { name = it.take(40) }, onDone = { if (name.isNotBlank()) next() })
                     Step.Age -> NumberPage(
                         eyebrow = "About you", title = "How old\nare you?", photo = "jump_rope", shape = ArchShape, sticker = "🎂 Age",
-                        stickerColor = Pop.Pink, value = age.toFloat(), range = 13f..90f, step = 1f, unit = "years",
+                        stickerColor = Pop.Pink, value = age.toFloat(), range = 10f..90f, step = 1f, unit = "years",
                         hint = "Shown on your profile. Stays on this phone.", format = { it.roundToInt().toString() },
                     ) { age = it.roundToInt() }
                     Step.Height -> NumberPage(

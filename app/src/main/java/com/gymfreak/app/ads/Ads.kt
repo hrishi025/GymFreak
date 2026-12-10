@@ -2,8 +2,10 @@ package com.gymfreak.app.ads
 
 import android.app.Activity
 import android.content.Context
+import com.google.android.gms.ads.AgeRestrictedTreatment
 import com.google.android.gms.ads.MobileAds
 import com.google.android.gms.ads.RequestConfiguration
+import com.gymfreak.app.data.repo.Profile
 import fitness.gymfreak.app.BuildConfig
 import com.google.android.ump.ConsentInformation
 import com.google.android.ump.ConsentRequestParameters
@@ -25,12 +27,29 @@ object Ads {
     /** True once the SDK is initialized and ads may be requested. */
     val ready: StateFlow<Boolean> = _ready.asStateFlow()
 
-    fun start(activity: Activity) {
+    fun start(activity: Activity, profile: Profile) {
+        val age = profile.age
+        val under18 = age == null || age < 18
+        val ageTreatment = when {
+            age == null || age < 13 -> AgeRestrictedTreatment.CHILD
+            age < 18 -> AgeRestrictedTreatment.TEEN
+            else -> AgeRestrictedTreatment.UNSPECIFIED
+        }
+        val testDevices = BuildConfig.ADMOB_TEST_DEVICE_IDS.split(',').map { it.trim() }.filter { it.isNotEmpty() }
+        val requestConfiguration = RequestConfiguration.Builder()
+            .setAgeRestrictedTreatment(ageTreatment)
+            .apply { if (under18) setMaxAdContentRating(RequestConfiguration.MAX_AD_CONTENT_RATING_G) }
+            .apply { if (testDevices.isNotEmpty()) setTestDeviceIds(testDevices) }
+            .build()
+        MobileAds.setRequestConfiguration(requestConfiguration)
+
         if (!consentRequested.compareAndSet(false, true)) return
         val consent = UserMessagingPlatform.getConsentInformation(activity)
         consent.requestConsentInfoUpdate(
             activity,
-            ConsentRequestParameters.Builder().build(),
+            ConsentRequestParameters.Builder()
+                .setTagForUnderAgeOfConsent(under18)
+                .build(),
             {
                 UserMessagingPlatform.loadAndShowConsentFormIfRequired(activity) {
                     if (consent.canRequestAds()) initialize(activity.applicationContext)
@@ -44,10 +63,6 @@ object Ads {
 
     private fun initialize(context: Context) {
         if (!initialized.compareAndSet(false, true)) return
-        val testDevices = BuildConfig.ADMOB_TEST_DEVICE_IDS.split(',').map { it.trim() }.filter { it.isNotEmpty() }
-        if (testDevices.isNotEmpty()) {
-            MobileAds.setRequestConfiguration(RequestConfiguration.Builder().setTestDeviceIds(testDevices).build())
-        }
         MobileAds.initialize(context) { _ready.value = true }
     }
 

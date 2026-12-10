@@ -52,8 +52,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.rounded.Add
 import com.gymfreak.app.domain.ProgramCalendar
 import com.gymfreak.app.data.db.SessionKind
+import com.gymfreak.app.data.repo.Profile
 import com.gymfreak.app.ui.components.success
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -123,6 +125,7 @@ private fun isTabSwitch(from: androidx.navigation.NavDestination, to: androidx.n
 class ShellViewModel(private val c: com.gymfreak.app.AppContainer) : androidx.lifecycle.ViewModel() {
     val active = c.sessions.observeActive().stateIn(this, null)
     val tier = c.premium.tier.stateIn(this, null)
+    val profile = c.profile.profile.map<Profile, Profile?> { it }.stateIn(this, null)
 }
 
 @Composable
@@ -136,11 +139,15 @@ fun AppRoot() {
     val showDock = !isPicker && tabs.any { tab -> destination?.hasRoute(tab.type) == true }
     val active by shell.active.collectAsStateWithLifecycle()
     val loadedTier by shell.tier.collectAsStateWithLifecycle()
+    val profile by shell.profile.collectAsStateWithLifecycle()
     val tier = loadedTier ?: com.gymfreak.app.data.premium.Tier.BASIC
     val activity = androidx.activity.compose.LocalActivity.current
-    // Ads (and the consent prompt) only start once we know the user is on Basic.
-    LaunchedEffect(loadedTier) {
-        if (loadedTier == com.gymfreak.app.data.premium.Tier.BASIC && activity != null) com.gymfreak.app.ads.Ads.start(activity)
+    // Unknown age receives child ad treatment; wait for the local profile before the first request.
+    LaunchedEffect(loadedTier, profile) {
+        val userProfile = profile
+        if (loadedTier == com.gymfreak.app.data.premium.Tier.BASIC && activity != null && userProfile != null) {
+            com.gymfreak.app.ads.Ads.start(activity, userProfile)
+        }
     }
     val openPremium = remember(nav) { { nav.navigate(PremiumRoute) { launchSingleTop = true } } }
     // Health & watch sync is a Premium feature; Basic users land on the Premium screen instead.
