@@ -1,0 +1,125 @@
+# GymFreak
+
+Offline-first Android gym companion. Build an editable weekly plan, log workouts quickly while training,
+adapt to a busy gym, and track progress. Workout, health and reward data stays on the phone.
+
+## Features (v1)
+
+- **Weekly plan editor**: 7 days per plan with a title, notes and a rest-day toggle. Add, reorder and remove
+  exercises. Each exercise has per-set targets (`3 × 12`, pyramids like `15 / 12 / 10`, or timed sets),
+  an optional target weight, a rest timer, an "each side" flag and notes.
+- **Multiple plans + templates**: ships with the *6 Week Foundation* program. You can create blank plans,
+  duplicate a plan, switch between plans, set the program length and restart the program.
+- **Exercise library**: 74 bundled exercises with real start/end photos (shown as a looping animation) and
+  step-by-step instructions. You can add custom exercises, attach your own photo, and edit or hide any exercise.
+- **Workout logging**: start today's workout and the weights are pre-filled from your last session.
+  Ticking a set starts the rest timer (vibrates at the end). Timed sets (plank, cardio) have their own countdown.
+  You can add exercises or sets mid-workout, and the screen stays on.
+- **Progress**: a weeks × days program grid (done / planned / missed), stats, a weekly volume chart, history,
+  and per-exercise charts with personal bests.
+- **Backup**: export or restore a single `.zip` file (database + your photos). There is no account and no cloud,
+  and Android cloud backup is disabled.
+
+## New in v1.1
+
+- **Animated guides + form coaching**: ExerciseDB GIFs (69/74 exercises, cached offline after first view) plus a
+  hand-written guide per exercise: posture checkpoints, common mistakes, breathing and alternative postures.
+- **Watch sync**: Android Health Connect (read steps, calories, heart rate, watch workouts; write GymFreak workouts)
+  and Apple Health `export.zip` import for Apple Watch users. Heart rate / kcal are matched to each session.
+- **Activity rings**, a **workout summary** with confetti, PRs and badges, an 18-badge **trophy cabinet**, haptics.
+- **Sandow UI** (Figma kit) look: light/dark/system theme, Work Sans, orange `#F97316`, centre "+" quick-start (replaced by the Feel Strong redesign).
+
+## New in v1.2
+
+- **Gym-floor Today screen**: today's resolved workout, check-in, points, weekly target and streak, extra-workout entry,
+  and a date-specific swap that leaves the saved plan intact (today only or trade days this week).
+- **Focused session logging**: previous-set performance, weight/reps/time steppers, copy-forward, automatic rest,
+  pause/adjust/skip controls, background rest alerts, and an optional keep-screen-on setting.
+- **Inline exercise actions**: quick how-to, ranked replacements, add-by-muscle, skip, repeat, and a clearly separated
+  extra-muscle section. The exercise library and plan templates remain reusable.
+- **Workout recap**: session rewards with a points breakdown, trained muscles, extra exercises, PRs and comparison
+  with the last workout of the same name. Check-in and weekly rewards remain visible on Today.
+- **Privacy-first rewards**: one manual or automatic check-in per day; points are ledger-backed and capped, and
+  weekly consistency (not daily streak pressure) sets the goal.
+
+See [`docs/FEATURE_SPEC.md`](docs/FEATURE_SPEC.md) for the audit, user journeys, edge cases, data rules, priorities,
+and the P0/P1 roadmap.
+
+## Design system
+
+"Feel Strong" look (see `workout_planner_app_prototype.html`): warm cream paper, deep maroon ink and bright sticker colours,
+with light and dark themes. Defined in `ui/theme/Theme.kt` (palette, accents, Barlow Condensed + Plus Jakarta Sans via
+Google downloadable fonts with Work Sans fallback) and `ui/components/Design.kt` + `ui/components/Organic.kt`:
+
+- `GlassCard` (paper card + warm border), `GradientButton` / `PillCta` (uppercase maroon pill), `GlassButton`, `PillChip`, `Tag`
+- `StickerPill` (tilted pills), `ScallopButton` / `GlassIconButton` (pink scalloped buttons), `ScallopThumb`,
+  `ScallopShape` / `CloverShape` / `ArchShape`, `Starburst`
+- Each `MuscleGroup` has an `emoji` and a sticker `color`
+- Bottom navigation (Today / Trainings / Plans / Stats) is a maroon pill dock in `AppRoot.kt`, with a resume-workout pill while a
+  session runs. Screens add `LocalDockPadding.current` to their bottom padding.
+
+## Tech stack
+
+| Concern | Choice |
+|---|---|
+| Language | Kotlin 2.4 |
+| UI | Jetpack Compose + Material 3 |
+| Navigation | Navigation Compose (type-safe `@Serializable` routes) |
+| Storage | Room (SQLite) with exported schemas for migrations |
+| Images | Coil 3 (bundled assets + private app files) |
+| Serialization | kotlinx.serialization (backup format, library JSON) |
+| Build | AGP 9.4 (built-in Kotlin), Gradle 9.8, version catalog |
+
+minSdk 26 (Android 8.0), compile 37, target 36.
+
+## Project structure
+
+```
+app/src/main/java/com/gymfreak/app/
+├── GymFreakApp.kt          Application + AppContainer (manual DI) + Haptics
+├── MainActivity.kt
+├── data/
+│   ├── db/                 Room entities, relations, DAOs, AppDatabase
+│   ├── repo/               Exercise / Plan / Session / Settings repositories
+│   ├── seed/               PlanTemplates (built-in programs) + Seeder (first-launch data)
+│   ├── backup/             BackupManager (zip export / import)
+│   └── ImageStore.kt       user photos -> app-private storage (downscaled)
+├── domain/                 ProgramCalendar (week maths) + formatting helpers
+└── ui/
+    ├── AppRoot.kt, Routes.kt, ViewModels.kt
+    ├── theme/  components/ (thumbs, animated guide, dialogs, charts)
+    ├── today/  plan/  library/  session/  progress/  settings/
+app/src/main/assets/exercises/   library.json + WebP guide images (generated)
+app/schemas/                     Room schema history (commit it!)
+tools/build_exercise_library.py  regenerates the bundled library
+```
+
+### Data model
+
+```
+Plan 1─* PlanDay (dayOfWeek 1..7) 1─* PlanExercise ─1 Exercise
+Session 1─* SetLog (set snapshots retain history; origin/skipped/replacement metadata support in-session edits)
+CheckIn + PointsLedger (idempotent daily/session rewards) · ScheduleOverride (date-specific swaps) · Setting (key/value)
+```
+
+`PlanExercise.targets` holds one entry per set: reps, or seconds for `TrackingType.DURATION`.
+
+## Extending
+
+- **New built-in exercise**: add a row to `CATALOG` in `tools/build_exercise_library.py`, run
+  `python tools/build_exercise_library.py` (needs `ffmpeg`), and bump `LIBRARY_VERSION` in the script if you
+  want existing installs to receive it (the Seeder only inserts missing ids and never overwrites user edits).
+- **New program template**: add a `PlanTemplate` to `PlanTemplates.all`. It then appears in the "New plan" dialog.
+- **Schema change**: bump `AppDatabase.version` and add an `AutoMigration`/`Migration`. Room exports the schema
+  JSON to `app/schemas/`.
+
+## Roadmap ideas
+
+Body-weight & measurements log, progress photos, supersets/circuits, plate calculator, lb units,
+home-screen widget, scheduled workout reminders, favorites, more program templates, localization.
+
+## Credits
+
+Exercise images and instructions: [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (The Unlicense, public domain).
+Exercise animations: [ExerciseDB V1 by AscendAPI](https://oss.exercisedb.dev) (free tier: non-commercial use, attribution required).
+Fonts: Work Sans (SIL OFL). Visual style inspired by the sandow UI Kit (strangehelix).

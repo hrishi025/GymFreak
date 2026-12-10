@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f3f3f4" />
+    <meta name="description" content="A calmer, clearer way to plan workouts and keep your progress moving." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>GymFreak — Train with intent</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#today" data-route="home" aria-label="GymFreak home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M5 11v10M9 8v16M23 8v16M27 11v10M9 16h14" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-name">GYM<span>FREAK</span></span>
+        </a>
+
+        <p class="sidebar-label">TRAINING HUB</p>
+        <nav class="side-nav" aria-label="Primary">
+          <button class="nav-item is-active" type="button" data-route="home" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 10 8-6 8 6v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z" /></svg>
+            <span>Today</span>
+          </button>
+          <button class="nav-item" type="button" data-route="plan">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M8 3v4m8-4v4M4 10h16M8 14h3m-3 3h5" /></svg>
+            <span>My plan</span>
+          </button>
+          <button class="nav-item" type="button" data-route="library">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z" /><path d="M4 5.5v13M8 7h8m-8 4h8" /></svg>
+            <span>Exercise library</span>
+          </button>
+          <button class="nav-item" type="button" data-route="progress">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h17" /><path d="m7 15 4-4 3 2 5-6" /><path d="M16 7h3v3" /></svg>
+            <span>Progress</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+            <span class="theme-toggle-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M20.1 15.2A8.4 8.4 0 0 1 8.8 3.9 8.5 8.5 0 1 0 20.1 15.2Z" /></svg>
+            </span>
+            <span class="theme-toggle-copy">Dark appearance</span>
+            <span class="switch-track" aria-hidden="true"><span></span></span>
+          </button>
+          <div class="profile-card">
+            <span class="avatar avatar-large" aria-hidden="true">AM</span>
+            <span class="profile-copy"><strong>Alex Morgan</strong><small>6-week foundation</small></span>
+            <svg class="profile-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+          </div>
+        </div>
+      </aside>
+
+      <div class="app-content">
+        <header class="mobile-topbar">
+          <a class="brand" href="#today" data-route="home" aria-label="GymFreak home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M5 11v10M9 8v16M23 8v16M27 11v10M9 16h14" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="brand-name">GYM<span>FREAK</span></span>
+          </a>
+          <div class="mobile-actions">
+            <button class="icon-button" id="theme-toggle-mobile" type="button" aria-label="Switch to dark mode">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.1 15.2A8.4 8.4 0 0 1 8.8 3.9 8.5 8.5 0 1 0 20.1 15.2Z" /></svg>
+            </button>
+            <span class="avatar" aria-label="Alex Morgan">AM</span>
+          </div>
+        </header>
+
+        <main class="main-content" id="main-content">
+          <section class="screen is-active" id="screen-home" data-screen-panel="home" aria-labelledby="home-title">
+            <div class="home-intro">
+              <p class="eyebrow" id="today-date">WEDNESDAY, DECEMBER 9</p>
+              <div class="home-intro-row">
+                <div>
+                  <h1 id="home-title">Good morning,<br /><span>Alex.</span></h1>
+                  <p class="home-subtitle">Small steps. Stronger every week.</p>
+                </div>
+                <div class="streak-badge" aria-label="Current streak: 4 days">
+                  <span class="streak-flame" aria-hidden="true">✦</span>
+                  <span><strong id="streak-value">4</strong><small>day streak</small></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="dashboard-grid">
+              <div class="dashboard-main">
+                <article class="workout-hero" id="workout-hero" aria-labelledby="hero-title">
+                  <img class="hero-image" id="hero-image" src="./assets/exercises/bent_over_barbell_row_0.webp" alt="Athlete performing a bent-over barbell row" />
+                  <div class="hero-shade"></div>
+                  <div class="hero-meta">
+                    <span class="hero-label"><span class="status-dot"></span><span id="hero-label">TODAY'S SESSION</span></span>
+                    <span class="hero-duration" id="hero-duration">45 MIN</span>
+                  </div>
+                  <div class="hero-copy">
+                    <p class="hero-kicker" id="hero-kicker">WEEK 03 · DAY 03</p>
+                    <h2 id="hero-title">Pull &amp; posture</h2>
+                    <p class="hero-description" id="hero-description">Back, biceps &amp; rear delts<br />5 exercises · 16 working sets</p>
+                    <button class="button-primary" id="start-workout" type="button">
+                      <span id="start-workout-label">Start workout</span>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" /></svg>
+                    </button>
+                  </div>
+                  <span class="hero-orbit hero-orbit-one" aria-hidden="true"></span>
+                  <span class="hero-orbit hero-orbit-two" aria-hidden="true"></span>
+                </article>
+
+                <section class="panel week-panel" aria-labelledby="week-title">
+                  <div class="section-heading">
+                    <div>
+                      <p class="eyebrow">YOUR RHYTHM</p>
+                      <h2 id="week-title">This week</h2>
+                    </div>
+                    <button class="text-button" type="button" data-route="plan">View plan <span aria-hidden="true">→</span></button>
+                  </div>
+                  <div class="week-strip" id="week-strip" aria-label="Workout schedule for this week"></div>
+                </section>
+
+                <section class="panel next-panel" aria-labelledby="next-title">
+                  <div class="section-heading">
+                    <div>
+                      <p class="eyebrow">UP NEXT</p>
+                      <h2 id="next-title">Today's exercises</h2>
+                    </div>
+                    <div class="exercise-heading-actions">
+                      <button class="text-button" type="button" data-open-extra>Extra workout <span aria-hidden="true">+</span></button>
+                      <span class="count-pill" id="exercise-count">5 moves</span>
+                    </div>
+                  </div>
+                  <div class="exercise-preview-list" id="exercise-preview-list"></div>
+                </section>
+              </div>
+
+              <aside class="dashboard-side" aria-label="Your training overview">
+                <article class="panel week-progress-card">
+                  <div class="section-heading compact-heading">
+                    <div>
+                      <p class="eyebrow">CONSISTENCY</p>
+                      <h2>One rep at a time.</h2>
+                    </div>
+                    <span class="sparkle-mark" aria-hidden="true">✳</span>
+                  </div>
+                  <div class="progress-stat-row">
+                    <div class="progress-ring" id="progress-ring" role="img" aria-label="One of four weekly workouts complete">
+                      <span class="progress-ring-inner"><strong id="sessions-complete">1</strong><small>of 4</small></span>
+                    </div>
+                    <div class="progress-stat-copy">
+                      <strong><span id="sessions-label">1 session</span><br />in the bank.</strong>
+                      <span id="sessions-support">Three more to hit your weekly goal.</span>
+                    </div>
+                  </div>
+                  <div class="progress-foot">
+                    <span>WEEKLY GOAL</span>
+                    <strong><span id="weekly-goal-value">25</span>%</strong>
+                  </div>
+                </article>
+
+                <article class="panel activity-panel">
+                  <div class="section-heading compact-heading">
+                    <div>
+                      <p class="eyebrow">LAST 7 DAYS</p>
+                      <h2>Training time</h2>
+                    </div>
+                    <span class="trend-chip"><span aria-hidden="true">↗</span> 12%</span>
+                  </div>
+                  <p class="activity-total"><strong id="weekly-minutes">164</strong><span>min</span><small>on the move</small></p>
+                  <div class="activity-chart" id="activity-chart" role="img" aria-label="Training time across the last seven days"></div>
+                  <div class="chart-caption"><span>7 days ago</span><span>Today</span></div>
+                </article>
+
+                <article class="panel extra-session-panel">
+                  <div class="section-heading compact-heading">
+                    <div>
+                      <p class="eyebrow">BEYOND THE PLAN</p>
+                      <h2>Move your way.</h2>
+                    </div>
+                    <span class="count-pill" id="extra-session-count">0 extra</span>
+                  </div>
+                  <p class="extra-session-summary" id="extra-session-summary">Log cardio or a bonus strength session without changing your active plan.</p>
+                  <div class="extra-session-recent" id="extra-session-recent"></div>
+                  <button class="button-secondary extra-session-action" type="button" data-open-extra>Log an extra workout <span aria-hidden="true">+</span></button>
+                </article>
+
+                <article class="coach-card">
+                  <span class="coach-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.4-6.4-1.4 1.4M7 17l-1.4 1.4m12.8 0L17 17M7 7 5.6 5.6" /><circle cx="12" cy="12" r="4" /></svg>
+                  </span>
+                  <div>
+                    <p class="eyebrow">A LITTLE REMINDER</p>
+                    <p class="coach-quote">Progress is built on the days you show up.</p>
+                  </div>
+                </article>
+              </aside>
+            </div>
+          </section>
+
+          <section class="screen" id="screen-plan" data-screen-panel="plan" aria-labelledby="plan-title" hidden>
+            <header class="screen-heading">
+              <div>
+                <p class="eyebrow">YOUR TRAINING, YOUR PACE</p>
+                <h1 id="plan-title">A plan that<br /><span>keeps you moving.</span></h1>
+              </div>
+              <p class="screen-lede">A little structure goes a long way. Here is your week, ready when you are.</p>
+            </header>
+            <article class="program-banner" id="active-plan-banner">
+              <div class="program-banner-copy">
+                <span class="program-chip"><span class="status-dot"></span><span id="active-plan-chip">ACTIVE PLAN</span></span>
+                <h2 id="active-plan-name">6-week foundation</h2>
+                <p id="active-plan-description">Build strength with a plan that grows with you.</p>
+              </div>
+              <div class="program-banner-progress">
+                <span><strong id="active-plan-training-days">4 TRAINING DAYS</strong><small id="active-plan-day-caption">this week</small></span>
+                <div class="progress-track"><span id="active-plan-progress-track" style="width: 0%"></span></div>
+                <small id="active-plan-summary">Make this week your own.</small>
+              </div>
+              <span class="program-mark" id="active-plan-mark" aria-hidden="true">04</span>
+            </article>
+            <section class="plan-manager" aria-labelledby="manager-heading">
+              <div class="plan-manager-heading">
+                <div>
+                  <p class="eyebrow">MAKE IT YOURS</p>
+                  <h2 id="manager-heading">Plans &amp; trainings</h2>
+                </div>
+                <span class="count-pill" id="manager-count">1 plan · 4 trainings</span>
+              </div>
+              <div class="plan-manager-tabs" role="tablist" aria-label="Manage plans and trainings">
+                <button class="manager-tab is-selected" id="plans-tab" type="button" role="tab" aria-selected="true" aria-controls="plans-panel" data-plan-view="plans">Weekly plans</button>
+                <button class="manager-tab" id="trainings-tab" type="button" role="tab" aria-selected="false" aria-controls="trainings-panel" data-plan-view="trainings">Trainings</button>
+              </div>
+              <section class="manager-panel" id="plans-panel" role="tabpanel" aria-labelledby="plans-tab" data-manager-panel="plans">
+                <div class="manager-panel-heading">
+                  <div>
+                    <h3>Your weekly plans</h3>
+                    <p>Choose a rhythm, assign training days, and switch plans whenever life changes.</p>
+                  </div>
+                  <button class="button-primary manager-create-button" type="button" data-create-plan>New plan <span aria-hidden="true">+</span></button>
+                </div>
+                <div class="manager-list" id="plan-list"></div>
+              </section>
+              <section class="manager-panel" id="trainings-panel" role="tabpanel" aria-labelledby="trainings-tab" data-manager-panel="trainings" hidden>
+                <div class="manager-panel-heading">
+                  <div>
+                    <h3>Your training library</h3>
+                    <p>Build reusable workouts from the movements in your exercise library.</p>
+                  </div>
+                  <button class="button-primary manager-create-button" type="button" data-create-training>New training <span aria-hidden="true">+</span></button>
+                </div>
+                <div class="manager-list" id="training-list"></div>
+              </section>
+            </section>
+            <div class="plan-toolbar">
+              <div>
+                <p class="eyebrow">THE WEEK AT A GLANCE</p>
+                <h2>Choose your next session</h2>
+              </div>
+              <span class="count-pill" id="active-week-count">4 training days</span>
+            </div>
+            <div class="plan-grid" id="plan-grid"></div>
+          </section>
+
+          <section class="screen" id="screen-library" data-screen-panel="library" aria-labelledby="library-title" hidden>
+            <header class="screen-heading">
+              <div>
+                <p class="eyebrow">MOVE WITH CONFIDENCE</p>
+                <h1 id="library-title">Your exercise<br /><span>field guide.</span></h1>
+              </div>
+              <p class="screen-lede">Browse the movements in your plan and keep good form close at hand.</p>
+            </header>
+            <div class="library-toolbar">
+              <label class="search-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></svg>
+                <span class="sr-only">Search exercises</span>
+                <input id="library-search" type="search" placeholder="Find a movement" autocomplete="off" />
+                <kbd>/</kbd>
+              </label>
+              <div class="filter-row" id="library-filters" aria-label="Filter exercises">
+                <button class="filter-chip is-selected" type="button" data-filter="All" aria-pressed="true">All moves</button>
+                <button class="filter-chip" type="button" data-filter="Chest" aria-pressed="false">Chest</button>
+                <button class="filter-chip" type="button" data-filter="Back" aria-pressed="false">Back</button>
+                <button class="filter-chip" type="button" data-filter="Legs" aria-pressed="false">Legs</button>
+                <button class="filter-chip" type="button" data-filter="Shoulders" aria-pressed="false">Shoulders</button>
+                <button class="filter-chip" type="button" data-filter="Core" aria-pressed="false">Core</button>
+              </div>
+            </div>
+            <div class="library-results-heading">
+              <p id="library-result-count" aria-live="polite">6 movements</p>
+              <span>FORM FIRST · ALWAYS</span>
+            </div>
+            <div class="library-grid" id="library-grid"></div>
+          </section>
+
+          <section class="screen" id="screen-progress" data-screen-panel="progress" aria-labelledby="progress-title" hidden>
+            <header class="screen-heading">
+              <div>
+                <p class="eyebrow">THE WORK IS WORKING</p>
+                <h1 id="progress-title">Look how far<br /><span>you've come.</span></h1>
+              </div>
+              <p class="screen-lede">Your effort adds up. Take a moment to see the strength you are building.</p>
+            </header>
+            <div class="progress-overview">
+              <article class="progress-feature">
+                <div class="progress-feature-top">
+                  <div>
+                    <p class="eyebrow">THIS TRAINING WEEK</p>
+                    <h2>Showing up<br />is the win.</h2>
+                  </div>
+                  <span class="feature-badge">WEEK 03</span>
+                </div>
+                <div class="feature-metrics">
+                  <div><strong id="progress-session-count">1</strong><span>sessions</span></div>
+                  <div><strong id="progress-minute-count">164</strong><span>active minutes</span></div>
+                  <div><strong>4</strong><span>day streak</span></div>
+                </div>
+                <div class="feature-track"><span id="progress-feature-track"></span></div>
+                <p id="progress-feature-caption">1 of 4 weekly sessions complete</p>
+              </article>
+              <article class="panel volume-panel">
+                <div class="section-heading compact-heading">
+                  <div>
+                    <p class="eyebrow">YOUR CONSISTENCY</p>
+                    <h2>Minutes in motion</h2>
+                  </div>
+                  <span class="range-pill">7 DAYS</span>
+                </div>
+                <p class="chart-total"><strong>164</strong><span>minutes</span><small class="trend-chip"><span aria-hidden="true">↗</span> 12%</small></p>
+                <div class="volume-chart" id="volume-chart" role="img" aria-label="Training minutes over the last seven days"></div>
+                <div class="chart-caption"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+              </article>
+            </div>
+            <div class="achievement-grid">
+              <article class="achievement-card achievement-orange">
+                <span class="achievement-symbol" aria-hidden="true">✦</span>
+                <div><p class="eyebrow">YOUR PERSONAL BEST</p><h2>Four days in a row.</h2><p>Consistency looks good on you.</p></div>
+                <span class="achievement-label">STREAK BUILDER</span>
+              </article>
+              <article class="achievement-card">
+                <span class="achievement-symbol achievement-symbol-dark" aria-hidden="true">↗</span>
+                <div><p class="eyebrow">NEXT MILESTONE</p><h2>Four workouts this week.</h2><p>Every session gets you closer.</p></div>
+                <span class="achievement-label">1 OF 4 DONE</span>
+              </article>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <nav class="mobile-dock" aria-label="Primary navigation">
+      <button class="dock-item is-active" type="button" data-route="home" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 10 8-6 8 6v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z" /></svg><span>Today</span>
+      </button>
+      <button class="dock-item" type="button" data-route="plan">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M8 3v4m8-4v4M4 10h16" /></svg><span>Plan</span>
+      </button>
+      <button class="dock-item dock-quick-start" type="button" data-action="quick-start" aria-label="Start a workout">
+        <span class="quick-start-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg></span><span>Train</span>
+      </button>
+      <button class="dock-item" type="button" data-route="library">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z" /><path d="M4 5.5v13M8 7h8" /></svg><span>Library</span>
+      </button>
+      <button class="dock-item" type="button" data-route="progress">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h17" /><path d="m7 15 4-4 3 2 5-6" /></svg><span>Stats</span>
+      </button>
+    </nav>
+
+    <dialog class="app-dialog session-dialog" id="session-dialog" aria-labelledby="session-title">
+      <div class="dialog-shell">
+        <header class="dialog-header">
+          <div>
+            <p class="eyebrow">IN THE MOMENT</p>
+            <h2 id="session-title">Today's workout</h2>
+          </div>
+          <button class="icon-button dialog-close" type="button" data-close-dialog aria-label="Close workout">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          </button>
+        </header>
+        <div class="session-summary">
+          <div class="session-progress-copy"><span id="session-progress-label">0 of 0 sets complete</span><span id="session-timer">00:00</span></div>
+          <div class="progress-track"><span id="session-progress-track"></span></div>
+        </div>
+        <div class="session-exercise-list" id="session-exercise-list"></div>
+        <footer class="dialog-footer">
+          <p><span class="status-dot"></span><span id="session-footnote">Your progress saves on this device.</span></p>
+          <button class="button-primary button-finish" id="finish-workout" type="button">Finish workout <span aria-hidden="true">→</span></button>
+        </footer>
+      </div>
+    </dialog>
+
+    <dialog class="app-dialog extra-workout-dialog" id="extra-workout-dialog" aria-labelledby="extra-dialog-title">
+      <div class="dialog-shell">
+        <header class="dialog-header">
+          <div>
+            <p class="eyebrow">BEYOND THE PLAN</p>
+            <h2 id="extra-dialog-title">Add an extra workout</h2>
+          </div>
+          <button class="icon-button dialog-close" type="button" data-close-dialog aria-label="Close extra workout picker">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          </button>
+        </header>
+        <p class="extra-dialog-lede">Track cardio or a bonus movement on its own. Your active plan stays untouched.</p>
+        <div class="extra-kind-tabs" role="tablist" aria-label="Extra workout type">
+          <button class="extra-kind-tab is-selected" type="button" role="tab" aria-selected="true" data-extra-kind="cardio">Cardio</button>
+          <button class="extra-kind-tab" type="button" role="tab" aria-selected="false" data-extra-kind="strength">Strength</button>
+        </div>
+        <div class="extra-picker-form" id="extra-picker-form"></div>
+        <footer class="extra-dialog-footer">
+          <p>It will be saved separately from today's planned workout.</p>
+          <div>
+            <button class="button-secondary" type="button" data-close-dialog>Cancel</button>
+            <button class="button-primary" id="extra-session-start" type="button">Start extra session <span aria-hidden="true">→</span></button>
+          </div>
+        </footer>
+      </div>
+    </dialog>
+
+    <dialog class="app-dialog exercise-dialog" id="exercise-dialog" aria-labelledby="exercise-dialog-title">
+      <div class="exercise-dialog-content">
+        <button class="icon-button dialog-close exercise-dialog-close" type="button" data-close-dialog aria-label="Close exercise details">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+        <img class="exercise-dialog-image" id="exercise-dialog-image" src="./assets/exercises/barbell_bench_press_0.webp" alt="" />
+        <div class="exercise-dialog-copy">
+          <p class="eyebrow" id="exercise-dialog-group">CHEST · BARBELL</p>
+          <h2 id="exercise-dialog-title">Barbell bench press</h2>
+          <p id="exercise-dialog-description">A controlled press for building upper-body strength.</p>
+          <div class="form-note">
+            <span class="form-note-mark" aria-hidden="true">✓</span>
+            <div><strong>Form cue</strong><p id="exercise-dialog-cue">Keep your shoulders set and lower the bar with control.</p></div>
+          </div>
+          <button class="button-primary" type="button" id="exercise-start">Add to today's workout <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="app-dialog manager-dialog" id="manager-dialog" aria-labelledby="manager-dialog-title">
+      <div class="manager-dialog-shell">
+        <header class="dialog-header manager-dialog-header">
+          <div>
+            <p class="eyebrow" id="manager-dialog-kicker">PLAN BUILDER</p>
+            <h2 id="manager-dialog-title">Edit plan</h2>
+          </div>
+          <button class="icon-button dialog-close" id="manager-dialog-close" type="button" aria-label="Close editor">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          </button>
+        </header>
+        <form class="manager-form" id="manager-form"></form>
+        <footer class="manager-dialog-footer">
+          <p id="manager-dialog-hint">Your changes save on this device.</p>
+          <div>
+            <button class="button-secondary" id="manager-cancel" type="button">Cancel</button>
+            <button class="button-primary" id="manager-save" type="submit" form="manager-form">Save changes</button>
+          </div>
+        </footer>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,557 @@
+package com.gymfreak.app.ui.plan
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.CalendarMonth
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.MoreHoriz
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonDefaults
+import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewModelScope
+import com.gymfreak.app.AppContainer
+import com.gymfreak.app.data.db.DayWithExercises
+import com.gymfreak.app.data.db.PlanEntity
+import com.gymfreak.app.data.db.TrainingEntity
+import com.gymfreak.app.data.db.TrainingWithExercises
+import com.gymfreak.app.data.seed.PlanTemplate
+import com.gymfreak.app.data.seed.PlanTemplates
+import com.gymfreak.app.domain.ProgramCalendar
+import com.gymfreak.app.domain.plural
+import com.gymfreak.app.ui.appViewModel
+import com.gymfreak.app.ui.components.ConfirmDialog
+import com.gymfreak.app.ui.components.EmojiBadge
+import com.gymfreak.app.ui.components.FormDialog
+import com.gymfreak.app.ui.components.GlassCard
+import com.gymfreak.app.ui.components.GlassIconButton
+import com.gymfreak.app.ui.components.GradientButton
+import com.gymfreak.app.ui.components.LocalDockPadding
+import com.gymfreak.app.ui.components.PillChip
+import com.gymfreak.app.ui.components.ScreenHeader
+import com.gymfreak.app.ui.components.Tag
+import com.gymfreak.app.ui.components.estimatedMinutes
+import com.gymfreak.app.ui.components.emoji
+import com.gymfreak.app.ui.components.glassFieldColors
+import com.gymfreak.app.ui.stateIn
+import com.gymfreak.app.ui.theme.Brand
+import com.gymfreak.app.ui.theme.Pop
+import com.gymfreak.app.ui.components.Glyph
+import com.gymfreak.app.ui.components.PillAction
+import com.gymfreak.app.ui.components.PillCta
+import com.gymfreak.app.ui.components.ScallopShape
+import com.gymfreak.app.ui.components.ScallopThumb
+import com.gymfreak.app.ui.components.StickerPill
+import com.gymfreak.app.ui.components.color
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import kotlinx.coroutines.launch
+
+private class PlanBuilderViewModel(private val c: AppContainer) : ViewModel() {
+    val plans = c.plans.observePlans().stateIn(this, emptyList())
+    val activePlan = c.plans.observeActivePlan().stateIn(this, null)
+    val days = c.plans.observeActiveDays().stateIn(this, emptyList())
+    val allDays = c.plans.observeAllDays().stateIn(this, emptyList())
+    val trainings = c.plans.observeTrainings().stateIn(this, emptyList())
+
+    fun activate(id: Long) = viewModelScope.launch { c.plans.setActive(id) }
+    fun assign(planId: Long, weekday: Int, trainingId: Long?) = viewModelScope.launch { c.plans.assign(planId, weekday, trainingId) }
+    fun createPlan(template: PlanTemplate, name: String) = viewModelScope.launch { c.plans.createFromTemplate(template, name) }
+    fun createTraining(name: String, onCreated: (Long) -> Unit) = viewModelScope.launch {
+        onCreated(c.plans.createTraining(name))
+    }
+    fun duplicateTraining(id: Long) = viewModelScope.launch { c.plans.duplicateTraining(id) }
+    fun deleteTraining(training: TrainingEntity) = viewModelScope.launch { c.plans.deleteTraining(training) }
+    fun duplicatePlan(plan: PlanEntity) = viewModelScope.launch { c.plans.duplicate(plan, "${plan.name} (copy)") }
+    fun updatePlan(plan: PlanEntity) = viewModelScope.launch { c.plans.updatePlan(plan) }
+    fun deletePlan(plan: PlanEntity) = viewModelScope.launch { c.plans.deletePlan(plan) }
+}
+
+/** Which bottom tab the builder is shown in. */
+enum class BuilderMode { Trainings, Plans }
+
+private enum class BuilderDialog { New, Details, DeletePlan }
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun PlanBuilderScreen(mode: BuilderMode, openTraining: (Long) -> Unit, openLibrary: () -> Unit) {
+    val vm = appViewModel { c, _ -> PlanBuilderViewModel(c) }
+    val plans by vm.plans.collectAsStateWithLifecycle()
+    val plan by vm.activePlan.collectAsStateWithLifecycle()
+    val days by vm.days.collectAsStateWithLifecycle()
+    val allDays by vm.allDays.collectAsStateWithLifecycle()
+    val trainings by vm.trainings.collectAsStateWithLifecycle()
+    val trainingById = remember(trainings) { trainings.associateBy { it.training.id } }
+    val daysByPlan = remember(allDays) { allDays.groupBy { it.planId } }
+    val inset = Modifier.padding(horizontal = 20.dp)
+
+    var assignWeekday by rememberSaveable { mutableIntStateOf(0) }
+    var dialog by rememberSaveable { mutableStateOf<BuilderDialog?>(null) }
+    var targetPlanId by rememberSaveable { mutableStateOf<Long?>(null) }
+    var creatingTraining by rememberSaveable { mutableStateOf(false) }
+    var deletingTraining by remember { mutableStateOf<TrainingEntity?>(null) }
+    var editingTrainingId by rememberSaveable { mutableStateOf<Long?>(null) }
+    val targetPlan = plans.firstOrNull { it.id == targetPlanId }
+
+    LazyColumn(
+        contentPadding = PaddingValues(bottom = LocalDockPadding.current + 18.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        item {
+            ScreenHeader(
+                title = if (mode == BuilderMode.Trainings) "My Trainings" else "Weekly Plans",
+                horizontalPadding = 20.dp,
+                actions = {
+                    if (mode == BuilderMode.Trainings) PillAction("+ New", { creatingTraining = true })
+                    else PillAction("+ New Plan", { dialog = BuilderDialog.New })
+                },
+            )
+        }
+
+        if (mode == BuilderMode.Trainings) {
+            item { LibraryShortcut(openLibrary, inset.fillMaxWidth()) }
+            if (trainings.isEmpty()) {
+                item { EmptyPlanNote("No trainings yet", "Create your first custom workout template above.", inset) }
+            } else {
+                items(trainings, key = { it.training.id }) { training ->
+                    TrainingLibraryCard(
+                        training = training,
+                        usedWeekdays = days.filter { it.day.trainingId == training.training.id }.map { it.day.dayOfWeek },
+                        onEdit = { openTraining(training.training.id) },
+                        onDuplicate = { vm.duplicateTraining(training.training.id) },
+                        onDelete = { deletingTraining = training.training },
+                        modifier = inset.fillMaxWidth(),
+                    )
+                }
+            }
+        } else {
+            if (plans.isEmpty()) {
+                item { EmptyPlanNote("No weekly plans yet", "Map your trainings to Monday–Sunday. Start blank or from a template.", inset) }
+            }
+            items(plans, key = { "plan_${it.id}" }) { candidate ->
+                PlanCard(
+                    plan = candidate,
+                    trainingDays = daysByPlan[candidate.id].orEmpty().filter { it.trainingId != null && trainingById.containsKey(it.trainingId) }.map { it.dayOfWeek }.toSet(),
+                    onActivate = { vm.activate(candidate.id) },
+                    onEdit = { targetPlanId = candidate.id; dialog = BuilderDialog.Details },
+                    onDuplicate = { vm.duplicatePlan(candidate) },
+                    onDelete = { targetPlanId = candidate.id; dialog = BuilderDialog.DeletePlan },
+                    modifier = inset.fillMaxWidth(),
+                )
+            }
+            if (plan != null) {
+                item {
+                    Text(
+                        "This Week · ${plan!!.name}", style = MaterialTheme.typography.headlineSmall,
+                        modifier = inset.fillMaxWidth().padding(top = 10.dp), maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                (1..7).forEach { weekday ->
+                    val day = days.firstOrNull { it.day.dayOfWeek == weekday }
+                    val training = day?.day?.trainingId?.let(trainingById::get)
+                    item(key = "weekday_$weekday") {
+                        WeekdayAssignmentCard(
+                            weekday = weekday,
+                            day = day,
+                            training = training,
+                            onAssign = { assignWeekday = weekday },
+                            onEdit = training?.let { ({ openTraining(it.training.id) }) },
+                            modifier = inset.fillMaxWidth(),
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    if (assignWeekday in 1..7 && plan != null) {
+        AssignTrainingSheet(
+            weekday = assignWeekday,
+            trainings = trainings,
+            selectedId = days.firstOrNull { it.day.dayOfWeek == assignWeekday }?.day?.trainingId,
+            onAssign = { id ->
+                vm.assign(plan!!.id, assignWeekday, id)
+                assignWeekday = 0
+            },
+            onCreate = {
+                assignWeekday = 0
+                creatingTraining = true
+            },
+            onDismiss = { assignWeekday = 0 },
+        )
+    }
+
+    when (dialog) {
+        BuilderDialog.New -> CreatePlanDialog(
+            onCreate = { template, name -> vm.createPlan(template, name); dialog = null },
+            onDismiss = { dialog = null },
+        )
+        BuilderDialog.Details -> targetPlan?.let { current ->
+            EditPlanDialog(current, onSave = { vm.updatePlan(it); dialog = null }, onDismiss = { dialog = null })
+        }
+        BuilderDialog.DeletePlan -> targetPlan?.let { current ->
+            ConfirmDialog(
+                "Delete ${current.name}?",
+                "The weekly assignments will be removed. Reusable trainings and workout history stay intact.",
+                "Delete",
+                onConfirm = { vm.deletePlan(current); dialog = null },
+                onDismiss = { dialog = null },
+            )
+        }
+        null -> Unit
+    }
+
+    if (creatingTraining) {
+        CreateTrainingDialog(
+            onCreate = { name ->
+                vm.createTraining(name) { id ->
+                    creatingTraining = false
+                    editingTrainingId = id
+                }
+            },
+            onDismiss = { creatingTraining = false },
+        )
+    }
+    deletingTraining?.let { training ->
+        ConfirmDialog(
+            "Delete ${training.name}?",
+            "It will be removed from assigned weekdays. Past workout history is not changed.",
+            "Delete",
+            onConfirm = { vm.deleteTraining(training); deletingTraining = null },
+            onDismiss = { deletingTraining = null },
+        )
+    }
+    editingTrainingId?.let { id ->
+        androidx.compose.runtime.LaunchedEffect(id) {
+            openTraining(id)
+            editingTrainingId = null
+        }
+    }
+}
+
+/** Small outlined pill ("Edit", "Copy") used on cards. */
+@Composable
+private fun CardPill(text: String, onClick: () -> Unit, danger: Boolean = false) {
+    Box(
+        Modifier.clip(CircleShape)
+            .background(if (danger) Pop.Pink.copy(alpha = 0.45f) else Brand.GlassStrong)
+            .border(1.dp, if (danger) Color.Transparent else Brand.Stroke, CircleShape)
+            .clickable(onClick = onClick).padding(horizontal = 11.dp, vertical = 6.dp),
+    ) { Text(text, style = MaterialTheme.typography.labelSmall, color = if (danger) Pop.Maroon else Brand.Text) }
+}
+
+@Composable
+private fun LibraryShortcut(onClick: () -> Unit, modifier: Modifier) {
+    Row(
+        modifier.clip(MaterialTheme.shapes.large).background(Pop.Teal).clickable(onClick = onClick).padding(16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(46.dp).clip(ScallopShape).background(Pop.Lime), contentAlignment = Alignment.Center) { Glyph("📚", 22.dp, tint = Pop.Maroon) }
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text("Exercise Library", style = MaterialTheme.typography.titleLarge, color = Pop.Cream)
+            Text("Browse moves, form guides & create your own", style = MaterialTheme.typography.bodySmall, color = Pop.Cream.copy(alpha = 0.8f))
+        }
+        Text("›", style = MaterialTheme.typography.titleLarge, color = Pop.Cream)
+    }
+}
+
+@Composable
+private fun PlanCard(
+    plan: PlanEntity,
+    trainingDays: Set<Int>,
+    onActivate: () -> Unit,
+    onEdit: () -> Unit,
+    onDuplicate: () -> Unit,
+    onDelete: () -> Unit,
+    modifier: Modifier,
+) {
+    GlassCard(modifier, border = SolidColor(if (plan.isActive) Brand.Text else Brand.Stroke), contentPadding = 16.dp) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
+                Text(plan.name.uppercase(), style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                if (plan.isActive) StickerPill("ACTIVE", Pop.Lime, Modifier.padding(start = 8.dp), tilt = 2f, style = MaterialTheme.typography.labelSmall, horizontal = 10.dp, vertical = 3.dp)
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                CardPill("Edit", onEdit)
+                CardPill("Copy", onDuplicate)
+                CardPill("✕", onDelete, danger = true)
+            }
+        }
+        Text(
+            "${plural(trainingDays.size, "training day")} · ${7 - trainingDays.size} rest · ${plan.totalWeeks} wk",
+            style = MaterialTheme.typography.bodySmall, color = Brand.TextDim, modifier = Modifier.padding(top = 2.dp),
+        )
+        Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            (1..7).forEach { d ->
+                val on = d in trainingDays
+                Box(
+                    Modifier.weight(1f).clip(RoundedCornerShape(9.dp)).background(if (on) Pop.Lime else Brand.GlassStrong).padding(vertical = 6.dp),
+                    contentAlignment = Alignment.Center,
+                ) { Text(ProgramCalendar.dayName(d).take(1), style = MaterialTheme.typography.labelSmall, color = if (on) Pop.Maroon else Brand.TextDim) }
+            }
+        }
+        if (!plan.isActive) PillCta("Set Active Plan", onActivate, Modifier.fillMaxWidth().padding(top = 12.dp))
+    }
+}
+
+@Composable
+private fun WeekdayAssignmentCard(
+    weekday: Int,
+    day: DayWithExercises?,
+    training: TrainingWithExercises?,
+    onAssign: () -> Unit,
+    onEdit: (() -> Unit)?,
+    modifier: Modifier = Modifier,
+) {
+    GlassCard(modifier, contentPadding = 12.dp, shape = MaterialTheme.shapes.medium) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            val cover = training?.sorted?.firstOrNull()?.exercise
+            if (training == null) {
+                Box(Modifier.size(44.dp).clip(ScallopShape).background(Pop.Lavender), contentAlignment = Alignment.Center) { Glyph("😴", 20.dp, tint = Color.White) }
+            } else ScallopThumb(cover, 44.dp)
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                Text(ProgramCalendar.dayName(weekday).uppercase(), style = MaterialTheme.typography.labelSmall, color = Brand.TextDim)
+                Text(training?.training?.name ?: "Rest day", style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    when {
+                        training != null -> "${plural(training.exercises.size, "exercise")} · ~${training.estimatedMinutes()} min"
+                        day?.day?.notes?.isNotBlank() == true -> day.day.notes
+                        else -> "No workout assigned"
+                    },
+                    style = MaterialTheme.typography.bodySmall, color = Brand.TextDim, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                )
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                if (onEdit != null) CardPill("Edit", onEdit)
+                CardPill(if (training == null) "Assign" else "Change", onAssign)
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun TrainingLibraryCard(
+    training: TrainingWithExercises,
+    usedWeekdays: List<Int>,
+    onEdit: () -> Unit,
+    onDuplicate: () -> Unit,
+    onDelete: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val groups = training.sorted.map { it.exercise.muscleGroup }.distinct()
+    GlassCard(modifier, onClick = onEdit, contentPadding = 16.dp) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            ScallopThumb(training.sorted.firstOrNull()?.exercise, 50.dp)
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text(training.training.name.uppercase(), style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    "${plural(groups.size, "group")} · ${plural(training.exercises.size, "exercise")} · ~${training.estimatedMinutes()} min",
+                    style = MaterialTheme.typography.bodySmall, color = Brand.TextDim, maxLines = 1,
+                )
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                CardPill("Edit", onEdit)
+                CardPill("Copy", onDuplicate)
+                CardPill("✕", onDelete, danger = true)
+            }
+        }
+        if (groups.isNotEmpty() || usedWeekdays.isNotEmpty()) {
+            FlowRow(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                groups.forEach { g ->
+                    StickerPill(g.label.uppercase(), g.color, style = MaterialTheme.typography.labelSmall, horizontal = 10.dp, vertical = 3.dp)
+                }
+                if (usedWeekdays.isNotEmpty()) StickerPill(
+                    usedWeekdays.sorted().joinToString(" · ") { ProgramCalendar.dayName(it).take(3) },
+                    Brand.GlassStrong, content = Brand.TextDim, style = MaterialTheme.typography.labelSmall, horizontal = 10.dp, vertical = 3.dp,
+                )
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun AssignTrainingSheet(
+    weekday: Int,
+    trainings: List<TrainingWithExercises>,
+    selectedId: Long?,
+    onAssign: (Long?) -> Unit,
+    onCreate: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+    ) {
+        Column(Modifier.padding(horizontal = 18.dp).navigationBarsPadding().padding(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text("Assign ${ProgramCalendar.dayName(weekday)}", style = MaterialTheme.typography.headlineSmall)
+            Text("Choose a saved training or keep this as a rest day.", style = MaterialTheme.typography.bodyMedium, color = Brand.TextDim)
+            LazyColumn(Modifier.height(440.dp), contentPadding = PaddingValues(vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                item {
+                    AssignmentOption(
+                        title = "Rest day",
+                        subtitle = "Leave this weekday open",
+                        selected = selectedId == null,
+                        onClick = { onAssign(null) },
+                    )
+                }
+                items(trainings, key = { it.training.id }) { training ->
+                    AssignmentOption(
+                        title = training.training.name,
+                        subtitle = "${plural(training.exercises.size, "exercise")} · ~${training.estimatedMinutes()} min",
+                        selected = selectedId == training.training.id,
+                        onClick = { onAssign(training.training.id) },
+                    )
+                }
+            }
+            GradientButton("Create a training", onCreate, Modifier.fillMaxWidth(), icon = Icons.Rounded.Add)
+        }
+    }
+}
+
+@Composable
+private fun AssignmentOption(title: String, subtitle: String, selected: Boolean, onClick: () -> Unit) {
+    GlassCard(Modifier.fillMaxWidth(), onClick = onClick, border = if (selected) Brand.ember else Brand.glassStroke, contentPadding = 12.dp) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            RadioButton(selected, onClick, colors = RadioButtonDefaults.colors(selectedColor = Brand.Ember))
+            Column(Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.titleSmall)
+                Text(subtitle, style = MaterialTheme.typography.bodySmall, color = Brand.TextDim)
+            }
+        }
+    }
+}
+
+@Composable
+private fun EmptyPlanNote(title: String, body: String, modifier: Modifier = Modifier) {
+    GlassCard(modifier.fillMaxWidth(), contentPadding = 24.dp) {
+        Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.align(Alignment.CenterHorizontally))
+        Text(body, style = MaterialTheme.typography.bodySmall, color = Brand.TextDim, modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 4.dp))
+    }
+}
+
+@Composable
+private fun CreatePlanDialog(onCreate: (PlanTemplate, String) -> Unit, onDismiss: () -> Unit) {
+    var selectedId by rememberSaveable { mutableStateOf(PlanTemplates.blank.id) }
+    var name by rememberSaveable { mutableStateOf("") }
+    val template = PlanTemplates.all.firstOrNull { it.id == selectedId } ?: PlanTemplates.blank
+    FormDialog(
+        title = "Create a plan",
+        confirmLabel = "Create plan",
+        confirmEnabled = name.isNotBlank(),
+        onConfirm = { onCreate(template, name.trim()) },
+        onDismiss = onDismiss,
+    ) {
+        androidx.compose.material3.OutlinedTextField(
+            value = name,
+            onValueChange = { name = it.take(40) },
+            label = { Text("Plan name") },
+            placeholder = { Text(template.name) },
+            singleLine = true,
+            colors = glassFieldColors(),
+            shape = MaterialTheme.shapes.medium,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Text("Start from", style = MaterialTheme.typography.labelLarge)
+        PlanTemplates.all.forEach { item ->
+            Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                RadioButton(item.id == selectedId, { selectedId = item.id }, colors = RadioButtonDefaults.colors(selectedColor = Brand.Ember))
+                Column {
+                    Text(item.name, style = MaterialTheme.typography.titleSmall)
+                    if (item.description.isNotBlank()) Text(item.description, style = MaterialTheme.typography.bodySmall, color = Brand.TextDim)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun EditPlanDialog(plan: PlanEntity, onSave: (PlanEntity) -> Unit, onDismiss: () -> Unit) {
+    var name by rememberSaveable(plan.id) { mutableStateOf(plan.name) }
+    var description by rememberSaveable(plan.id) { mutableStateOf(plan.description) }
+    var weeks by rememberSaveable(plan.id) { mutableIntStateOf(plan.totalWeeks) }
+    FormDialog(
+        title = "Plan details",
+        confirmEnabled = name.isNotBlank(),
+        onConfirm = { onSave(plan.copy(name = name.trim(), description = description.trim(), totalWeeks = weeks.coerceIn(1, 52))) },
+        onDismiss = onDismiss,
+    ) {
+        androidx.compose.material3.OutlinedTextField(name, { name = it.take(40) }, label = { Text("Plan name") }, singleLine = true, colors = glassFieldColors(), shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth())
+        androidx.compose.material3.OutlinedTextField(description, { description = it.take(200) }, label = { Text("Description") }, minLines = 2, colors = glassFieldColors(), shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth())
+        Text("Plan length", style = MaterialTheme.typography.labelLarge)
+        androidx.compose.foundation.layout.Row(verticalAlignment = Alignment.CenterVertically) {
+            androidx.compose.material3.TextButton(onClick = { weeks = (weeks - 1).coerceAtLeast(1) }) { Text("−") }
+            Text("$weeks weeks", style = MaterialTheme.typography.titleMedium)
+            androidx.compose.material3.TextButton(onClick = { weeks = (weeks + 1).coerceAtMost(52) }) { Text("+") }
+        }
+    }
+}
+
+@Composable
+private fun CreateTrainingDialog(onCreate: (String) -> Unit, onDismiss: () -> Unit) {
+    var name by rememberSaveable { mutableStateOf("") }
+    FormDialog(
+        title = "Create training",
+        confirmLabel = "Create training",
+        confirmEnabled = name.isNotBlank(),
+        onConfirm = { onCreate(name.trim()) },
+        onDismiss = onDismiss,
+    ) {
+        androidx.compose.material3.OutlinedTextField(
+            value = name,
+            onValueChange = { name = it.take(40) },
+            label = { Text("Training name") },
+            placeholder = { Text("e.g. Push, Pull, Legs") },
+            singleLine = true,
+            colors = glassFieldColors(),
+            shape = MaterialTheme.shapes.medium,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+}

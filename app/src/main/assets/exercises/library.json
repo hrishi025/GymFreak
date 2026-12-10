@@ -1,0 +1,4664 @@
+{
+ "version": 2,
+ "exercises": [
+  {
+   "id": "knee_push_up",
+   "name": "Knee Push-up",
+   "muscleGroup": "CHEST",
+   "trackingType": "REPS",
+   "equipment": "body only",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "shoulders",
+    "triceps"
+   ],
+   "instructions": [
+    "Start on hands and knees, hands slightly wider than shoulder-width.",
+    "Walk your hands forward so your body forms a straight line from knees to head.",
+    "Brace your core and lower your chest towards the floor by bending the elbows.",
+    "Push back up to full arm extension without letting the hips sag."
+   ],
+   "images": [
+    "exercises/img/knee_push_up_0.webp",
+    "exercises/img/knee_push_up_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/ZOuKWir.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Head",
+      "cue": "Neck long, eyes on the floor slightly ahead of your hands."
+     },
+     {
+      "area": "Back",
+      "cue": "One straight line from knees to head, no sagging hips."
+     },
+     {
+      "area": "Core",
+      "cue": "Squeeze glutes and brace abs as if bracing for a light punch."
+     },
+     {
+      "area": "Elbows",
+      "cue": "Tuck elbows about 45° from your body, not flared out to a T."
+     },
+     {
+      "area": "Hands",
+      "cue": "Under or just outside your shoulders, fingers spread."
+     }
+    ],
+    "mistakes": [
+     "Hips piking up or sagging toward the floor",
+     "Head dropping before the chest",
+     "Half reps that stop high above the floor"
+    ],
+    "breathing": "Inhale as you lower, exhale as you press away from the floor.",
+    "variations": [
+     {
+      "level": "easier",
+      "name": "Incline push-up",
+      "note": "Hands on a bench or wall to reduce the load.",
+      "exerciseId": null
+     },
+     {
+      "level": "harder",
+      "name": "Full push-up",
+      "note": "Come onto your toes once 3 × 12 knee push-ups feel easy.",
+      "exerciseId": "push_up"
+     },
+     {
+      "level": "alternative",
+      "name": "Chest press machine",
+      "note": "Same pattern with adjustable, guided resistance.",
+      "exerciseId": "chest_press_machine"
+     }
+    ]
+   }
+  },
+  {
+   "id": "push_up",
+   "name": "Push-up",
+   "muscleGroup": "CHEST",
+   "trackingType": "REPS",
+   "equipment": "body only",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "shoulders",
+    "triceps"
+   ],
+   "instructions": [
+    "Lie on the floor face down and place your hands about 36 inches apart while holding your torso up at arms length.",
+    "Next, lower yourself downward until your chest almost touches the floor as you inhale.",
+    "Now breathe out and press your upper body back up to the starting position while squeezing your chest.",
+    "After a brief pause at the top contracted position, you can begin to lower yourself downward again for as many repetitions as needed."
+   ],
+   "images": [
+    "exercises/img/push_up_0.webp",
+    "exercises/img/push_up_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/I4hDWkc.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Head",
+      "cue": "Neutral neck, chin slightly tucked."
+     },
+     {
+      "area": "Back",
+      "cue": "Rigid plank: heels, hips and shoulders in one line."
+     },
+     {
+      "area": "Core",
+      "cue": "Brace abs and squeeze glutes for the whole set."
+     },
+     {
+      "area": "Elbows",
+      "cue": "About 45° from the torso as you lower."
+     },
+     {
+      "area": "Range",
+      "cue": "Lower until the chest is a fist away from the floor."
+     }
+    ],
+    "mistakes": [
+     "Sagging lower back",
+     "Elbows flaring straight out",
+     "Neck craning forward"
+    ],
+    "breathing": "Inhale on the way down, exhale as you push up.",
+    "variations": [
+     {
+      "level": "easier",
+      "name": "Knee push-up",
+      "note": "Same body line from the knees.",
+      "exerciseId": "knee_push_up"
+     },
+     {
+      "level": "alternative",
+      "name": "Wide-hand push-up",
+      "note": "Hands wider to bias the chest.",
+      "exerciseId": null
+     },
+     {
+      "level": "alternative",
+      "name": "Close / diamond push-up",
+      "note": "Hands narrow to bias the triceps.",
+      "exerciseId": null
+     },
+     {
+      "level": "harder",
+      "name": "Feet-elevated push-up",
+      "note": "Feet on a bench for more upper-chest load.",
+      "exerciseId": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "dumbbell_bench_press",
+   "name": "Dumbbell Bench Press",
+   "muscleGroup": "CHEST",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "dumbbell",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "shoulders",
+    "triceps"
+   ],
+   "instructions": [
+    "Lie down on a flat bench with a dumbbell in each hand resting on top of your thighs. The palms of your hands will be facing each other.",
+    "Then, using your thighs to help raise the dumbbells up, lift the dumbbells one at a time so that you can hold them in front of you at shoulder width.",
+    "Once at shoulder width, rotate your wrists forward so that the palms of your hands are facing away from you. The dumbbells should be just to the sides of your chest, with your upper arm and forearm creating a 90 degree angle. Be sure to maintain full control of the dumbbells at all times. This will be your starting position.",
+    "Then, as you breathe out, use your chest to push the dumbbells up. Lock your arms at the top of the lift and squeeze your chest, hold for a second and then begin coming down slowly. Tip: Ideally, lowering the weight should take about twice as long as raising it.",
+    "Repeat the movement for the prescribed amount of repetitions of your training program."
+   ],
+   "images": [
+    "exercises/img/dumbbell_bench_press_0.webp",
+    "exercises/img/dumbbell_bench_press_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/SpYC0Kp.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Shoulders",
+      "cue": "Pull shoulder blades back and down into the bench, chest proud."
+     },
+     {
+      "area": "Back",
+      "cue": "Keep a small natural arch; glutes and upper back stay on the bench."
+     },
+     {
+      "area": "Feet",
+      "cue": "Plant feet flat on the floor, slightly wider than hips."
+     },
+     {
+      "area": "Wrists",
+      "cue": "Stack wrists over elbows; knuckles point to the ceiling."
+     },
+     {
+      "area": "Elbows",
+      "cue": "Lower with elbows ~45–60° from the torso, dumbbells to mid-chest level."
+     }
+    ],
+    "mistakes": [
+     "Bouncing dumbbells off the chest",
+     "Elbows flared at 90°, stressing the shoulders",
+     "Lifting hips off the bench to finish reps"
+    ],
+    "breathing": "Inhale and brace as you lower, exhale as you press up.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Neutral-grip press",
+      "note": "Palms facing each other; friendlier on the shoulders.",
+      "exerciseId": null
+     },
+     {
+      "level": "alternative",
+      "name": "Incline dumbbell press",
+      "note": "Bench at 30° to bias the upper chest.",
+      "exerciseId": "incline_dumbbell_press"
+     },
+     {
+      "level": "alternative",
+      "name": "Barbell bench press",
+      "note": "Heavier loading once technique is solid.",
+      "exerciseId": "barbell_bench_press"
+     },
+     {
+      "level": "easier",
+      "name": "Chest press machine",
+      "note": "Guided path while learning the movement.",
+      "exerciseId": "chest_press_machine"
+     }
+    ]
+   }
+  },
+  {
+   "id": "incline_dumbbell_press",
+   "name": "Incline Dumbbell Press",
+   "muscleGroup": "CHEST",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "dumbbell",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "shoulders",
+    "triceps"
+   ],
+   "instructions": [
+    "Lie back on an incline bench with a dumbbell in each hand atop your thighs. The palms of your hands will be facing each other.",
+    "Then, using your thighs to help push the dumbbells up, lift the dumbbells one at a time so that you can hold them at shoulder width.",
+    "Once you have the dumbbells raised to shoulder width, rotate your wrists forward so that the palms of your hands are facing away from you. This will be your starting position.",
+    "Be sure to keep full control of the dumbbells at all times. Then breathe out and push the dumbbells up with your chest.",
+    "Lock your arms at the top, hold for a second, and then start slowly lowering the weight. Tip Ideally, lowering the weights should take about twice as long as raising them.",
+    "Repeat the movement for the prescribed amount of repetitions.",
+    "When you are done, place the dumbbells back on your thighs and then on the floor. This is the safest manner to release the dumbbells."
+   ],
+   "images": [
+    "exercises/img/incline_dumbbell_press_0.webp",
+    "exercises/img/incline_dumbbell_press_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/B3Rxp6L.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Bench",
+      "cue": "Set the incline to about 30°; steeper shifts work to the shoulders."
+     },
+     {
+      "area": "Shoulders",
+      "cue": "Pull shoulder blades back and down into the bench, chest proud."
+     },
+     {
+      "area": "Back",
+      "cue": "Keep a small natural arch; glutes and upper back stay on the bench."
+     },
+     {
+      "area": "Feet",
+      "cue": "Plant feet flat on the floor, slightly wider than hips."
+     },
+     {
+      "area": "Wrists",
+      "cue": "Keep wrists stacked over elbows at every point of the rep."
+     }
+    ],
+    "mistakes": [
+     "Bench angle too steep (turns into a shoulder press)",
+     "Arching hard off the bench",
+     "Clashing dumbbells at the top"
+    ],
+    "breathing": "Inhale as you lower, exhale as you press.",
+    "variations": [
+     {
+      "level": "easier",
+      "name": "Flat dumbbell press",
+      "note": "Learn the press pattern first.",
+      "exerciseId": "dumbbell_bench_press"
+     },
+     {
+      "level": "alternative",
+      "name": "Neutral-grip incline press",
+      "note": "Palms facing in to reduce shoulder strain.",
+      "exerciseId": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "incline_dumbbell_flyes",
+   "name": "Incline Dumbbell Flyes",
+   "muscleGroup": "CHEST",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "dumbbell",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "shoulders"
+   ],
+   "instructions": [
+    "Hold a dumbbell on each hand and lie on an incline bench that is set to an incline angle of no more than 30 degrees.",
+    "Extend your arms above you with a slight bend at the elbows.",
+    "Now rotate the wrists so that the palms of your hands are facing you. Tip: The pinky fingers should be next to each other. This will be your starting position.",
+    "As you breathe in, start to slowly lower the arms to the side while keeping the arms extended and while rotating the wrists until the palms of the hand are facing each other. Tip: At the end of the movement the arms will be by your side with the palms facing the ceiling.",
+    "As you exhale start to bring the dumbbells back up to the starting position by reversing the motion and rotating the hands so that the pinky fingers are next to each other again. Tip: Keep in mind that the movement will only happen at the shoulder joint and at the wrist. There is no motion that happens at the elbow joint.",
+    "Repeat for the recommended amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/incline_dumbbell_flyes_0.webp",
+    "exercises/img/incline_dumbbell_flyes_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/ESOd5Pl.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Bench",
+      "cue": "Incline around 30°, back and head supported."
+     },
+     {
+      "area": "Elbows",
+      "cue": "Soft, fixed bend in the elbows the whole time, like hugging a tree."
+     },
+     {
+      "area": "Shoulders",
+      "cue": "Keep shoulder blades pinned back; stop when you feel a stretch, not pain."
+     },
+     {
+      "area": "Wrists",
+      "cue": "Neutral wrists, palms facing each other."
+     }
+    ],
+    "mistakes": [
+     "Straightening the arms (turns into a press / stresses elbows)",
+     "Lowering too deep past shoulder level",
+     "Going too heavy and losing control"
+    ],
+    "breathing": "Inhale as the arms open, exhale as you squeeze them together.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Flat dumbbell flyes",
+      "note": "Bench flat to bias the mid chest.",
+      "exerciseId": "dumbbell_flyes"
+     },
+     {
+      "level": "alternative",
+      "name": "Pec deck",
+      "note": "Machine fly with a fixed, safer path.",
+      "exerciseId": "pec_deck"
+     },
+     {
+      "level": "alternative",
+      "name": "Cable crossover",
+      "note": "Constant tension through the range.",
+      "exerciseId": "cable_crossover"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dumbbell_flyes",
+   "name": "Dumbbell Flyes",
+   "muscleGroup": "CHEST",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "dumbbell",
+   "level": "beginner",
+   "secondaryMuscles": [],
+   "instructions": [
+    "Lie down on a flat bench with a dumbbell on each hand resting on top of your thighs. The palms of your hand will be facing each other.",
+    "Then using your thighs to help raise the dumbbells, lift the dumbbells one at a time so you can hold them in front of you at shoulder width with the palms of your hands facing each other. Raise the dumbbells up like you're pressing them, but stop and hold just before you lock out. This will be your starting position.",
+    "With a slight bend on your elbows in order to prevent stress at the biceps tendon, lower your arms out at both sides in a wide arc until you feel a stretch on your chest. Breathe in as you perform this portion of the movement. Tip: Keep in mind that throughout the movement, the arms should remain stationary; the movement should only occur at the shoulder joint.",
+    "Return your arms back to the starting position as you squeeze your chest muscles and breathe out. Tip: Make sure to use the same arc of motion used to lower the weights.",
+    "Hold for a second at the contracted position and repeat the movement for the prescribed amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/dumbbell_flyes_0.webp",
+    "exercises/img/dumbbell_flyes_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/yz9nUhF.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Shoulders",
+      "cue": "Shoulder blades back and down into the bench."
+     },
+     {
+      "area": "Elbows",
+      "cue": "Slight, locked bend in the elbows."
+     },
+     {
+      "area": "Range",
+      "cue": "Lower until the dumbbells are about level with the chest."
+     },
+     {
+      "area": "Feet",
+      "cue": "Flat on the floor for a stable base."
+     }
+    ],
+    "mistakes": [
+     "Pressing instead of flying",
+     "Overstretching at the bottom",
+     "Using momentum"
+    ],
+    "breathing": "Inhale while opening, exhale while closing.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Incline flyes",
+      "note": "Bias the upper chest.",
+      "exerciseId": "incline_dumbbell_flyes"
+     },
+     {
+      "level": "easier",
+      "name": "Pec deck",
+      "note": "Guided path.",
+      "exerciseId": "pec_deck"
+     }
+    ]
+   }
+  },
+  {
+   "id": "chest_press_machine",
+   "name": "Chest Press Machine",
+   "muscleGroup": "CHEST",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "machine",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "shoulders",
+    "triceps"
+   ],
+   "instructions": [
+    "Load an appropriate weight onto the pins and adjust the seat for your height. The handles should be near the bottom or middle of the pectorals at the beginning of the motion.",
+    "Your chest and head should be up and your shoulder blades retracted. This will be your starting position.",
+    "Press the handles forward by extending through the elbow.",
+    "After a brief pause at the top, return the weight just above the start position, keeping tension on the muscles by not returning the weight to the stops until the set is complete."
+   ],
+   "images": [
+    "exercises/img/chest_press_machine_0.webp",
+    "exercises/img/chest_press_machine_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/DOoWcnA.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Seat",
+      "cue": "Set the seat so the handles line up with mid-chest."
+     },
+     {
+      "area": "Back",
+      "cue": "Upper back and head against the pad, small natural arch."
+     },
+     {
+      "area": "Shoulders",
+      "cue": "Shoulder blades back; don't let them roll forward at the end of the press."
+     },
+     {
+      "area": "Wrists",
+      "cue": "Straight wrists, grip the handles firmly."
+     }
+    ],
+    "mistakes": [
+     "Seat too low or high (handles at the neck or belly)",
+     "Locking elbows hard at the top",
+     "Letting the weight stack slam"
+    ],
+    "breathing": "Exhale as you press out, inhale as the handles return.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Dumbbell bench press",
+      "note": "Free-weight version that trains stability.",
+      "exerciseId": "dumbbell_bench_press"
+     },
+     {
+      "level": "easier",
+      "name": "Knee push-up",
+      "note": "No-equipment option.",
+      "exerciseId": "knee_push_up"
+     }
+    ]
+   }
+  },
+  {
+   "id": "barbell_bench_press",
+   "name": "Barbell Bench Press",
+   "muscleGroup": "CHEST",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "barbell",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "shoulders",
+    "triceps"
+   ],
+   "instructions": [
+    "Lie back on a flat bench. Using a medium width grip (a grip that creates a 90-degree angle in the middle of the movement between the forearms and the upper arms), lift the bar from the rack and hold it straight over you with your arms locked. This will be your starting position.",
+    "From the starting position, breathe in and begin coming down slowly until the bar touches your middle chest.",
+    "After a brief pause, push the bar back to the starting position as you breathe out. Focus on pushing the bar using your chest muscles. Lock your arms and squeeze your chest in the contracted position at the top of the motion, hold for a second and then start coming down slowly again. Tip: Ideally, lowering the weight should take about twice as long as raising it.",
+    "Repeat the movement for the prescribed amount of repetitions.",
+    "When you are done, place the bar back in the rack."
+   ],
+   "images": [
+    "exercises/img/barbell_bench_press_0.webp",
+    "exercises/img/barbell_bench_press_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/EIeI8Vf.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Shoulders",
+      "cue": "Pull shoulder blades back and down into the bench, chest proud."
+     },
+     {
+      "area": "Back",
+      "cue": "Keep a small natural arch; glutes and upper back stay on the bench."
+     },
+     {
+      "area": "Feet",
+      "cue": "Plant feet flat on the floor, slightly wider than hips."
+     },
+     {
+      "area": "Grip",
+      "cue": "Hands just outside shoulder width, bar in the heel of the palm."
+     },
+     {
+      "area": "Bar path",
+      "cue": "Lower to mid/lower chest, press back up over the shoulders."
+     },
+     {
+      "area": "Safety",
+      "cue": "Use a spotter or safety arms when going heavy."
+     }
+    ],
+    "mistakes": [
+     "Bouncing the bar off the chest",
+     "Elbows flared at 90°",
+     "Butt lifting off the bench",
+     "Wrists bent backwards"
+    ],
+    "breathing": "Big breath and brace before lowering, exhale through the sticking point.",
+    "variations": [
+     {
+      "level": "easier",
+      "name": "Dumbbell bench press",
+      "note": "More shoulder-friendly while learning.",
+      "exerciseId": "dumbbell_bench_press"
+     },
+     {
+      "level": "alternative",
+      "name": "Close-grip bench press",
+      "note": "Narrower grip to bias triceps.",
+      "exerciseId": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "pec_deck",
+   "name": "Pec Deck (Butterfly)",
+   "muscleGroup": "CHEST",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "machine",
+   "level": "beginner",
+   "secondaryMuscles": [],
+   "instructions": [
+    "Sit on the machine with your back flat on the pad.",
+    "Take hold of the handles. Tip: Your upper arms should be positioned parallel to the floor; adjust the machine accordingly. This will be your starting position.",
+    "Push the handles together slowly as you squeeze your chest in the middle. Breathe out during this part of the motion and hold the contraction for a second.",
+    "Return back to the starting position slowly as you inhale until your chest muscles are fully stretched.",
+    "Repeat for the recommended amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/pec_deck_0.webp",
+    "exercises/img/pec_deck_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/v3xmPAR.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Seat",
+      "cue": "Handles at chest height when your arms are open."
+     },
+     {
+      "area": "Back",
+      "cue": "Back flat against the pad, chest up."
+     },
+     {
+      "area": "Elbows",
+      "cue": "Slight bend, elbows roughly level with the hands."
+     },
+     {
+      "area": "Shoulders",
+      "cue": "Keep shoulders down and back, don't shrug."
+     }
+    ],
+    "mistakes": [
+     "Letting the arms travel too far back",
+     "Shrugging the shoulders",
+     "Jerking the handles together"
+    ],
+    "breathing": "Exhale as you bring the handles together, inhale as they open.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Dumbbell flyes",
+      "note": "Free-weight fly.",
+      "exerciseId": "dumbbell_flyes"
+     },
+     {
+      "level": "alternative",
+      "name": "Cable crossover",
+      "note": "Standing cable fly.",
+      "exerciseId": "cable_crossover"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cable_crossover",
+   "name": "Cable Crossover",
+   "muscleGroup": "CHEST",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "cable",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "shoulders"
+   ],
+   "instructions": [
+    "To get yourself into the starting position, place the pulleys on a high position (above your head), select the resistance to be used and hold the pulleys in each hand.",
+    "Step forward in front of an imaginary straight line between both pulleys while pulling your arms together in front of you. Your torso should have a small forward bend from the waist. This will be your starting position.",
+    "With a slight bend on your elbows in order to prevent stress at the biceps tendon, extend your arms to the side (straight out at both sides) in a wide arc until you feel a stretch on your chest. Breathe in as you perform this portion of the movement. Tip: Keep in mind that throughout the movement, the arms and torso should remain stationary; the movement should only occur at the shoulder joint.",
+    "Return your arms back to the starting position as you breathe out. Make sure to use the same arc of motion used to lower the weights.",
+    "Hold for a second at the starting position and repeat the movement for the prescribed amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/cable_crossover_0.webp",
+    "exercises/img/cable_crossover_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/0CXGHya.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Stance",
+      "cue": "Staggered stance, slight forward lean from the hips."
+     },
+     {
+      "area": "Back",
+      "cue": "Neutral spine; don't round forward to finish the rep."
+     },
+     {
+      "area": "Elbows",
+      "cue": "Soft fixed bend, hands meet in front of the lower chest."
+     },
+     {
+      "area": "Shoulders",
+      "cue": "Shoulders down, chest proud."
+     }
+    ],
+    "mistakes": [
+     "Turning it into a press",
+     "Leaning too far forward",
+     "Heavy weight with jerky reps"
+    ],
+    "breathing": "Exhale as the hands come together, inhale as they open.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Low-to-high crossover",
+      "note": "Pulleys low to bias the upper chest.",
+      "exerciseId": null
+     },
+     {
+      "level": "alternative",
+      "name": "Pec deck",
+      "note": "Seated machine version.",
+      "exerciseId": "pec_deck"
+     }
+    ]
+   }
+  },
+  {
+   "id": "chest_dips",
+   "name": "Chest Dips",
+   "muscleGroup": "CHEST",
+   "trackingType": "REPS",
+   "equipment": "other",
+   "level": "intermediate",
+   "secondaryMuscles": [
+    "shoulders",
+    "triceps"
+   ],
+   "instructions": [
+    "For this exercise you will need access to parallel bars. To get yourself into the starting position, hold your body at arms length (arms locked) above the bars.",
+    "While breathing in, lower yourself slowly with your torso leaning forward around 30 degrees or so and your elbows flared out slightly until you feel a slight stretch in the chest.",
+    "Once you feel the stretch, use your chest to bring your body back to the starting position as you breathe out. Tip: Remember to squeeze the chest at the top of the movement for a second.",
+    "Repeat the movement for the prescribed amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/chest_dips_0.webp",
+    "exercises/img/chest_dips_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/9WTm7dq.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Torso",
+      "cue": "Lean forward ~30° to bias the chest."
+     },
+     {
+      "area": "Shoulders",
+      "cue": "Shoulders down away from the ears, chest open."
+     },
+     {
+      "area": "Range",
+      "cue": "Lower until upper arms are about parallel to the floor, no deeper if it pinches."
+     },
+     {
+      "area": "Legs",
+      "cue": "Knees bent, ankles crossed, no swinging."
+     }
+    ],
+    "mistakes": [
+     "Dropping too deep and straining the shoulders",
+     "Shrugging at the bottom",
+     "Kipping with the legs"
+    ],
+    "breathing": "Inhale as you lower, exhale as you push up.",
+    "variations": [
+     {
+      "level": "easier",
+      "name": "Assisted dips (machine/band)",
+      "note": "Reduce bodyweight load.",
+      "exerciseId": null
+     },
+     {
+      "level": "easier",
+      "name": "Bench dips",
+      "note": "Feet on the floor for less load.",
+      "exerciseId": "bench_dips"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tricep_rope_pushdown",
+   "name": "Tricep Rope Pushdown",
+   "muscleGroup": "TRICEPS",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "cable",
+   "level": "beginner",
+   "secondaryMuscles": [],
+   "instructions": [
+    "Attach a rope attachment to a high pulley and grab with a neutral grip (palms facing each other).",
+    "Standing upright with the torso straight and a very small inclination forward, bring the upper arms close to your body and perpendicular to the floor. The forearms should be pointing up towards the pulley as they hold the rope with the palms facing each other. This is your starting position.",
+    "Using the triceps, bring the rope down as you bring each side of the rope to the side of your thighs. At the end of the movement the arms are fully extended and perpendicular to the floor. The upper arms should always remain stationary next to your torso and only the forearms should move. Exhale as you perform this movement.",
+    "After holding for a second, at the contracted position, bring the rope slowly up to the starting point. Breathe in as you perform this step.",
+    "Repeat for the recommended amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/tricep_rope_pushdown_0.webp",
+    "exercises/img/tricep_rope_pushdown_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/dU605di.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Stance",
+      "cue": "Stand tall, slight hinge at the hips, feet hip-width."
+     },
+     {
+      "area": "Elbows",
+      "cue": "Pin elbows to your sides; only the forearms move."
+     },
+     {
+      "area": "Wrists",
+      "cue": "At the bottom, spread the rope ends apart and point thumbs down."
+     },
+     {
+      "area": "Shoulders",
+      "cue": "Shoulders down and back, no rolling forward."
+     }
+    ],
+    "mistakes": [
+     "Elbows drifting forward and back",
+     "Leaning over the rope to use bodyweight",
+     "Cutting the range short at the top"
+    ],
+    "breathing": "Exhale as you push down, inhale as the rope rises.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Bar pushdown",
+      "note": "Straight or V-bar allows heavier loading.",
+      "exerciseId": "tricep_bar_pushdown"
+     },
+     {
+      "level": "alternative",
+      "name": "Overhead extension",
+      "note": "Trains the long head in a stretch.",
+      "exerciseId": "overhead_triceps_extension"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tricep_bar_pushdown",
+   "name": "Tricep Bar Pushdown",
+   "muscleGroup": "TRICEPS",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "cable",
+   "level": "beginner",
+   "secondaryMuscles": [],
+   "instructions": [
+    "Attach a straight or angled bar to a high pulley and grab with an overhand grip (palms facing down) at shoulder width.",
+    "Standing upright with the torso straight and a very small inclination forward, bring the upper arms close to your body and perpendicular to the floor. The forearms should be pointing up towards the pulley as they hold the bar. This is your starting position.",
+    "Using the triceps, bring the bar down until it touches the front of your thighs and the arms are fully extended perpendicular to the floor. The upper arms should always remain stationary next to your torso and only the forearms should move. Exhale as you perform this movement.",
+    "After a second hold at the contracted position, bring the bar slowly up to the starting point. Breathe in as you perform this step.",
+    "Repeat for the recommended amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/tricep_bar_pushdown_0.webp",
+    "exercises/img/tricep_bar_pushdown_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/3ZflifB.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Elbows",
+      "cue": "Fixed at your sides throughout."
+     },
+     {
+      "area": "Wrists",
+      "cue": "Straight wrists, grip about shoulder-width."
+     },
+     {
+      "area": "Torso",
+      "cue": "Tall chest, very slight forward lean."
+     },
+     {
+      "area": "Range",
+      "cue": "Fully straighten the arms, return until forearms are just above parallel."
+     }
+    ],
+    "mistakes": [
+     "Flaring elbows out",
+     "Using shoulders and bodyweight",
+     "Bent wrists"
+    ],
+    "breathing": "Exhale on the push, inhale on the return.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Rope pushdown",
+      "note": "Rope allows a stronger squeeze at the bottom.",
+      "exerciseId": "tricep_rope_pushdown"
+     },
+     {
+      "level": "alternative",
+      "name": "Reverse-grip pushdown",
+      "note": "Palms up for a different feel.",
+      "exerciseId": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "overhead_triceps_extension",
+   "name": "Overhead Triceps Extension",
+   "muscleGroup": "TRICEPS",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "dumbbell",
+   "level": "beginner",
+   "secondaryMuscles": [],
+   "instructions": [
+    "To begin, stand up with a dumbbell held by both hands. Your feet should be about shoulder width apart from each other. Slowly use both hands to grab the dumbbell and lift it over your head until both arms are fully extended.",
+    "The resistance should be resting in the palms of your hands with your thumbs around it. The palm of the hands should be facing up towards the ceiling. This will be your starting position.",
+    "Keeping your upper arms close to your head with elbows in and perpendicular to the floor, lower the resistance in a semicircular motion behind your head until your forearms touch your biceps. Tip: The upper arms should remain stationary and only the forearms should move. Breathe in as you perform this step.",
+    "Go back to the starting position by using the triceps to raise the dumbbell. Breathe out as you perform this step.",
+    "Repeat for the recommended amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/overhead_triceps_extension_0.webp",
+    "exercises/img/overhead_triceps_extension_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/PdmaD0N.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Core",
+      "cue": "Brace abs and squeeze glutes so the lower back doesn't arch."
+     },
+     {
+      "area": "Elbows",
+      "cue": "Point elbows to the ceiling, keep them close to your head."
+     },
+     {
+      "area": "Back",
+      "cue": "Ribs down, neutral spine; sit on a bench with back support if needed."
+     },
+     {
+      "area": "Range",
+      "cue": "Lower the dumbbell behind your head until you feel a stretch, then extend."
+     }
+    ],
+    "mistakes": [
+     "Arching the lower back",
+     "Elbows flaring wide",
+     "Weight too heavy for full range"
+    ],
+    "breathing": "Inhale as you lower behind the head, exhale as you extend.",
+    "variations": [
+     {
+      "level": "easier",
+      "name": "Seated version",
+      "note": "Sit on a bench with back support.",
+      "exerciseId": null
+     },
+     {
+      "level": "alternative",
+      "name": "Cable overhead extension",
+      "note": "Rope on a cable for constant tension.",
+      "exerciseId": "cable_overhead_triceps_extension"
+     },
+     {
+      "level": "alternative",
+      "name": "Single-arm extension",
+      "note": "One dumbbell per arm to fix imbalances.",
+      "exerciseId": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "cable_overhead_triceps_extension",
+   "name": "Cable Overhead Triceps Extension",
+   "muscleGroup": "TRICEPS",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "cable",
+   "level": "beginner",
+   "secondaryMuscles": [],
+   "instructions": [
+    "Attach a rope to the bottom pulley of the pulley machine.",
+    "Grasping the rope with both hands, extend your arms with your hands directly above your head using a neutral grip (palms facing each other). Your elbows should be in close to your head and the arms should be perpendicular to the floor with the knuckles aimed at the ceiling. This will be your starting position.",
+    "Slowly lower the rope behind your head as you hold the upper arms stationary. Inhale as you perform this movement and pause when your triceps are fully stretched.",
+    "Return to the starting position by flexing your triceps as you breathe out.",
+    "Repeat for the recommended amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/cable_overhead_triceps_extension_0.webp",
+    "exercises/img/cable_overhead_triceps_extension_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/2IxROQ1.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Stance",
+      "cue": "Face away from the cable, staggered stance, slight forward lean."
+     },
+     {
+      "area": "Elbows",
+      "cue": "Elbows stay pointing forward beside the head."
+     },
+     {
+      "area": "Core",
+      "cue": "Brace so the torso doesn't rock."
+     },
+     {
+      "area": "Range",
+      "cue": "Let hands travel behind the head for a full stretch."
+     }
+    ],
+    "mistakes": [
+     "Elbows flaring",
+     "Rocking the torso",
+     "Short range"
+    ],
+    "breathing": "Exhale as you extend, inhale on the stretch.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Dumbbell overhead extension",
+      "note": "Free-weight version.",
+      "exerciseId": "overhead_triceps_extension"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bench_dips",
+   "name": "Bench Dips",
+   "muscleGroup": "TRICEPS",
+   "trackingType": "REPS",
+   "equipment": "body only",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "chest",
+    "shoulders"
+   ],
+   "instructions": [
+    "For this exercise you will need to place a bench behind your back. With the bench perpendicular to your body, and while looking away from it, hold on to the bench on its edge with the hands fully extended, separated at shoulder width. The legs will be extended forward, bent at the waist and perpendicular to your torso. This will be your starting position.",
+    "Slowly lower your body as you inhale by bending at the elbows until you lower yourself far enough to where there is an angle slightly smaller than 90 degrees between the upper arm and the forearm. Tip: Keep the elbows as close as possible throughout the movement. Forearms should always be pointing down.",
+    "Using your triceps to bring your torso up again, lift yourself back to the starting position.",
+    "Repeat for the recommended amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/bench_dips_0.webp",
+    "exercises/img/bench_dips_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/RrLske5.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Hands",
+      "cue": "Hands on the bench edge, fingers forward, shoulder-width."
+     },
+     {
+      "area": "Back",
+      "cue": "Keep your back close to the bench as you lower."
+     },
+     {
+      "area": "Shoulders",
+      "cue": "Shoulders down and back; stop at ~90° elbows."
+     },
+     {
+      "area": "Legs",
+      "cue": "Knees bent is easier; legs straight is harder."
+     }
+    ],
+    "mistakes": [
+     "Going too deep and rolling shoulders forward",
+     "Elbows flaring out",
+     "Hips drifting away from the bench"
+    ],
+    "breathing": "Inhale down, exhale up.",
+    "variations": [
+     {
+      "level": "easier",
+      "name": "Knees bent, feet close",
+      "note": "Less bodyweight on the arms.",
+      "exerciseId": null
+     },
+     {
+      "level": "harder",
+      "name": "Feet elevated",
+      "note": "Feet on a second bench.",
+      "exerciseId": null
+     },
+     {
+      "level": "alternative",
+      "name": "Rope pushdown",
+      "note": "Shoulder-friendly cable option.",
+      "exerciseId": "tricep_rope_pushdown"
+     }
+    ]
+   }
+  },
+  {
+   "id": "skull_crusher",
+   "name": "EZ-Bar Skull Crusher",
+   "muscleGroup": "TRICEPS",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "e-z curl bar",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "forearms"
+   ],
+   "instructions": [
+    "Using a close grip, lift the EZ bar and hold it with your elbows in as you lie on the bench. Your arms should be perpendicular to the floor. This will be your starting position.",
+    "Keeping the upper arms stationary, lower the bar by allowing the elbows to flex. Inhale as you perform this portion of the movement. Pause once the bar is directly above the forehead.",
+    "Lift the bar back to the starting position by extending the elbow and exhaling.",
+    "Repeat."
+   ],
+   "images": [
+    "exercises/img/skull_crusher_0.webp",
+    "exercises/img/skull_crusher_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/h8LFzo9.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Back",
+      "cue": "Lie flat, feet planted, small natural arch."
+     },
+     {
+      "area": "Elbows",
+      "cue": "Upper arms stay still, angled slightly back toward your head."
+     },
+     {
+      "area": "Range",
+      "cue": "Lower the bar to just above the forehead / behind the head under control."
+     },
+     {
+      "area": "Wrists",
+      "cue": "Use an EZ bar to keep wrists comfortable."
+     }
+    ],
+    "mistakes": [
+     "Elbows flaring",
+     "Moving the upper arms (turns into a pullover/press)",
+     "Dropping the bar fast"
+    ],
+    "breathing": "Inhale while lowering, exhale while extending.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Dumbbell skull crusher",
+      "note": "Neutral grip, each arm independent.",
+      "exerciseId": null
+     },
+     {
+      "level": "alternative",
+      "name": "Overhead extension",
+      "note": "Seated/standing version.",
+      "exerciseId": "overhead_triceps_extension"
+     }
+    ]
+   }
+  },
+  {
+   "id": "assisted_pull_up",
+   "name": "Assisted Pull-up",
+   "muscleGroup": "BACK",
+   "trackingType": "REPS",
+   "equipment": "other",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "abdominals",
+    "forearms",
+    "middle back"
+   ],
+   "instructions": [
+    "Choke the band around the center of the pullup bar. You can use different bands to provide varying levels of assistance.",
+    "Pull the end of the band down, and place one bent knee into the loop, ensuring it won't slip out. Take a medium to wide grip on the bar. This will be your starting position.",
+    "Pull yourself upward by contracting the lats as you flex the elbow. The elbow should be driven to your side. Pull to the front, attempting to get your chin over the bar. Avoid swinging or jerking movements.",
+    "After a brief pause, return to the starting position."
+   ],
+   "images": [
+    "exercises/img/assisted_pull_up_0.webp",
+    "exercises/img/assisted_pull_up_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/5ipN0iE.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Grip",
+      "cue": "Hands just outside shoulder width, palms forward."
+     },
+     {
+      "area": "Shoulders",
+      "cue": "Start each rep by pulling shoulder blades down, away from the ears."
+     },
+     {
+      "area": "Core",
+      "cue": "Ribs down, slight hollow body, legs still."
+     },
+     {
+      "area": "Range",
+      "cue": "Chin over the bar at the top, full arm extension at the bottom."
+     }
+    ],
+    "mistakes": [
+     "Shrugging up toward the bar",
+     "Swinging or kicking",
+     "Half reps"
+    ],
+    "breathing": "Exhale as you pull up, inhale as you lower.",
+    "variations": [
+     {
+      "level": "harder",
+      "name": "Pull-up",
+      "note": "Reduce assistance week by week until you can do bodyweight reps.",
+      "exerciseId": "pull_up"
+     },
+     {
+      "level": "alternative",
+      "name": "Lat pulldown",
+      "note": "Same pattern seated.",
+      "exerciseId": "lat_pulldown"
+     },
+     {
+      "level": "alternative",
+      "name": "Neutral / close grip",
+      "note": "Palms facing each other is often easier on the elbows.",
+      "exerciseId": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "pull_up",
+   "name": "Pull-up",
+   "muscleGroup": "BACK",
+   "trackingType": "REPS",
+   "equipment": "body only",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "biceps",
+    "middle back"
+   ],
+   "instructions": [
+    "Grab the pull-up bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than your shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.",
+    "As you have both arms extended in front of you holding the bar at the chosen grip width, bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.",
+    "Pull your torso up until the bar touches your upper chest by drawing the shoulders and the upper arms down and back. Exhale as you perform this portion of the movement. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary as it moves through space and only the arms should move. The forearms should do no other work other than hold the bar.",
+    "After a second on the contracted position, start to inhale and slowly lower your torso back to the starting position when your arms are fully extended and the lats are fully stretched.",
+    "Repeat this motion for the prescribed amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/pull_up_0.webp",
+    "exercises/img/pull_up_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/lBDjFxJ.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Grip",
+      "cue": "Shoulder-width or slightly wider, full grip around the bar."
+     },
+     {
+      "area": "Shoulders",
+      "cue": "Depress and squeeze shoulder blades to start."
+     },
+     {
+      "area": "Core",
+      "cue": "Hollow body, glutes tight, no kipping."
+     },
+     {
+      "area": "Range",
+      "cue": "Dead hang to chin over bar."
+     }
+    ],
+    "mistakes": [
+     "Kipping",
+     "Craning the neck to get the chin over",
+     "Not reaching full extension"
+    ],
+    "breathing": "Exhale on the way up, inhale on the way down.",
+    "variations": [
+     {
+      "level": "easier",
+      "name": "Assisted pull-up",
+      "note": "Machine or band assistance.",
+      "exerciseId": "assisted_pull_up"
+     },
+     {
+      "level": "alternative",
+      "name": "Chin-up",
+      "note": "Palms facing you; more biceps.",
+      "exerciseId": null
+     },
+     {
+      "level": "easier",
+      "name": "Negative pull-up",
+      "note": "Jump up and lower slowly over 3–5 s.",
+      "exerciseId": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "lat_pulldown",
+   "name": "Lat Pulldown",
+   "muscleGroup": "BACK",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "cable",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "biceps",
+    "middle back",
+    "shoulders"
+   ],
+   "instructions": [
+    "Sit down on a pull-down machine with a wide bar attached to the top pulley. Make sure that you adjust the knee pad of the machine to fit your height. These pads will prevent your body from being raised by the resistance attached to the bar.",
+    "Grab the bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.",
+    "As you have both arms extended in front of you holding the bar at the chosen grip width, bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.",
+    "As you breathe out, bring the bar down until it touches your upper chest by drawing the shoulders and the upper arms down and back. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary and only the arms should move. The forearms should do no other work except for holding the bar; therefore do not try to pull down the bar using the forearms.",
+    "After a second at the contracted position squeezing your shoulder blades together, slowly raise the bar back to the starting position when your arms are fully extended and the lats are fully stretched. Inhale during this portion of the movement.",
+    "Repeat this motion for the prescribed amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/lat_pulldown_0.webp",
+    "exercises/img/lat_pulldown_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/eYnzaCm.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Seat",
+      "cue": "Thighs locked under the pad, feet flat."
+     },
+     {
+      "area": "Torso",
+      "cue": "Lean back ~20–30°, chest up toward the bar."
+     },
+     {
+      "area": "Shoulders",
+      "cue": "Pull the shoulder blades down and back first, then pull with the elbows."
+     },
+     {
+      "area": "Path",
+      "cue": "Bring the bar to the upper chest, elbows drive down toward your hips."
+     },
+     {
+      "area": "Neck",
+      "cue": "Never pull the bar behind your neck."
+     }
+    ],
+    "mistakes": [
+     "Leaning far back and rowing with bodyweight",
+     "Pulling with the hands/biceps instead of elbows",
+     "Letting the weight yank the arms up"
+    ],
+    "breathing": "Exhale as you pull down, inhale as the bar rises.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Close-grip pulldown",
+      "note": "V-handle for a stronger, lat-focused pull.",
+      "exerciseId": "close_grip_lat_pulldown"
+     },
+     {
+      "level": "alternative",
+      "name": "Underhand grip",
+      "note": "Palms facing you for more biceps involvement.",
+      "exerciseId": null
+     },
+     {
+      "level": "harder",
+      "name": "Pull-up",
+      "note": "Bodyweight version.",
+      "exerciseId": "pull_up"
+     }
+    ]
+   }
+  },
+  {
+   "id": "close_grip_lat_pulldown",
+   "name": "Close-Grip Lat Pulldown",
+   "muscleGroup": "BACK",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "cable",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "biceps",
+    "middle back",
+    "shoulders"
+   ],
+   "instructions": [
+    "Sit down on a pull-down machine with a wide bar attached to the top pulley. Make sure that you adjust the knee pad of the machine to fit your height. These pads will prevent your body from being raised by the resistance attached to the bar.",
+    "Grab the bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than your shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.",
+    "As you have both arms extended in front of you - while holding the bar at the chosen grip width - bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.",
+    "As you breathe out, bring the bar down until it touches your upper chest by drawing the shoulders and the upper arms down and back. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary (only the arms should move). The forearms should do no other work except for holding the bar; therefore do not try to pull the bar down using the forearms.",
+    "After a second in the contracted position, while squeezing your shoulder blades together, slowly raise the bar back to the starting position when your arms are fully extended and the lats are fully stretched. Inhale during this portion of the movement.",
+    "6. Repeat this motion for the prescribed amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/close_grip_lat_pulldown_0.webp",
+    "exercises/img/close_grip_lat_pulldown_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/4c9BhzB.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Seat",
+      "cue": "Knees secure under the pad."
+     },
+     {
+      "area": "Torso",
+      "cue": "Slight lean back, chest up."
+     },
+     {
+      "area": "Elbows",
+      "cue": "Drive elbows down close to the body, handle to upper chest."
+     },
+     {
+      "area": "Shoulders",
+      "cue": "Shoulders stay down, no shrugging at the top."
+     }
+    ],
+    "mistakes": [
+     "Rounding the back",
+     "Swinging",
+     "Short range"
+    ],
+    "breathing": "Exhale on the pull, inhale on the return.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Wide-grip pulldown",
+      "note": "Wider grip, more upper lats.",
+      "exerciseId": "lat_pulldown"
+     },
+     {
+      "level": "alternative",
+      "name": "Seated row",
+      "note": "Horizontal pull.",
+      "exerciseId": "seated_close_grip_row"
+     }
+    ]
+   }
+  },
+  {
+   "id": "seated_close_grip_row",
+   "name": "Seated Close-Grip Row",
+   "muscleGroup": "BACK",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "cable",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "biceps",
+    "lats",
+    "shoulders"
+   ],
+   "instructions": [
+    "For this exercise you will need access to a low pulley row machine with a V-bar. Note: The V-bar will enable you to have a neutral grip where the palms of your hands face each other. To get into the starting position, first sit down on the machine and place your feet on the front platform or crossbar provided making sure that your knees are slightly bent and not locked.",
+    "Lean over as you keep the natural alignment of your back and grab the V-bar handles.",
+    "With your arms extended pull back until your torso is at a 90-degree angle from your legs. Your back should be slightly arched and your chest should be sticking out. You should be feeling a nice stretch on your lats as you hold the bar in front of you. This is the starting position of the exercise.",
+    "Keeping the torso stationary, pull the handles back towards your torso while keeping the arms close to it until you touch the abdominals. Breathe out as you perform that movement. At that point you should be squeezing your back muscles hard. Hold that contraction for a second and slowly go back to the original position while breathing in.",
+    "Repeat for the recommended amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/seated_close_grip_row_0.webp",
+    "exercises/img/seated_close_grip_row_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/A3P4O0R.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Back",
+      "cue": "Sit tall with a neutral spine; chest stays up through the pull."
+     },
+     {
+      "area": "Knees",
+      "cue": "Slight bend, feet braced on the platform."
+     },
+     {
+      "area": "Shoulders",
+      "cue": "Squeeze shoulder blades together at the end of each pull."
+     },
+     {
+      "area": "Elbows",
+      "cue": "Pull elbows back close to the body, handle to the belly."
+     },
+     {
+      "area": "Torso",
+      "cue": "Only small torso movement; don't rock back and forth."
+     }
+    ],
+    "mistakes": [
+     "Rounding the lower back to reach forward",
+     "Leaning way back to finish",
+     "Shrugging the shoulders"
+    ],
+    "breathing": "Exhale as you row in, inhale as you extend the arms.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Wide-grip row",
+      "note": "Wide bar to bias upper back/rear delts.",
+      "exerciseId": null
+     },
+     {
+      "level": "alternative",
+      "name": "Single-arm dumbbell row",
+      "note": "Fix side-to-side imbalances.",
+      "exerciseId": "single_arm_dumbbell_row"
+     },
+     {
+      "level": "alternative",
+      "name": "Machine row (chest pad)",
+      "note": "Chest supported to protect the lower back.",
+      "exerciseId": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "single_arm_dumbbell_row",
+   "name": "Single-Arm Dumbbell Row",
+   "muscleGroup": "BACK",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "dumbbell",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "biceps",
+    "lats",
+    "shoulders"
+   ],
+   "instructions": [
+    "Choose a flat bench and place a dumbbell on each side of it.",
+    "Place the right leg on top of the end of the bench, bend your torso forward from the waist until your upper body is parallel to the floor, and place your right hand on the other end of the bench for support.",
+    "Use the left hand to pick up the dumbbell on the floor and hold the weight while keeping your lower back straight. The palm of the hand should be facing your torso. This will be your starting position.",
+    "Pull the resistance straight up to the side of your chest, keeping your upper arm close to your side and keeping the torso stationary. Breathe out as you perform this step. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. Also, make sure that the force is performed with the back muscles and not the arms. Finally, the upper torso should remain stationary and only the arms should move. The forearms should do no other work except for holding the dumbbell; therefore do not try to pull the dumbbell up using the forearms.",
+    "Lower the resistance straight down to the starting position. Breathe in as you perform this step.",
+    "Repeat the movement for the specified amount of repetitions.",
+    "Switch sides and repeat again with the other arm."
+   ],
+   "images": [
+    "exercises/img/single_arm_dumbbell_row_0.webp",
+    "exercises/img/single_arm_dumbbell_row_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/C0MA9bC.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Support",
+      "cue": "Hand and knee on the bench, other foot on the floor."
+     },
+     {
+      "area": "Back",
+      "cue": "Flat back parallel to the floor, neck in line."
+     },
+     {
+      "area": "Elbow",
+      "cue": "Pull the elbow back toward the hip, close to the body."
+     },
+     {
+      "area": "Torso",
+      "cue": "Keep shoulders square; don't rotate to lift the weight."
+     }
+    ],
+    "mistakes": [
+     "Twisting the torso",
+     "Rounding the back",
+     "Pulling with the biceps only"
+    ],
+    "breathing": "Exhale as you row up, inhale as you lower.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Chest-supported row",
+      "note": "Lie face down on an incline bench.",
+      "exerciseId": null
+     },
+     {
+      "level": "alternative",
+      "name": "Seated cable row",
+      "note": "Two-arm version.",
+      "exerciseId": "seated_close_grip_row"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bent_over_barbell_row",
+   "name": "Bent-Over Barbell Row",
+   "muscleGroup": "BACK",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "barbell",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "biceps",
+    "lats",
+    "shoulders"
+   ],
+   "instructions": [
+    "Holding a barbell with a pronated grip (palms facing down), bend your knees slightly and bring your torso forward, by bending at the waist, while keeping the back straight until it is almost parallel to the floor. Tip: Make sure that you keep the head up. The barbell should hang directly in front of you as your arms hang perpendicular to the floor and your torso. This is your starting position.",
+    "Now, while keeping the torso stationary, breathe out and lift the barbell to you. Keep the elbows close to the body and only use the forearms to hold the weight. At the top contracted position, squeeze the back muscles and hold for a brief pause.",
+    "Then inhale and slowly lower the barbell back to the starting position.",
+    "Repeat for the recommended amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/bent_over_barbell_row_0.webp",
+    "exercises/img/bent_over_barbell_row_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/eZyBC3j.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Hips",
+      "cue": "Hinge until the torso is ~45° or lower, knees soft."
+     },
+     {
+      "area": "Back",
+      "cue": "Neutral spine, chest up, brace the core hard."
+     },
+     {
+      "area": "Path",
+      "cue": "Pull the bar to the lower ribs, elbows back."
+     },
+     {
+      "area": "Neck",
+      "cue": "Head in line with the spine, eyes on the floor ahead."
+     }
+    ],
+    "mistakes": [
+     "Rounding the lower back",
+     "Standing more upright as the set goes on",
+     "Jerking the bar with the hips"
+    ],
+    "breathing": "Brace and hold your breath lightly during the pull, exhale on the way down.",
+    "variations": [
+     {
+      "level": "easier",
+      "name": "Chest-supported row",
+      "note": "Takes the lower back out of it.",
+      "exerciseId": null
+     },
+     {
+      "level": "alternative",
+      "name": "Single-arm dumbbell row",
+      "note": "Supported one-arm version.",
+      "exerciseId": "single_arm_dumbbell_row"
+     }
+    ]
+   }
+  },
+  {
+   "id": "deadlift",
+   "name": "Barbell Deadlift",
+   "muscleGroup": "BACK",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "barbell",
+   "level": "intermediate",
+   "secondaryMuscles": [
+    "calves",
+    "forearms",
+    "glutes",
+    "hamstrings",
+    "lats",
+    "middle back",
+    "quadriceps",
+    "traps"
+   ],
+   "instructions": [
+    "Stand in front of a loaded barbell.",
+    "While keeping the back as straight as possible, bend your knees, bend forward and grasp the bar using a medium (shoulder width) overhand grip. This will be the starting position of the exercise. Tip: If it is difficult to hold on to the bar with this grip, alternate your grip or use wrist straps.",
+    "While holding the bar, start the lift by pushing with your legs while simultaneously getting your torso to the upright position as you breathe out. In the upright position, stick your chest out and contract the back by bringing the shoulder blades back. Think of how the soldiers in the military look when they are in standing in attention.",
+    "Go back to the starting position by bending at the knees while simultaneously leaning the torso forward at the waist while keeping the back straight. When the weights on the bar touch the floor you are back at the starting position and ready to perform another repetition.",
+    "Perform the amount of repetitions prescribed in the program."
+   ],
+   "images": [
+    "exercises/img/deadlift_0.webp",
+    "exercises/img/deadlift_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/ila4NZS.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Feet",
+      "cue": "Hip-width, bar over mid-foot."
+     },
+     {
+      "area": "Back",
+      "cue": "Flat back, chest up, lats tight (pretend to bend the bar)."
+     },
+     {
+      "area": "Hips",
+      "cue": "Push the floor away; hips and shoulders rise together."
+     },
+     {
+      "area": "Bar path",
+      "cue": "Keep the bar touching the legs all the way up."
+     },
+     {
+      "area": "Lockout",
+      "cue": "Stand tall with glutes, don't lean back."
+     }
+    ],
+    "mistakes": [
+     "Rounding the lower back",
+     "Bar drifting away from the legs",
+     "Hips shooting up first",
+     "Hyper-extending at the top"
+    ],
+    "breathing": "Big breath and brace before each rep, exhale at the top.",
+    "variations": [
+     {
+      "level": "easier",
+      "name": "Romanian deadlift",
+      "note": "Lighter hip hinge to learn the pattern.",
+      "exerciseId": "romanian_deadlift"
+     },
+     {
+      "level": "alternative",
+      "name": "Trap-bar deadlift",
+      "note": "More upright, often easier on the back.",
+      "exerciseId": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "face_pull",
+   "name": "Face Pull",
+   "muscleGroup": "BACK",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "cable",
+   "level": "intermediate",
+   "secondaryMuscles": [
+    "middle back"
+   ],
+   "instructions": [
+    "Facing a high pulley with a rope or dual handles attached, pull the weight directly towards your face, separating your hands as you do so. Keep your upper arms parallel to the ground."
+   ],
+   "images": [
+    "exercises/img/face_pull_0.webp",
+    "exercises/img/face_pull_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/wqNPGCg.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Cable",
+      "cue": "Rope at upper-chest to face height."
+     },
+     {
+      "area": "Elbows",
+      "cue": "Pull with elbows high and wide toward the face."
+     },
+     {
+      "area": "Shoulders",
+      "cue": "Finish with hands beside the ears, rotating thumbs back."
+     },
+     {
+      "area": "Torso",
+      "cue": "Stand tall, no leaning back."
+     }
+    ],
+    "mistakes": [
+     "Pulling to the chest with low elbows",
+     "Leaning back",
+     "Too heavy, shrugging"
+    ],
+    "breathing": "Exhale as you pull, inhale on the return.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Reverse flyes",
+      "note": "Dumbbell rear-delt work.",
+      "exerciseId": "reverse_flyes"
+     }
+    ]
+   }
+  },
+  {
+   "id": "back_extension",
+   "name": "Back Extension",
+   "muscleGroup": "BACK",
+   "trackingType": "REPS",
+   "equipment": "other",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "instructions": [
+    "Lie face down on a hyperextension bench, tucking your ankles securely under the footpads.",
+    "Adjust the upper pad if possible so your upper thighs lie flat across the wide pad, leaving enough room for you to bend at the waist without any restriction.",
+    "With your body straight, cross your arms in front of you (my preference) or behind your head. This will be your starting position. Tip: You can also hold a weight plate for extra resistance in front of you under your crossed arms.",
+    "Start bending forward slowly at the waist as far as you can while keeping your back flat. Inhale as you perform this movement. Keep moving forward until you feel a nice stretch on the hamstrings and you can no longer keep going without a rounding of the back. Tip: Never round the back as you perform this exercise. Also, some people can go farther than others. The key thing is that you go as far as your body allows you to without rounding the back.",
+    "Slowly raise your torso back to the initial position as you inhale. Tip: Avoid the temptation to arch your back past a straight line. Also, do not swing the torso at any time in order to protect the back from injury.",
+    "Repeat for the recommended amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/back_extension_0.webp",
+    "exercises/img/back_extension_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/zhMwOwE.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Pad",
+      "cue": "Hip bones just above the pad so you can hinge freely."
+     },
+     {
+      "area": "Back",
+      "cue": "Neutral spine; move from the hips, not by over-arching."
+     },
+     {
+      "area": "Top",
+      "cue": "Stop when body is in a straight line, don't hyperextend."
+     },
+     {
+      "area": "Neck",
+      "cue": "Chin slightly tucked."
+     }
+    ],
+    "mistakes": [
+     "Swinging up fast",
+     "Over-arching at the top",
+     "Rounding hard at the bottom"
+    ],
+    "breathing": "Inhale as you lower, exhale as you rise.",
+    "variations": [
+     {
+      "level": "easier",
+      "name": "Superman",
+      "note": "Floor version.",
+      "exerciseId": "superman"
+     },
+     {
+      "level": "harder",
+      "name": "Hold a plate",
+      "note": "Hug a weight plate to the chest.",
+      "exerciseId": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "dumbbell_bicep_curl",
+   "name": "Dumbbell Bicep Curl",
+   "muscleGroup": "BICEPS",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "dumbbell",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "forearms"
+   ],
+   "instructions": [
+    "Stand up straight with a dumbbell in each hand at arm's length. Keep your elbows close to your torso and rotate the palms of your hands until they are facing forward. This will be your starting position.",
+    "Now, keeping the upper arms stationary, exhale and curl the weights while contracting your biceps. Continue to raise the weights until your biceps are fully contracted and the dumbbells are at shoulder level. Hold the contracted position for a brief pause as you squeeze your biceps.",
+    "Then, inhale and slowly begin to lower the dumbbells back to the starting position.",
+    "Repeat for the recommended amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/dumbbell_bicep_curl_0.webp",
+    "exercises/img/dumbbell_bicep_curl_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/NbVPDMW.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Stance",
+      "cue": "Stand tall, feet hip-width, knees soft."
+     },
+     {
+      "area": "Elbows",
+      "cue": "Pin elbows to your sides, they don't swing forward."
+     },
+     {
+      "area": "Wrists",
+      "cue": "Neutral wrists, rotate palms up as you curl."
+     },
+     {
+      "area": "Torso",
+      "cue": "No leaning back to swing the weight."
+     }
+    ],
+    "mistakes": [
+     "Swinging with the hips",
+     "Elbows drifting forward",
+     "Dropping the weight on the way down"
+    ],
+    "breathing": "Exhale as you curl up, inhale as you lower slowly.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Hammer curl",
+      "note": "Neutral grip, more forearm/brachialis.",
+      "exerciseId": "hammer_curl"
+     },
+     {
+      "level": "alternative",
+      "name": "Incline dumbbell curl",
+      "note": "Bigger stretch on the biceps.",
+      "exerciseId": "incline_dumbbell_curl"
+     },
+     {
+      "level": "easier",
+      "name": "Seated curl",
+      "note": "Sit to remove body swing.",
+      "exerciseId": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "hammer_curl",
+   "name": "Hammer Curl",
+   "muscleGroup": "BICEPS",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "dumbbell",
+   "level": "beginner",
+   "secondaryMuscles": [],
+   "instructions": [
+    "Stand up with your torso upright and a dumbbell on each hand being held at arms length. The elbows should be close to the torso.",
+    "The palms of the hands should be facing your torso. This will be your starting position.",
+    "Now, while holding your upper arm stationary, exhale and curl the weight forward while contracting the biceps. Continue to raise the weight until the biceps are fully contracted and the dumbbell is at shoulder level. Hold the contracted position for a brief moment as you squeeze the biceps. Tip: Focus on keeping the elbow stationary and only moving your forearm.",
+    "After the brief pause, inhale and slowly begin the lower the dumbbells back down to the starting position.",
+    "Repeat for the recommended amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/hammer_curl_0.webp",
+    "exercises/img/hammer_curl_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/2NpxjC1.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Grip",
+      "cue": "Palms face each other the whole rep."
+     },
+     {
+      "area": "Elbows",
+      "cue": "Fixed at the sides."
+     },
+     {
+      "area": "Torso",
+      "cue": "Tall chest, no swinging."
+     },
+     {
+      "area": "Range",
+      "cue": "Full extension at the bottom."
+     }
+    ],
+    "mistakes": [
+     "Swinging",
+     "Elbows forward",
+     "Half reps"
+    ],
+    "breathing": "Exhale up, inhale down.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Cross-body hammer curl",
+      "note": "Curl toward the opposite shoulder.",
+      "exerciseId": null
+     },
+     {
+      "level": "alternative",
+      "name": "Dumbbell curl",
+      "note": "Supinated grip.",
+      "exerciseId": "dumbbell_bicep_curl"
+     }
+    ]
+   }
+  },
+  {
+   "id": "barbell_curl",
+   "name": "Barbell Curl",
+   "muscleGroup": "BICEPS",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "barbell",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "forearms"
+   ],
+   "instructions": [
+    "Stand up with your torso upright while holding a barbell at a shoulder-width grip. The palm of your hands should be facing forward and the elbows should be close to the torso. This will be your starting position.",
+    "While holding the upper arms stationary, curl the weights forward while contracting the biceps as you breathe out. Tip: Only the forearms should move.",
+    "Continue the movement until your biceps are fully contracted and the bar is at shoulder level. Hold the contracted position for a second and squeeze the biceps hard.",
+    "Slowly begin to bring the bar back to starting position as your breathe in.",
+    "Repeat for the recommended amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/barbell_curl_0.webp",
+    "exercises/img/barbell_curl_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/25GPyDY.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Grip",
+      "cue": "Shoulder-width, palms up."
+     },
+     {
+      "area": "Elbows",
+      "cue": "Tucked at the sides."
+     },
+     {
+      "area": "Back",
+      "cue": "Stand tall; brace so the lower back doesn't arch."
+     },
+     {
+      "area": "Wrists",
+      "cue": "Straight; use an EZ bar if wrists hurt."
+     }
+    ],
+    "mistakes": [
+     "Leaning back",
+     "Elbows drifting forward",
+     "Bouncing at the bottom"
+    ],
+    "breathing": "Exhale while curling, inhale while lowering.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "EZ-bar curl",
+      "note": "Angled grip, easier on the wrists.",
+      "exerciseId": null
+     },
+     {
+      "level": "alternative",
+      "name": "Preacher curl",
+      "note": "Arm support removes cheating.",
+      "exerciseId": "preacher_curl"
+     }
+    ]
+   }
+  },
+  {
+   "id": "preacher_curl",
+   "name": "Preacher Curl",
+   "muscleGroup": "BICEPS",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "barbell",
+   "level": "beginner",
+   "secondaryMuscles": [],
+   "instructions": [
+    "To perform this movement you will need a preacher bench and an E-Z bar. Grab the E-Z curl bar at the close inner handle (either have someone hand you the bar which is preferable or grab the bar from the front bar rest provided by most preacher benches). The palm of your hands should be facing forward and they should be slightly tilted inwards due to the shape of the bar.",
+    "With the upper arms positioned against the preacher bench pad and the chest against it, hold the E-Z Curl Bar at shoulder length. This will be your starting position.",
+    "As you breathe in, slowly lower the bar until your upper arm is extended and the biceps is fully stretched.",
+    "As you exhale, use the biceps to curl the weight up until your biceps is fully contracted and the bar is at shoulder height. Squeeze the biceps hard and hold this position for a second.",
+    "Repeat for the recommended amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/preacher_curl_0.webp",
+    "exercises/img/preacher_curl_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/qOgPVf6.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Seat",
+      "cue": "Armpits snug on the top of the pad."
+     },
+     {
+      "area": "Arms",
+      "cue": "Back of the upper arms flat on the pad."
+     },
+     {
+      "area": "Range",
+      "cue": "Lower until arms are almost straight, don't hyper-extend the elbow."
+     },
+     {
+      "area": "Wrists",
+      "cue": "Neutral wrists."
+     }
+    ],
+    "mistakes": [
+     "Lifting elbows off the pad",
+     "Dropping fast to full lockout",
+     "Shrugging"
+    ],
+    "breathing": "Exhale up, inhale down.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Dumbbell preacher curl",
+      "note": "One arm at a time.",
+      "exerciseId": null
+     },
+     {
+      "level": "alternative",
+      "name": "Machine curl",
+      "note": "Guided version.",
+      "exerciseId": "machine_bicep_curl"
+     }
+    ]
+   }
+  },
+  {
+   "id": "incline_dumbbell_curl",
+   "name": "Incline Dumbbell Curl",
+   "muscleGroup": "BICEPS",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "dumbbell",
+   "level": "beginner",
+   "secondaryMuscles": [],
+   "instructions": [
+    "Sit back on an incline bench with a dumbbell in each hand held at arms length. Keep your elbows close to your torso and rotate the palms of your hands until they are facing forward. This will be your starting position.",
+    "While holding the upper arm stationary, curl the weights forward while contracting the biceps as you breathe out. Only the forearms should move. Continue the movement until your biceps are fully contracted and the dumbbells are at shoulder level. Hold the contracted position for a second.",
+    "Slowly begin to bring the dumbbells back to starting position as your breathe in.",
+    "Repeat for the recommended amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/incline_dumbbell_curl_0.webp",
+    "exercises/img/incline_dumbbell_curl_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/ae9UoXQ.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Bench",
+      "cue": "Incline 45–60°, back and head on the bench."
+     },
+     {
+      "area": "Arms",
+      "cue": "Arms hang straight down behind the torso."
+     },
+     {
+      "area": "Elbows",
+      "cue": "Keep elbows still; don't swing them forward."
+     },
+     {
+      "area": "Range",
+      "cue": "Full stretch at the bottom."
+     }
+    ],
+    "mistakes": [
+     "Shoulders rolling forward",
+     "Elbows coming forward",
+     "Too heavy"
+    ],
+    "breathing": "Exhale as you curl, inhale on the stretch.",
+    "variations": [
+     {
+      "level": "easier",
+      "name": "Standing dumbbell curl",
+      "note": "Less stretch.",
+      "exerciseId": "dumbbell_bicep_curl"
+     }
+    ]
+   }
+  },
+  {
+   "id": "machine_bicep_curl",
+   "name": "Machine Bicep Curl",
+   "muscleGroup": "BICEPS",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "machine",
+   "level": "beginner",
+   "secondaryMuscles": [],
+   "instructions": [
+    "Adjust the seat to the appropriate height and make your weight selection. Place your upper arms against the pads and grasp the handles. This will be your starting position.",
+    "Perform the movement by flexing the elbow, pulling your lower arm towards your upper arm.",
+    "Pause at the top of the movement, and then slowly return the weight to the starting position.",
+    "Avoid returning the weight all the way to the stops until the set is complete to keep tension on the muscles being worked."
+   ],
+   "images": [
+    "exercises/img/machine_bicep_curl_0.webp",
+    "exercises/img/machine_bicep_curl_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/q6y3OhV.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Seat",
+      "cue": "Elbows line up with the machine pivot."
+     },
+     {
+      "area": "Arms",
+      "cue": "Upper arms flat on the pad."
+     },
+     {
+      "area": "Back",
+      "cue": "Sit tall, chest against the pad."
+     },
+     {
+      "area": "Range",
+      "cue": "Full extension without slamming the stack."
+     }
+    ],
+    "mistakes": [
+     "Seat height wrong",
+     "Lifting off the pad",
+     "Jerky reps"
+    ],
+    "breathing": "Exhale up, inhale down.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Preacher curl",
+      "note": "Free-weight version.",
+      "exerciseId": "preacher_curl"
+     }
+    ]
+   }
+  },
+  {
+   "id": "shoulder_press_machine",
+   "name": "Shoulder Press Machine",
+   "muscleGroup": "SHOULDERS",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "machine",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "triceps"
+   ],
+   "instructions": [
+    "Sit down on the Shoulder Press Machine and select the weight.",
+    "Grab the handles to your sides as you keep the elbows bent and in line with your torso. This will be your starting position.",
+    "Now lift the handles as you exhale and you extend the arms fully. At the top of the position make sure that you hold the contraction for a second.",
+    "Lower the handles slowly back to the starting position as you inhale.",
+    "Repeat for the recommended amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/shoulder_press_machine_0.webp",
+    "exercises/img/shoulder_press_machine_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/67n3r98.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Seat",
+      "cue": "Handles start around shoulder / chin height."
+     },
+     {
+      "area": "Back",
+      "cue": "Back flat against the pad, ribs down."
+     },
+     {
+      "area": "Wrists",
+      "cue": "Wrists stacked over elbows."
+     },
+     {
+      "area": "Range",
+      "cue": "Press up without locking hard; lower to shoulder level."
+     }
+    ],
+    "mistakes": [
+     "Arching the lower back off the pad",
+     "Shrugging the shoulders up",
+     "Seat too low"
+    ],
+    "breathing": "Exhale as you press, inhale as you lower.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Dumbbell shoulder press",
+      "note": "Free weights, more stabiliser work.",
+      "exerciseId": "dumbbell_shoulder_press"
+     },
+     {
+      "level": "alternative",
+      "name": "Arnold press",
+      "note": "Rotating press for full deltoid involvement.",
+      "exerciseId": "arnold_press"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dumbbell_shoulder_press",
+   "name": "Dumbbell Shoulder Press",
+   "muscleGroup": "SHOULDERS",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "dumbbell",
+   "level": "intermediate",
+   "secondaryMuscles": [
+    "triceps"
+   ],
+   "instructions": [
+    "While holding a dumbbell in each hand, sit on a military press bench or utility bench that has back support. Place the dumbbells upright on top of your thighs.",
+    "Now raise the dumbbells to shoulder height one at a time using your thighs to help propel them up into position.",
+    "Make sure to rotate your wrists so that the palms of your hands are facing forward. This is your starting position.",
+    "Now, exhale and push the dumbbells upward until they touch at the top.",
+    "Then, after a brief pause at the top contracted position, slowly lower the weights back down to the starting position while inhaling.",
+    "Repeat for the recommended amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/dumbbell_shoulder_press_0.webp",
+    "exercises/img/dumbbell_shoulder_press_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/znQUdHY.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Seat",
+      "cue": "Bench upright (~80–90°), back supported."
+     },
+     {
+      "area": "Elbows",
+      "cue": "Elbows slightly in front of the body, not flared straight out."
+     },
+     {
+      "area": "Core",
+      "cue": "Brace; ribs stay down, no big back arch."
+     },
+     {
+      "area": "Path",
+      "cue": "Press up and slightly in, lower to about ear level."
+     }
+    ],
+    "mistakes": [
+     "Over-arching the lower back",
+     "Dumbbells drifting forward",
+     "Bouncing at the bottom"
+    ],
+    "breathing": "Exhale up, inhale down.",
+    "variations": [
+     {
+      "level": "easier",
+      "name": "Shoulder press machine",
+      "note": "Guided path.",
+      "exerciseId": "shoulder_press_machine"
+     },
+     {
+      "level": "alternative",
+      "name": "Neutral-grip press",
+      "note": "Palms facing in, shoulder friendly.",
+      "exerciseId": null
+     },
+     {
+      "level": "alternative",
+      "name": "Arnold press",
+      "note": "Rotation adds front-delt work.",
+      "exerciseId": "arnold_press"
+     }
+    ]
+   }
+  },
+  {
+   "id": "arnold_press",
+   "name": "Arnold Press",
+   "muscleGroup": "SHOULDERS",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "dumbbell",
+   "level": "intermediate",
+   "secondaryMuscles": [
+    "triceps"
+   ],
+   "instructions": [
+    "Sit on an exercise bench with back support and hold two dumbbells in front of you at about upper chest level with your palms facing your body and your elbows bent. Tip: Your arms should be next to your torso. The starting position should look like the contracted portion of a dumbbell curl.",
+    "Now to perform the movement, raise the dumbbells as you rotate the palms of your hands until they are facing forward.",
+    "Continue lifting the dumbbells until your arms are extended above you in straight arm position. Breathe out as you perform this portion of the movement.",
+    "After a second pause at the top, begin to lower the dumbbells to the original position by rotating the palms of your hands towards you. Tip: The left arm will be rotated in a counter clockwise manner while the right one will be rotated clockwise. Breathe in as you perform this portion of the movement.",
+    "Repeat for the recommended amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/arnold_press_0.webp",
+    "exercises/img/arnold_press_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/eOrFCnx.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Start",
+      "cue": "Dumbbells at chin height, palms facing you."
+     },
+     {
+      "area": "Rotation",
+      "cue": "Rotate palms forward smoothly as you press up."
+     },
+     {
+      "area": "Back",
+      "cue": "Sit tall with back support, ribs down."
+     },
+     {
+      "area": "Elbows",
+      "cue": "Keep elbows under the wrists through the turn."
+     }
+    ],
+    "mistakes": [
+     "Rushing the rotation",
+     "Arching the back",
+     "Too heavy"
+    ],
+    "breathing": "Exhale on the press, inhale on the way down.",
+    "variations": [
+     {
+      "level": "easier",
+      "name": "Dumbbell shoulder press",
+      "note": "No rotation.",
+      "exerciseId": "dumbbell_shoulder_press"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dumbbell_lateral_raise",
+   "name": "Dumbbell Lateral Raise",
+   "muscleGroup": "SHOULDERS",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "dumbbell",
+   "level": "beginner",
+   "secondaryMuscles": [],
+   "instructions": [
+    "Pick a couple of dumbbells and stand with a straight torso and the dumbbells by your side at arms length with the palms of the hand facing you. This will be your starting position.",
+    "While maintaining the torso in a stationary position (no swinging), lift the dumbbells to your side with a slight bend on the elbow and the hands slightly tilted forward as if pouring water in a glass. Continue to go up until you arms are parallel to the floor. Exhale as you execute this movement and pause for a second at the top.",
+    "Lower the dumbbells back down slowly to the starting position as you inhale.",
+    "Repeat for the recommended amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/dumbbell_lateral_raise_0.webp",
+    "exercises/img/dumbbell_lateral_raise_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/DsgkuIt.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Stance",
+      "cue": "Stand tall, slight forward lean, knees soft."
+     },
+     {
+      "area": "Elbows",
+      "cue": "Slight bend; lead the lift with the elbows, not the hands."
+     },
+     {
+      "area": "Height",
+      "cue": "Raise to shoulder height only, arms in a slight 'Y'."
+     },
+     {
+      "area": "Shoulders",
+      "cue": "Keep shoulders down; don't shrug the weight up."
+     },
+     {
+      "area": "Weight",
+      "cue": "Go light (2–5 kg) and controlled; this muscle is small."
+     }
+    ],
+    "mistakes": [
+     "Swinging with the body",
+     "Shrugging (traps take over)",
+     "Lifting above shoulder height",
+     "Weight too heavy"
+    ],
+    "breathing": "Exhale as you raise, inhale as you lower slowly.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Seated lateral raise",
+      "note": "Removes body swing.",
+      "exerciseId": null
+     },
+     {
+      "level": "alternative",
+      "name": "Cable lateral raise",
+      "note": "Constant tension at the bottom.",
+      "exerciseId": null
+     },
+     {
+      "level": "alternative",
+      "name": "Lean-away lateral raise",
+      "note": "Hold a post and lean away for a longer range.",
+      "exerciseId": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "dumbbell_front_raise",
+   "name": "Dumbbell Front Raise",
+   "muscleGroup": "SHOULDERS",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "dumbbell",
+   "level": "beginner",
+   "secondaryMuscles": [],
+   "instructions": [
+    "Pick a couple of dumbbells and stand with a straight torso and the dumbbells on front of your thighs at arms length with the palms of the hand facing your thighs. This will be your starting position.",
+    "While maintaining the torso stationary (no swinging), lift the left dumbbell to the front with a slight bend on the elbow and the palms of the hands always facing down. Continue to go up until you arm is slightly above parallel to the floor. Exhale as you execute this portion of the movement and pause for a second at the top. Inhale after the second pause.",
+    "Now lower the dumbbell back down slowly to the starting position as you simultaneously lift the right dumbbell.",
+    "Continue alternating in this fashion until all of the recommended amount of repetitions have been performed for each arm."
+   ],
+   "images": [
+    "exercises/img/dumbbell_front_raise_0.webp",
+    "exercises/img/dumbbell_front_raise_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/3eGE2JC.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Stance",
+      "cue": "Stand tall, core braced."
+     },
+     {
+      "area": "Arms",
+      "cue": "Slight elbow bend, raise straight in front."
+     },
+     {
+      "area": "Height",
+      "cue": "Stop at shoulder height."
+     },
+     {
+      "area": "Torso",
+      "cue": "No leaning back to lift."
+     }
+    ],
+    "mistakes": [
+     "Swinging",
+     "Going above the head",
+     "Arching the back"
+    ],
+    "breathing": "Exhale up, inhale down.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Alternating front raise",
+      "note": "One arm at a time.",
+      "exerciseId": null
+     },
+     {
+      "level": "alternative",
+      "name": "Plate front raise",
+      "note": "Hold one plate with both hands.",
+      "exerciseId": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "reverse_flyes",
+   "name": "Reverse Flyes",
+   "muscleGroup": "SHOULDERS",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "dumbbell",
+   "level": "beginner",
+   "secondaryMuscles": [],
+   "instructions": [
+    "To begin, lie down on an incline bench with the chest and stomach pressing against the incline. Have the dumbbells in each hand with the palms facing each other (neutral grip).",
+    "Extend the arms in front of you so that they are perpendicular to the angle of the bench. The legs should be stationary while applying pressure with the ball of your toes. This is the starting position.",
+    "Maintaining the slight bend of the elbows, move the weights out and away from each other (to the side) in an arc motion while exhaling. Tip: Try to squeeze your shoulder blades together to get the best results from this exercise.",
+    "The arms should be elevated until they are parallel to the floor.",
+    "Feel the contraction and slowly lower the weights back down to the starting position while inhaling.",
+    "Repeat for the recommended amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/reverse_flyes_0.webp",
+    "exercises/img/reverse_flyes_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/EAs3xL9.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Hips",
+      "cue": "Hinge forward until the torso is nearly parallel to the floor."
+     },
+     {
+      "area": "Back",
+      "cue": "Flat back, neck neutral."
+     },
+     {
+      "area": "Arms",
+      "cue": "Soft elbows; open the arms out to the sides."
+     },
+     {
+      "area": "Shoulders",
+      "cue": "Squeeze shoulder blades at the top without shrugging."
+     }
+    ],
+    "mistakes": [
+     "Rounding the back",
+     "Using momentum",
+     "Shrugging"
+    ],
+    "breathing": "Exhale as the arms open, inhale as they lower.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Machine reverse fly",
+      "note": "Chest-supported.",
+      "exerciseId": null
+     },
+     {
+      "level": "alternative",
+      "name": "Face pull",
+      "note": "Cable rear-delt option.",
+      "exerciseId": "face_pull"
+     }
+    ]
+   }
+  },
+  {
+   "id": "shrugs",
+   "name": "Dumbbell Shrugs",
+   "muscleGroup": "SHOULDERS",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "dumbbell",
+   "level": "beginner",
+   "secondaryMuscles": [],
+   "instructions": [
+    "Stand erect with a dumbbell on each hand (palms facing your torso), arms extended on the sides.",
+    "Lift the dumbbells by elevating the shoulders as high as possible while you exhale. Hold the contraction at the top for a second. Tip: The arms should remain extended at all times. Refrain from using the biceps to help lift the dumbbells. Only the shoulders should be moving up and down.",
+    "Lower the dumbbells back to the original position.",
+    "Repeat for the recommended amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/shrugs_0.webp",
+    "exercises/img/shrugs_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/NJzBsGJ.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Stance",
+      "cue": "Stand tall, dumbbells at your sides."
+     },
+     {
+      "area": "Movement",
+      "cue": "Lift shoulders straight up toward the ears, hold 1 s."
+     },
+     {
+      "area": "Neck",
+      "cue": "Keep the chin neutral, don't jut the head forward."
+     },
+     {
+      "area": "Arms",
+      "cue": "Arms stay straight; no rolling the shoulders."
+     }
+    ],
+    "mistakes": [
+     "Rolling the shoulders in circles",
+     "Bending the elbows",
+     "Head poking forward"
+    ],
+    "breathing": "Exhale up, inhale down.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Barbell shrug",
+      "note": "Heavier loading.",
+      "exerciseId": null
+     },
+     {
+      "level": "alternative",
+      "name": "Machine shrug",
+      "note": "Guided.",
+      "exerciseId": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "arm_circles",
+   "name": "Arm Circles (Warm-up)",
+   "muscleGroup": "SHOULDERS",
+   "trackingType": "DURATION",
+   "equipment": "none",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "traps"
+   ],
+   "instructions": [
+    "Stand up and extend your arms straight out by the sides. The arms should be parallel to the floor and perpendicular (90-degree angle) to your torso. This will be your starting position.",
+    "Slowly start to make circles of about 1 foot in diameter with each outstretched arm. Breathe normally as you perform the movement.",
+    "Continue the circular motion of the outstretched arms for about ten seconds. Then reverse the movement, going the opposite direction."
+   ],
+   "images": [
+    "exercises/img/arm_circles_0.webp",
+    "exercises/img/arm_circles_1.webp"
+   ],
+   "gifUrl": null,
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Stance",
+      "cue": "Stand tall, arms straight out to the sides."
+     },
+     {
+      "area": "Movement",
+      "cue": "Start with small circles, gradually make them bigger."
+     },
+     {
+      "area": "Direction",
+      "cue": "Do both forward and backward."
+     },
+     {
+      "area": "Shoulders",
+      "cue": "Keep shoulders relaxed and down."
+     }
+    ],
+    "mistakes": [
+     "Rushing",
+     "Shrugging",
+     "Skipping the warm-up entirely"
+    ],
+    "breathing": "Breathe normally and steadily.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Band pull-aparts",
+      "note": "Great shoulder warm-up.",
+      "exerciseId": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "bodyweight_squat",
+   "name": "Bodyweight Squat",
+   "muscleGroup": "LEGS",
+   "trackingType": "REPS",
+   "equipment": "body only",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "instructions": [
+    "Stand with your feet shoulder width apart. You can place your hands behind your head. This will be your starting position.",
+    "Begin the movement by flexing your knees and hips, sitting back with your hips.",
+    "Continue down to full depth if you are able,and quickly reverse the motion until you return to the starting position. As you squat, keep your head and chest up and push your knees out."
+   ],
+   "images": [
+    "exercises/img/bodyweight_squat_0.webp",
+    "exercises/img/bodyweight_squat_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/6YUfHPL.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Feet",
+      "cue": "Shoulder-width, toes turned out 10–30°, whole foot on the floor."
+     },
+     {
+      "area": "Knees",
+      "cue": "Knees track over the toes; don't let them cave inward."
+     },
+     {
+      "area": "Back",
+      "cue": "Chest up, neutral spine; no rounding at the bottom."
+     },
+     {
+      "area": "Hips",
+      "cue": "Sit down and back between the heels, as deep as you can keep a flat back."
+     },
+     {
+      "area": "Arms",
+      "cue": "Arms forward for balance."
+     }
+    ],
+    "mistakes": [
+     "Heels lifting",
+     "Knees caving in",
+     "Rounding the lower back at the bottom",
+     "Leaning too far forward"
+    ],
+    "breathing": "Inhale as you sit down, exhale as you stand.",
+    "variations": [
+     {
+      "level": "easier",
+      "name": "Box squat",
+      "note": "Sit down to a bench to learn depth.",
+      "exerciseId": null
+     },
+     {
+      "level": "harder",
+      "name": "Dumbbell / goblet squat",
+      "note": "Add load.",
+      "exerciseId": "dumbbell_squat"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dumbbell_squat",
+   "name": "Dumbbell Squat",
+   "muscleGroup": "LEGS",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "dumbbell",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "hamstrings",
+    "lower back"
+   ],
+   "instructions": [
+    "Stand up straight while holding a dumbbell on each hand (palms facing the side of your legs).",
+    "Position your legs using a shoulder width medium stance with the toes slightly pointed out. Keep your head up at all times as looking down will get you off balance and also maintain a straight back. This will be your starting position. Note: For the purposes of this discussion we will use the medium stance described above which targets overall development; however you can choose any of the three stances discussed in the foot stances section.",
+    "Begin to slowly lower your torso by bending the knees as you maintain a straight posture with the head up. Continue down until your thighs are parallel to the floor. Tip: If you performed the exercise correctly, the front of the knees should make an imaginary straight line with the toes that is perpendicular to the front. If your knees are past that imaginary line (if they are past your toes) then you are placing undue stress on the knee and the exercise has been performed incorrectly.",
+    "Begin to raise your torso as you exhale by pushing the floor with the heel of your foot mainly as you straighten the legs again and go back to the starting position.",
+    "Repeat for the recommended amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/dumbbell_squat_0.webp",
+    "exercises/img/dumbbell_squat_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/HsvHqgf.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Feet",
+      "cue": "Shoulder-width, toes turned out 10–30°, whole foot on the floor."
+     },
+     {
+      "area": "Knees",
+      "cue": "Knees track over the toes; don't let them cave inward."
+     },
+     {
+      "area": "Back",
+      "cue": "Chest up, neutral spine; no rounding at the bottom."
+     },
+     {
+      "area": "Hips",
+      "cue": "Sit down and back between the heels, as deep as you can keep a flat back."
+     },
+     {
+      "area": "Weight",
+      "cue": "Dumbbells at your sides, or one held at the chest (goblet)."
+     }
+    ],
+    "mistakes": [
+     "Knees caving",
+     "Chest collapsing forward",
+     "Heels lifting"
+    ],
+    "breathing": "Big breath and brace at the top, exhale as you stand up.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Goblet squat",
+      "note": "Weight at the chest keeps you upright.",
+      "exerciseId": null
+     },
+     {
+      "level": "harder",
+      "name": "Barbell back squat",
+      "note": "Heavier loading.",
+      "exerciseId": "barbell_squat"
+     },
+     {
+      "level": "alternative",
+      "name": "Leg press",
+      "note": "Machine version with back support.",
+      "exerciseId": "leg_press"
+     }
+    ]
+   }
+  },
+  {
+   "id": "barbell_squat",
+   "name": "Barbell Back Squat",
+   "muscleGroup": "LEGS",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "barbell",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "hamstrings",
+    "lower back"
+   ],
+   "instructions": [
+    "This exercise is best performed inside a squat rack for safety purposes. To begin, first set the bar on a rack to just below shoulder level. Once the correct height is chosen and the bar is loaded, step under the bar and place the back of your shoulders (slightly below the neck) across it.",
+    "Hold on to the bar using both arms at each side and lift it off the rack by first pushing with your legs and at the same time straightening your torso.",
+    "Step away from the rack and position your legs using a shoulder width medium stance with the toes slightly pointed out. Keep your head up at all times and also maintain a straight back. This will be your starting position. (Note: For the purposes of this discussion we will use the medium stance described above which targets overall development; however you can choose any of the three stances discussed in the foot stances section).",
+    "Begin to slowly lower the bar by bending the knees and hips as you maintain a straight posture with the head up. Continue down until the angle between the upper leg and the calves becomes slightly less than 90-degrees. Inhale as you perform this portion of the movement. Tip: If you performed the exercise correctly, the front of the knees should make an imaginary straight line with the toes that is perpendicular to the front. If your knees are past that imaginary line (if they are past your toes) then you are placing undue stress on the knee and the exercise has been performed incorrectly.",
+    "Begin to raise the bar as you exhale by pushing the floor with the heel of your foot as you straighten the legs again and go back to the starting position.",
+    "Repeat for the recommended amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/barbell_squat_0.webp",
+    "exercises/img/barbell_squat_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/iYzB0Cz.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Feet",
+      "cue": "Shoulder-width, toes turned out 10–30°, whole foot on the floor."
+     },
+     {
+      "area": "Knees",
+      "cue": "Knees track over the toes; don't let them cave inward."
+     },
+     {
+      "area": "Back",
+      "cue": "Chest up, neutral spine; no rounding at the bottom."
+     },
+     {
+      "area": "Hips",
+      "cue": "Sit down and back between the heels, as deep as you can keep a flat back."
+     },
+     {
+      "area": "Bar",
+      "cue": "Bar on the upper traps, hands just outside the shoulders."
+     },
+     {
+      "area": "Safety",
+      "cue": "Use the rack safety bars."
+     }
+    ],
+    "mistakes": [
+     "Knees caving",
+     "Good-morning squat (hips rise first)",
+     "Butt wink / rounding at depth"
+    ],
+    "breathing": "Brace with a big breath before each rep, exhale at the top.",
+    "variations": [
+     {
+      "level": "easier",
+      "name": "Goblet squat",
+      "note": "Learn the pattern.",
+      "exerciseId": "dumbbell_squat"
+     },
+     {
+      "level": "alternative",
+      "name": "Front squat",
+      "note": "Bar on the front of the shoulders, more upright.",
+      "exerciseId": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "leg_press",
+   "name": "Leg Press",
+   "muscleGroup": "LEGS",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "machine",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "hamstrings"
+   ],
+   "instructions": [
+    "Using a leg press machine, sit down on the machine and place your legs on the platform directly in front of you at a medium (shoulder width) foot stance. (Note: For the purposes of this discussion we will use the medium stance described above which targets overall development; however you can choose any of the three stances described in the foot positioning section).",
+    "Lower the safety bars holding the weighted platform in place and press the platform all the way up until your legs are fully extended in front of you. Tip: Make sure that you do not lock your knees. Your torso and the legs should make a perfect 90-degree angle. This will be your starting position.",
+    "As you inhale, slowly lower the platform until your upper and lower legs make a 90-degree angle.",
+    "Pushing mainly with the heels of your feet and using the quadriceps go back to the starting position as you exhale.",
+    "Repeat for the recommended amount of repetitions and ensure to lock the safety pins properly once you are done. You do not want that platform falling on you fully loaded."
+   ],
+   "images": [
+    "exercises/img/leg_press_0.webp",
+    "exercises/img/leg_press_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/10Z2DXU.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Back",
+      "cue": "Lower back and hips stay pressed into the seat."
+     },
+     {
+      "area": "Feet",
+      "cue": "Shoulder-width, mid-platform."
+     },
+     {
+      "area": "Knees",
+      "cue": "Track over the toes; don't lock them out at the top."
+     },
+     {
+      "area": "Depth",
+      "cue": "Lower until knees reach ~90°, stop before your hips curl off the pad."
+     }
+    ],
+    "mistakes": [
+     "Hips lifting off the seat",
+     "Locking the knees",
+     "Feet too low (knee stress)"
+    ],
+    "breathing": "Inhale as you lower, exhale as you press.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "High & wide feet",
+      "note": "Biases glutes/hamstrings.",
+      "exerciseId": null
+     },
+     {
+      "level": "alternative",
+      "name": "Low & narrow feet",
+      "note": "Biases quads.",
+      "exerciseId": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "leg_extension",
+   "name": "Leg Extension",
+   "muscleGroup": "LEGS",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "machine",
+   "level": "beginner",
+   "secondaryMuscles": [],
+   "instructions": [
+    "For this exercise you will need to use a leg extension machine. First choose your weight and sit on the machine with your legs under the pad (feet pointed forward) and the hands holding the side bars. This will be your starting position. Tip: You will need to adjust the pad so that it falls on top of your lower leg (just above your feet). Also, make sure that your legs form a 90-degree angle between the lower and upper leg. If the angle is less than 90-degrees then that means the knee is over the toes which in turn creates undue stress at the knee joint. If the machine is designed that way, either look for another machine or just make sure that when you start executing the exercise you stop going down once you hit the 90-degree angle.",
+    "Using your quadriceps, extend your legs to the maximum as you exhale. Ensure that the rest of the body remains stationary on the seat. Pause a second on the contracted position.",
+    "Slowly lower the weight back to the original position as you inhale, ensuring that you do not go past the 90-degree angle limit.",
+    "Repeat for the recommended amount of times."
+   ],
+   "images": [
+    "exercises/img/leg_extension_0.webp",
+    "exercises/img/leg_extension_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/my33uHU.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Seat",
+      "cue": "Knee joint lines up with the machine pivot."
+     },
+     {
+      "area": "Pad",
+      "cue": "Ankle pad just above the ankles."
+     },
+     {
+      "area": "Back",
+      "cue": "Sit back, grip the handles."
+     },
+     {
+      "area": "Top",
+      "cue": "Squeeze the quads for 1 s at the top."
+     }
+    ],
+    "mistakes": [
+     "Swinging the weight",
+     "Lifting the hips",
+     "Seat misaligned"
+    ],
+    "breathing": "Exhale up, inhale down.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Single-leg extension",
+      "note": "One leg at a time.",
+      "exerciseId": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "leg_curl",
+   "name": "Leg Curl",
+   "muscleGroup": "LEGS",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "machine",
+   "level": "beginner",
+   "secondaryMuscles": [],
+   "instructions": [
+    "Adjust the machine lever to fit your height and lie face down on the leg curl machine with the pad of the lever on the back of your legs (just a few inches under the calves). Tip: Preferably use a leg curl machine that is angled as opposed to flat since an angled position is more favorable for hamstrings recruitment.",
+    "Keeping the torso flat on the bench, ensure your legs are fully stretched and grab the side handles of the machine. Position your toes straight (or you can also use any of the other two stances described on the foot positioning section). This will be your starting position.",
+    "As you exhale, curl your legs up as far as possible without lifting the upper legs from the pad. Once you hit the fully contracted position, hold it for a second.",
+    "As you inhale, bring the legs back to the initial position. Repeat for the recommended amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/leg_curl_0.webp",
+    "exercises/img/leg_curl_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/17lJ1kr.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Position",
+      "cue": "Knees just off the bench edge, pad above the heels."
+     },
+     {
+      "area": "Hips",
+      "cue": "Hips pressed into the bench; don't let them lift."
+     },
+     {
+      "area": "Range",
+      "cue": "Curl heels toward your glutes, lower slowly."
+     },
+     {
+      "area": "Feet",
+      "cue": "Point toes slightly up (dorsiflexed)."
+     }
+    ],
+    "mistakes": [
+     "Hips lifting",
+     "Jerking",
+     "Short range"
+    ],
+    "breathing": "Exhale as you curl, inhale as you lower.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Seated leg curl",
+      "note": "Seated machine.",
+      "exerciseId": "seated_leg_curl"
+     },
+     {
+      "level": "alternative",
+      "name": "Romanian deadlift",
+      "note": "Hinge-based hamstring work.",
+      "exerciseId": "romanian_deadlift"
+     }
+    ]
+   }
+  },
+  {
+   "id": "seated_leg_curl",
+   "name": "Seated Leg Curl",
+   "muscleGroup": "LEGS",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "machine",
+   "level": "beginner",
+   "secondaryMuscles": [],
+   "instructions": [
+    "Adjust the machine lever to fit your height and sit on the machine with your back against the back support pad.",
+    "Place the back of lower leg on top of padded lever (just a few inches under the calves) and secure the lap pad against your thighs, just above the knees. Then grasp the side handles on the machine as you point your toes straight (or you can also use any of the other two stances) and ensure that the legs are fully straight right in front of you. This will be your starting position.",
+    "As you exhale, pull the machine lever as far as possible to the back of your thighs by flexing at the knees. Keep your torso stationary at all times. Hold the contracted position for a second.",
+    "Slowly return to the starting position as you breathe in.",
+    "Repeat for the recommended amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/seated_leg_curl_0.webp",
+    "exercises/img/seated_leg_curl_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/Zg3XY7P.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Seat",
+      "cue": "Knees aligned with the pivot, thigh pad snug."
+     },
+     {
+      "area": "Back",
+      "cue": "Sit tall against the pad."
+     },
+     {
+      "area": "Range",
+      "cue": "Full curl down, controlled return."
+     },
+     {
+      "area": "Feet",
+      "cue": "Toes pulled up."
+     }
+    ],
+    "mistakes": [
+     "Loose thigh pad",
+     "Fast negatives",
+     "Half reps"
+    ],
+    "breathing": "Exhale as you curl, inhale on the return.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Lying leg curl",
+      "note": "Lying machine.",
+      "exerciseId": "leg_curl"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dumbbell_lunges",
+   "name": "Dumbbell Lunges",
+   "muscleGroup": "LEGS",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "dumbbell",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "hamstrings"
+   ],
+   "instructions": [
+    "Stand with your torso upright holding two dumbbells in your hands by your sides. This will be your starting position.",
+    "Step forward with your right leg around 2 feet or so from the foot being left stationary behind and lower your upper body down, while keeping the torso upright and maintaining balance. Inhale as you go down. Note: As in the other exercises, do not allow your knee to go forward beyond your toes as you come down, as this will put undue stress on the knee joint. Make sure that you keep your front shin perpendicular to the ground.",
+    "Using mainly the heel of your foot, push up and go back to the starting position as you exhale.",
+    "Repeat the movement for the recommended amount of repetitions and then perform with the left leg."
+   ],
+   "images": [
+    "exercises/img/dumbbell_lunges_0.webp",
+    "exercises/img/dumbbell_lunges_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/RRWFUcw.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Torso",
+      "cue": "Upright chest, eyes forward."
+     },
+     {
+      "area": "Front knee",
+      "cue": "Over the middle of the foot, not caving in."
+     },
+     {
+      "area": "Back knee",
+      "cue": "Lower toward the floor until both knees are ~90°."
+     },
+     {
+      "area": "Step",
+      "cue": "Long enough step that the front heel stays down."
+     }
+    ],
+    "mistakes": [
+     "Short steps (knee far past toes)",
+     "Leaning forward",
+     "Front knee caving"
+    ],
+    "breathing": "Inhale down, exhale up.",
+    "variations": [
+     {
+      "level": "easier",
+      "name": "Static split squat",
+      "note": "Feet stay in place.",
+      "exerciseId": null
+     },
+     {
+      "level": "alternative",
+      "name": "Reverse lunge",
+      "note": "Step back, easier on the knees.",
+      "exerciseId": null
+     },
+     {
+      "level": "harder",
+      "name": "Walking lunge",
+      "note": "Continuous steps.",
+      "exerciseId": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "romanian_deadlift",
+   "name": "Romanian Deadlift",
+   "muscleGroup": "LEGS",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "barbell",
+   "level": "intermediate",
+   "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "lower back"
+   ],
+   "instructions": [
+    "Put a barbell in front of you on the ground and grab it using a pronated (palms facing down) grip that a little wider than shoulder width. Tip: Depending on the weight used, you may need wrist wraps to perform the exercise and also a raised platform in order to allow for better range of motion.",
+    "Bend the knees slightly and keep the shins vertical, hips back and back straight. This will be your starting position.",
+    "Keeping your back and arms completely straight at all times, use your hips to lift the bar as you exhale. Tip: The movement should not be fast but steady and under control.",
+    "Once you are standing completely straight up, lower the bar by pushing the hips back, only slightly bending the knees, unlike when squatting. Tip: Take a deep breath at the start of the movement and keep your chest up. Hold your breath as you lower and exhale as you complete the movement.",
+    "Repeat for the recommended amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/romanian_deadlift_0.webp",
+    "exercises/img/romanian_deadlift_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/o6LqKKP.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Knees",
+      "cue": "Soft bend that stays the same the whole rep."
+     },
+     {
+      "area": "Hips",
+      "cue": "Push hips back like closing a car door with your butt."
+     },
+     {
+      "area": "Back",
+      "cue": "Flat back, chest proud, lats tight."
+     },
+     {
+      "area": "Bar path",
+      "cue": "Bar slides down the thighs; stop when hamstrings are stretched (around mid-shin)."
+     }
+    ],
+    "mistakes": [
+     "Rounding the back",
+     "Squatting instead of hinging",
+     "Bar drifting away from the legs"
+    ],
+    "breathing": "Inhale as you hinge down, exhale as you stand.",
+    "variations": [
+     {
+      "level": "easier",
+      "name": "Dumbbell RDL",
+      "note": "Lighter, easier to balance.",
+      "exerciseId": null
+     },
+     {
+      "level": "alternative",
+      "name": "Single-leg RDL",
+      "note": "Balance + hamstrings.",
+      "exerciseId": null
+     },
+     {
+      "level": "alternative",
+      "name": "Lying leg curl",
+      "note": "Machine hamstrings.",
+      "exerciseId": "leg_curl"
+     }
+    ]
+   }
+  },
+  {
+   "id": "hip_thrust",
+   "name": "Barbell Hip Thrust",
+   "muscleGroup": "LEGS",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "barbell",
+   "level": "intermediate",
+   "secondaryMuscles": [
+    "calves",
+    "hamstrings"
+   ],
+   "instructions": [
+    "Begin seated on the ground with a bench directly behind you. Have a loaded barbell over your legs. Using a fat bar or having a pad on the bar can greatly reduce the discomfort caused by this exercise.",
+    "Roll the bar so that it is directly above your hips, and lean back against the bench so that your shoulder blades are near the top of it.",
+    "Begin the movement by driving through your feet, extending your hips vertically through the bar. Your weight should be supported by your shoulder blades and your feet. Extend as far as possible, then reverse the motion to return to the starting position."
+   ],
+   "images": [
+    "exercises/img/hip_thrust_0.webp",
+    "exercises/img/hip_thrust_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/qKBpF7I.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Bench",
+      "cue": "Upper back (below the shoulder blades) on the bench edge."
+     },
+     {
+      "area": "Feet",
+      "cue": "Shins vertical at the top."
+     },
+     {
+      "area": "Chin",
+      "cue": "Chin tucked, ribs down; look forward not up."
+     },
+     {
+      "area": "Top",
+      "cue": "Squeeze glutes hard; body flat like a table, don't over-arch."
+     }
+    ],
+    "mistakes": [
+     "Over-arching the lower back",
+     "Feet too far / too close",
+     "Pushing through toes"
+    ],
+    "breathing": "Exhale as you drive up, inhale as you lower.",
+    "variations": [
+     {
+      "level": "easier",
+      "name": "Glute bridge",
+      "note": "From the floor, no bench.",
+      "exerciseId": null
+     },
+     {
+      "level": "alternative",
+      "name": "Single-leg hip thrust",
+      "note": "One leg for more challenge.",
+      "exerciseId": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "standing_calf_raise",
+   "name": "Standing Calf Raise",
+   "muscleGroup": "LEGS",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "machine",
+   "level": "beginner",
+   "secondaryMuscles": [],
+   "instructions": [
+    "Adjust the padded lever of the calf raise machine to fit your height.",
+    "Place your shoulders under the pads provided and position your toes facing forward (or using any of the two other positions described at the beginning of the chapter). The balls of your feet should be secured on top of the calf block with the heels extending off it. Push the lever up by extending your hips and knees until your torso is standing erect. The knees should be kept with a slight bend; never locked. Toes should be facing forward, outwards or inwards as described at the beginning of the chapter. This will be your starting position.",
+    "Raise your heels as you breathe out by extending your ankles as high as possible and flexing your calf. Ensure that the knee is kept stationary at all times. There should be no bending at any time. Hold the contracted position by a second before you start to go back down.",
+    "Go back slowly to the starting position as you breathe in by lowering your heels as you bend the ankles until calves are stretched.",
+    "Repeat for the recommended amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/standing_calf_raise_0.webp",
+    "exercises/img/standing_calf_raise_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/ykUOVze.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Feet",
+      "cue": "Balls of the feet on the edge, heels free."
+     },
+     {
+      "area": "Knees",
+      "cue": "Straight but not locked."
+     },
+     {
+      "area": "Range",
+      "cue": "Full stretch at the bottom, rise as high as possible."
+     },
+     {
+      "area": "Tempo",
+      "cue": "Pause 1 s at the top and bottom."
+     }
+    ],
+    "mistakes": [
+     "Bouncing",
+     "Bent knees",
+     "Short range"
+    ],
+    "breathing": "Exhale up, inhale down.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Seated calf raise",
+      "note": "Bent knees target the soleus.",
+      "exerciseId": "seated_calf_raise"
+     },
+     {
+      "level": "easier",
+      "name": "Bodyweight calf raise",
+      "note": "On a step, no weight.",
+      "exerciseId": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "seated_calf_raise",
+   "name": "Seated Calf Raise",
+   "muscleGroup": "LEGS",
+   "trackingType": "WEIGHT_REPS",
+   "equipment": "machine",
+   "level": "beginner",
+   "secondaryMuscles": [],
+   "instructions": [
+    "Sit on the machine and place your toes on the lower portion of the platform provided with the heels extending off. Choose the toe positioning of your choice (forward, in, or out) as per the beginning of this chapter.",
+    "Place your lower thighs under the lever pad, which will need to be adjusted according to the height of your thighs. Now place your hands on top of the lever pad in order to prevent it from slipping forward.",
+    "Lift the lever slightly by pushing your heels up and release the safety bar. This will be your starting position.",
+    "Slowly lower your heels by bending at the ankles until the calves are fully stretched. Inhale as you perform this movement.",
+    "Raise the heels by extending the ankles as high as possible as you contract the calves and breathe out. Hold the top contraction for a second.",
+    "Repeat for the recommended amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/seated_calf_raise_0.webp",
+    "exercises/img/seated_calf_raise_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/bOOdeyc.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Pad",
+      "cue": "Knee pad snug on the lower thighs."
+     },
+     {
+      "area": "Feet",
+      "cue": "Balls of feet on the platform."
+     },
+     {
+      "area": "Range",
+      "cue": "Deep stretch then full rise."
+     },
+     {
+      "area": "Tempo",
+      "cue": "Slow and controlled."
+     }
+    ],
+    "mistakes": [
+     "Bouncing",
+     "Partial reps"
+    ],
+    "breathing": "Exhale up, inhale down.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Standing calf raise",
+      "note": "Straight-knee version.",
+      "exerciseId": "standing_calf_raise"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plank",
+   "name": "Plank",
+   "muscleGroup": "CORE",
+   "trackingType": "DURATION",
+   "equipment": "body only",
+   "level": "beginner",
+   "secondaryMuscles": [],
+   "instructions": [
+    "Get into a prone position on the floor, supporting your weight on your toes and your forearms. Your arms are bent and directly below the shoulder.",
+    "Keep your body straight at all times, and hold this position as long as possible. To increase difficulty, an arm or leg can be raised."
+   ],
+   "images": [
+    "exercises/img/plank_0.webp",
+    "exercises/img/plank_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/VBAWRPG.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Elbows",
+      "cue": "Directly under the shoulders, forearms parallel."
+     },
+     {
+      "area": "Back",
+      "cue": "Straight line from head to heels."
+     },
+     {
+      "area": "Core",
+      "cue": "Squeeze glutes and pull belly button toward the spine."
+     },
+     {
+      "area": "Neck",
+      "cue": "Neutral, eyes on the floor."
+     }
+    ],
+    "mistakes": [
+     "Hips sagging",
+     "Hips piked high",
+     "Holding your breath"
+    ],
+    "breathing": "Breathe slowly and steadily throughout the hold.",
+    "variations": [
+     {
+      "level": "easier",
+      "name": "Knee plank",
+      "note": "Knees on the floor.",
+      "exerciseId": null
+     },
+     {
+      "level": "harder",
+      "name": "Plank with shoulder taps",
+      "note": "Tap opposite shoulder, hips still.",
+      "exerciseId": null
+     },
+     {
+      "level": "alternative",
+      "name": "Side plank",
+      "note": "Targets the obliques.",
+      "exerciseId": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "crunches",
+   "name": "Crunches",
+   "muscleGroup": "CORE",
+   "trackingType": "REPS",
+   "equipment": "body only",
+   "level": "beginner",
+   "secondaryMuscles": [],
+   "instructions": [
+    "Lie flat on your back with your feet flat on the ground, or resting on a bench with your knees bent at a 90 degree angle. If you are resting your feet on a bench, place them three to four inches apart and point your toes inward so they touch.",
+    "Now place your hands lightly on either side of your head keeping your elbows in. Tip: Don't lock your fingers behind your head.",
+    "While pushing the small of your back down in the floor to better isolate your abdominal muscles, begin to roll your shoulders off the floor.",
+    "Continue to push down as hard as you can with your lower back as you contract your abdominals and exhale. Your shoulders should come up off the floor only about four inches, and your lower back should remain on the floor. At the top of the movement, contract your abdominals hard and keep the contraction for a second. Tip: Focus on slow, controlled movement - don't cheat yourself by using momentum.",
+    "After the one second contraction, begin to come down slowly again to the starting position as you inhale.",
+    "Repeat for the recommended amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/crunches_0.webp",
+    "exercises/img/crunches_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/TFqbd8t.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Feet",
+      "cue": "Feet flat, knees bent."
+     },
+     {
+      "area": "Hands",
+      "cue": "Fingertips behind the ears or crossed on the chest; don't pull the neck."
+     },
+     {
+      "area": "Movement",
+      "cue": "Curl the ribs toward the hips; lower back stays on the floor."
+     },
+     {
+      "area": "Neck",
+      "cue": "Keep a fist of space between chin and chest."
+     }
+    ],
+    "mistakes": [
+     "Pulling on the head",
+     "Using momentum",
+     "Sitting all the way up"
+    ],
+    "breathing": "Exhale as you crunch up, inhale as you lower.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Dead bug",
+      "note": "Core work that protects the back.",
+      "exerciseId": "dead_bug"
+     },
+     {
+      "level": "harder",
+      "name": "Bicycle crunch",
+      "note": "Add rotation.",
+      "exerciseId": "bicycle_crunch"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dead_bug",
+   "name": "Dead Bug",
+   "muscleGroup": "CORE",
+   "trackingType": "REPS",
+   "equipment": "body only",
+   "level": "beginner",
+   "secondaryMuscles": [],
+   "instructions": [
+    "Begin lying on your back with your hands extended above you toward the ceiling.",
+    "Bring your feet, knees, and hips up to 90 degrees.",
+    "Exhale hard to bring your ribcage down and flatten your back onto the floor, rotating your pelvis up and squeezing your glutes. Hold this position throughout the movement. This will be your starting position.",
+    "Initiate the exercise by extending one leg, straightening the knee and hip to bring the leg just above the ground.",
+    "Maintain the position of your lumbar and pelvis as you perform the movement, as your back is going to want to arch.",
+    "Stay tight and return the working leg to the starting position.",
+    "Repeat on the opposite side, alternating until the set is complete."
+   ],
+   "images": [
+    "exercises/img/dead_bug_0.webp",
+    "exercises/img/dead_bug_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/iny3m5y.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Back",
+      "cue": "Press your lower back gently into the floor the whole time."
+     },
+     {
+      "area": "Arms",
+      "cue": "Arms straight up over the shoulders."
+     },
+     {
+      "area": "Legs",
+      "cue": "Hips and knees at 90° to start."
+     },
+     {
+      "area": "Movement",
+      "cue": "Lower opposite arm and leg slowly, return, switch."
+     }
+    ],
+    "mistakes": [
+     "Lower back arching off the floor",
+     "Moving too fast",
+     "Holding breath"
+    ],
+    "breathing": "Exhale as you extend the arm and leg, inhale as you return.",
+    "variations": [
+     {
+      "level": "easier",
+      "name": "Legs only",
+      "note": "Keep arms still.",
+      "exerciseId": null
+     },
+     {
+      "level": "harder",
+      "name": "Hold a light weight",
+      "note": "Dumbbell in the hands.",
+      "exerciseId": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "russian_twist",
+   "name": "Russian Twist",
+   "muscleGroup": "CORE",
+   "trackingType": "REPS",
+   "equipment": "body only",
+   "level": "intermediate",
+   "secondaryMuscles": [
+    "lower back"
+   ],
+   "instructions": [
+    "Lie down on the floor placing your feet either under something that will not move or by having a partner hold them. Your legs should be bent at the knees.",
+    "Elevate your upper body so that it creates an imaginary V-shape with your thighs. Your arms should be fully extended in front of you perpendicular to your torso and with the hands clasped. This is the starting position.",
+    "Twist your torso to the right side until your arms are parallel with the floor while breathing out.",
+    "Hold the contraction for a second and move back to the starting position while breathing out. Now move to the opposite side performing the same techniques you applied to the right side.",
+    "Repeat for the recommended amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/russian_twist_0.webp",
+    "exercises/img/russian_twist_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/XVDdcoj.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Seat",
+      "cue": "Lean back ~45° with a long, straight spine."
+     },
+     {
+      "area": "Feet",
+      "cue": "On the floor (easier) or lifted (harder)."
+     },
+     {
+      "area": "Rotation",
+      "cue": "Rotate from the ribs, not just the arms."
+     },
+     {
+      "area": "Chest",
+      "cue": "Chest stays up; don't hunch."
+     }
+    ],
+    "mistakes": [
+     "Rounding the back",
+     "Only moving the arms",
+     "Going too fast"
+    ],
+    "breathing": "Exhale as you rotate to each side.",
+    "variations": [
+     {
+      "level": "easier",
+      "name": "Feet down",
+      "note": "More stable.",
+      "exerciseId": null
+     },
+     {
+      "level": "harder",
+      "name": "Hold a weight",
+      "note": "Plate or dumbbell.",
+      "exerciseId": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "mountain_climbers",
+   "name": "Mountain Climbers",
+   "muscleGroup": "CORE",
+   "trackingType": "REPS",
+   "equipment": "none",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "chest",
+    "hamstrings",
+    "shoulders"
+   ],
+   "instructions": [
+    "Begin in a pushup position, with your weight supported by your hands and toes. Flexing the knee and hip, bring one leg until the knee is approximately under the hip. This will be your starting position.",
+    "Explosively reverse the positions of your legs, extending the bent leg until the leg is straight and supported by the toe, and bringing the other foot up with the hip and knee flexed. Repeat in an alternating fashion for 20-30 seconds."
+   ],
+   "images": [
+    "exercises/img/mountain_climbers_0.webp",
+    "exercises/img/mountain_climbers_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/RJgzwny.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Hands",
+      "cue": "Directly under the shoulders."
+     },
+     {
+      "area": "Back",
+      "cue": "Hips level with the shoulders, plank position."
+     },
+     {
+      "area": "Knees",
+      "cue": "Drive knees toward the chest one at a time."
+     },
+     {
+      "area": "Core",
+      "cue": "Keep hips from bouncing up and down."
+     }
+    ],
+    "mistakes": [
+     "Hips high",
+     "Shoulders drifting behind the hands",
+     "Bouncing"
+    ],
+    "breathing": "Breathe in a steady rhythm.",
+    "variations": [
+     {
+      "level": "easier",
+      "name": "Slow climbers",
+      "note": "Step each knee in slowly.",
+      "exerciseId": null
+     },
+     {
+      "level": "alternative",
+      "name": "Cross-body climbers",
+      "note": "Knee to opposite elbow.",
+      "exerciseId": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "bicycle_crunch",
+   "name": "Bicycle Crunch",
+   "muscleGroup": "CORE",
+   "trackingType": "REPS",
+   "equipment": "body only",
+   "level": "beginner",
+   "secondaryMuscles": [],
+   "instructions": [
+    "Lie flat on the floor with your lower back pressed to the ground. For this exercise, you will need to put your hands beside your head. Be careful however to not strain with the neck as you perform it. Now lift your shoulders into the crunch position.",
+    "Bring knees up to where they are perpendicular to the floor, with your lower legs parallel to the floor. This will be your starting position.",
+    "Now simultaneously, slowly go through a cycle pedal motion kicking forward with the right leg and bringing in the knee of the left leg. Bring your right elbow close to your left knee by crunching to the side, as you breathe out.",
+    "Go back to the initial position as you breathe in.",
+    "Crunch to the opposite side as you cycle your legs and bring closer your left elbow to your right knee and exhale.",
+    "Continue alternating in this manner until all of the recommended repetitions for each side have been completed."
+   ],
+   "images": [
+    "exercises/img/bicycle_crunch_0.webp",
+    "exercises/img/bicycle_crunch_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/1ZFqTDN.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Back",
+      "cue": "Lower back stays on the floor."
+     },
+     {
+      "area": "Hands",
+      "cue": "Lightly behind the head, elbows wide."
+     },
+     {
+      "area": "Movement",
+      "cue": "Bring opposite elbow toward the knee while the other leg extends."
+     },
+     {
+      "area": "Tempo",
+      "cue": "Slow and controlled, rotate through the ribs."
+     }
+    ],
+    "mistakes": [
+     "Pulling the neck",
+     "Rushing",
+     "Just flapping the elbows"
+    ],
+    "breathing": "Exhale on each twist.",
+    "variations": [
+     {
+      "level": "easier",
+      "name": "Crunches",
+      "note": "No rotation.",
+      "exerciseId": "crunches"
+     },
+     {
+      "level": "alternative",
+      "name": "Dead bug",
+      "note": "Back-friendly option.",
+      "exerciseId": "dead_bug"
+     }
+    ]
+   }
+  },
+  {
+   "id": "hanging_leg_raise",
+   "name": "Hanging Leg Raise",
+   "muscleGroup": "CORE",
+   "trackingType": "REPS",
+   "equipment": "body only",
+   "level": "expert",
+   "secondaryMuscles": [],
+   "instructions": [
+    "Hang from a chin-up bar with both arms extended at arms length in top of you using either a wide grip or a medium grip. The legs should be straight down with the pelvis rolled slightly backwards. This will be your starting position.",
+    "Raise your legs until the torso makes a 90-degree angle with the legs. Exhale as you perform this movement and hold the contraction for a second or so.",
+    "Go back slowly to the starting position as you breathe in.",
+    "Repeat for the recommended amount of repetitions."
+   ],
+   "images": [
+    "exercises/img/hanging_leg_raise_0.webp",
+    "exercises/img/hanging_leg_raise_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/I3tsCnC.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Grip",
+      "cue": "Hang from the bar, shoulders engaged (not fully relaxed)."
+     },
+     {
+      "area": "Core",
+      "cue": "Curl the pelvis up at the top, don't just lift the legs."
+     },
+     {
+      "area": "Legs",
+      "cue": "Bent knees are easier, straight legs are harder."
+     },
+     {
+      "area": "Tempo",
+      "cue": "No swinging; lower slowly."
+     }
+    ],
+    "mistakes": [
+     "Swinging",
+     "Using momentum",
+     "Only flexing at the hips"
+    ],
+    "breathing": "Exhale as you lift, inhale as you lower.",
+    "variations": [
+     {
+      "level": "easier",
+      "name": "Hanging knee raise",
+      "note": "Knees bent.",
+      "exerciseId": null
+     },
+     {
+      "level": "easier",
+      "name": "Captain's chair raise",
+      "note": "Forearm support.",
+      "exerciseId": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "superman",
+   "name": "Superman",
+   "muscleGroup": "CORE",
+   "trackingType": "REPS",
+   "equipment": "body only",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "instructions": [
+    "To begin, lie straight and face down on the floor or exercise mat. Your arms should be fully extended in front of you. This is the starting position.",
+    "Simultaneously raise your arms, legs, and chest off of the floor and hold this contraction for 2 seconds. Tip: Squeeze your lower back to get the best results from this exercise. Remember to exhale during this movement. Note: When holding the contracted position, you should look like superman when he is flying.",
+    "Slowly begin to lower your arms, legs and chest back down to the starting position while inhaling.",
+    "Repeat for the recommended amount of repetitions prescribed in your program."
+   ],
+   "images": [
+    "exercises/img/superman_0.webp",
+    "exercises/img/superman_1.webp"
+   ],
+   "gifUrl": null,
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Position",
+      "cue": "Lie face down, arms overhead."
+     },
+     {
+      "area": "Lift",
+      "cue": "Raise arms, chest and legs a few cm off the floor."
+     },
+     {
+      "area": "Neck",
+      "cue": "Look down at the floor; don't crank the head back."
+     },
+     {
+      "area": "Hold",
+      "cue": "Squeeze glutes and upper back for 2–3 s."
+     }
+    ],
+    "mistakes": [
+     "Lifting too high and straining the back",
+     "Head thrown back",
+     "Jerking up"
+    ],
+    "breathing": "Exhale as you lift, inhale as you lower.",
+    "variations": [
+     {
+      "level": "easier",
+      "name": "Bird dog",
+      "note": "On hands and knees, opposite arm/leg.",
+      "exerciseId": null
+     },
+     {
+      "level": "harder",
+      "name": "Back extension",
+      "note": "Machine version.",
+      "exerciseId": "back_extension"
+     }
+    ]
+   }
+  },
+  {
+   "id": "treadmill_walk",
+   "name": "Treadmill Walk",
+   "muscleGroup": "CARDIO",
+   "trackingType": "DURATION",
+   "equipment": "machine",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "hamstrings"
+   ],
+   "instructions": [
+    "To begin, step onto the treadmill and select the desired option from the menu. Most treadmills have a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. Elevation can be adjusted to change the intensity of the workout.",
+    "Treadmills offer convenience, cardiovascular benefits, and usually have less impact than walking outside. When walking, you should move at a moderate to fast pace, not a leisurely one. Being an activity of lower intensity, walking doesn't burn as many calories as some other activities, but still provides great benefit. A 150 lb person will burn about 175 calories walking 4 miles per hour for 30 minutes, compared to 450 calories running twice as fast. Maintain proper posture as you walk, and only hold onto the handles when necessary, such as when dismounting or checking your heart rate."
+   ],
+   "images": [
+    "exercises/img/treadmill_walk_0.webp",
+    "exercises/img/treadmill_walk_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/rjiM4L3.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Posture",
+      "cue": "Stand tall, shoulders relaxed, eyes forward."
+     },
+     {
+      "area": "Arms",
+      "cue": "Natural arm swing; avoid holding the rails."
+     },
+     {
+      "area": "Stride",
+      "cue": "Short, comfortable steps, heel to toe."
+     },
+     {
+      "area": "Effort",
+      "cue": "You can talk in full sentences."
+     }
+    ],
+    "mistakes": [
+     "Leaning on the handrails",
+     "Looking down at your feet",
+     "Overstriding"
+    ],
+    "breathing": "Breathe naturally; nose breathing if you can.",
+    "variations": [
+     {
+      "level": "harder",
+      "name": "Incline walk",
+      "note": "Raise incline to 5–10%.",
+      "exerciseId": null
+     },
+     {
+      "level": "harder",
+      "name": "Jog",
+      "note": "Pick up the pace.",
+      "exerciseId": "treadmill_jog"
+     }
+    ]
+   }
+  },
+  {
+   "id": "treadmill_jog",
+   "name": "Treadmill Jog",
+   "muscleGroup": "CARDIO",
+   "trackingType": "DURATION",
+   "equipment": "machine",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "instructions": [
+    "To begin, step onto the treadmill and select the desired option from the menu. Most treadmills have a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. Elevation can be adjusted to change the intensity of the workout.",
+    "Treadmills offer convenience, cardiovascular benefits, and usually have less impact than jogging outside. A 150 lb person will burn almost 250 calories jogging for 30 minutes, compared to more than 450 calories running. Maintain proper posture as you jog, and only hold onto the handles when necessary, such as when dismounting or checking your heart rate."
+   ],
+   "images": [
+    "exercises/img/treadmill_jog_0.webp",
+    "exercises/img/treadmill_jog_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/oLrKqDH.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Posture",
+      "cue": "Tall with a slight forward lean from the ankles."
+     },
+     {
+      "area": "Feet",
+      "cue": "Land under your hips, midfoot."
+     },
+     {
+      "area": "Arms",
+      "cue": "Elbows ~90°, relaxed hands."
+     },
+     {
+      "area": "Effort",
+      "cue": "Moderate: you can speak in short sentences."
+     }
+    ],
+    "mistakes": [
+     "Overstriding with heel strikes far ahead",
+     "Tense shoulders",
+     "Holding the rails"
+    ],
+    "breathing": "Rhythmic breathing, e.g. in for 2 steps, out for 2 steps.",
+    "variations": [
+     {
+      "level": "easier",
+      "name": "Walk / jog intervals",
+      "note": "Alternate 1 min jog, 1 min walk.",
+      "exerciseId": "treadmill_walk"
+     }
+    ]
+   }
+  },
+  {
+   "id": "elliptical",
+   "name": "Elliptical Trainer",
+   "muscleGroup": "CARDIO",
+   "trackingType": "DURATION",
+   "equipment": "machine",
+   "level": "intermediate",
+   "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "hamstrings"
+   ],
+   "instructions": [
+    "To begin, step onto the elliptical and select the desired option from the menu. Most ellipticals have a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. Elevation can be adjusted to change the intensity of the workout.",
+    "The handles can be used to monitor your heart rate to help you stay at an appropriate intensity."
+   ],
+   "images": [
+    "exercises/img/elliptical_0.webp",
+    "exercises/img/elliptical_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/PCUYOMs.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Posture",
+      "cue": "Stand tall, don't hunch over the handles."
+     },
+     {
+      "area": "Feet",
+      "cue": "Whole foot on the pedals."
+     },
+     {
+      "area": "Arms",
+      "cue": "Push and pull the handles to involve the upper body."
+     },
+     {
+      "area": "Effort",
+      "cue": "Moderate, steady pace."
+     }
+    ],
+    "mistakes": [
+     "Leaning on the handles",
+     "Rising on tiptoes"
+    ],
+    "breathing": "Steady, relaxed breathing.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Stationary bike",
+      "note": "Seated low-impact cardio.",
+      "exerciseId": "stationary_bike"
+     }
+    ]
+   }
+  },
+  {
+   "id": "stationary_bike",
+   "name": "Stationary Bike",
+   "muscleGroup": "CARDIO",
+   "trackingType": "DURATION",
+   "equipment": "machine",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "hamstrings"
+   ],
+   "instructions": [
+    "To begin, seat yourself on the bike and adjust the seat to your height.",
+    "Select the desired option from the menu. You may have to start pedaling to turn it on. You can use the manual setting, or you can select a program to use. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise. The level of resistance can be changed throughout the workout. The handles can be used to monitor your heart rate to help you stay at an appropriate intensity."
+   ],
+   "images": [
+    "exercises/img/stationary_bike_0.webp",
+    "exercises/img/stationary_bike_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/a8VDgLw.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Seat",
+      "cue": "Seat height so the knee is slightly bent at the bottom of the pedal stroke."
+     },
+     {
+      "area": "Back",
+      "cue": "Neutral spine, slight forward lean from the hips."
+     },
+     {
+      "area": "Knees",
+      "cue": "Track straight over the feet."
+     },
+     {
+      "area": "Shoulders",
+      "cue": "Relaxed, elbows soft."
+     }
+    ],
+    "mistakes": [
+     "Seat too low (knee strain)",
+     "Rocking hips",
+     "Hunched shoulders"
+    ],
+    "breathing": "Steady breathing; it's fine to talk.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Elliptical",
+      "note": "Standing low-impact option.",
+      "exerciseId": "elliptical"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rowing_machine",
+   "name": "Rowing Machine",
+   "muscleGroup": "CARDIO",
+   "trackingType": "DURATION",
+   "equipment": "machine",
+   "level": "intermediate",
+   "secondaryMuscles": [
+    "biceps",
+    "calves",
+    "glutes",
+    "hamstrings",
+    "lower back",
+    "middle back"
+   ],
+   "instructions": [
+    "To begin, seat yourself on the rower. Make sure that your heels are resting comfortably against the base of the foot pedals and that the straps are secured. Select the program that you wish to use, if applicable. Sit up straight and bend forward at the hips.",
+    "There are three phases of movement when using a rower. The first phase is when you come forward on the rower. Your knees are bent and against your chest. Your upper body is leaning slightly forward while still maintaining good posture. Next, push against the foot pedals and extend your legs while bringing your hands to your upper abdominal area, squeezing your shoulders back as you do so. To avoid straining your back, use primarily your leg and hip muscles.",
+    "The recovery phase simply involves straightening your arms, bending the knees, and bringing your body forward again as you transition back into the first phase."
+   ],
+   "images": [
+    "exercises/img/rowing_machine_0.webp",
+    "exercises/img/rowing_machine_1.webp"
+   ],
+   "gifUrl": null,
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Order",
+      "cue": "Drive: legs, then lean back, then arms. Return: arms, body, legs."
+     },
+     {
+      "area": "Back",
+      "cue": "Neutral spine, hinge from the hips."
+     },
+     {
+      "area": "Arms",
+      "cue": "Pull the handle to the lower ribs."
+     },
+     {
+      "area": "Feet",
+      "cue": "Strap feet so the strap crosses the widest part."
+     }
+    ],
+    "mistakes": [
+     "Pulling with arms first",
+     "Rounding the back",
+     "Bending the knees too early on the return"
+    ],
+    "breathing": "Exhale on the drive, inhale on the recovery.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Stationary bike",
+      "note": "Lower-skill cardio.",
+      "exerciseId": "stationary_bike"
+     }
+    ]
+   }
+  },
+  {
+   "id": "stair_climber",
+   "name": "Stair Climber",
+   "muscleGroup": "CARDIO",
+   "trackingType": "DURATION",
+   "equipment": "machine",
+   "level": "intermediate",
+   "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "hamstrings"
+   ],
+   "instructions": [
+    "To begin, step onto the stairmaster and select the desired option from the menu. You can choose a manual setting, or you can select a program to run. Typically, you can enter your age and weight to estimate the amount of calories burned during exercise.",
+    "Pump your legs up and down in an established rhythm, driving the pedals down but not all the way to the floor. It is recommended that you maintain your grip on the handles so that you don't fall. The handles can be used to monitor your heart rate to help you stay at an appropriate intensity.",
+    "Stairmasters offer convenience, cardiovascular benefits, and usually have less impact than running outside. They are typically much harder than other cardio equipment. A 150 lb person will typically burn over 300 calories in 30 minutes, compared to about 175 calories walking."
+   ],
+   "images": [
+    "exercises/img/stair_climber_0.webp",
+    "exercises/img/stair_climber_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/j9Q5crt.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Posture",
+      "cue": "Stand tall, light touch on the rails."
+     },
+     {
+      "area": "Feet",
+      "cue": "Whole foot on each step."
+     },
+     {
+      "area": "Pace",
+      "cue": "Slower with good posture beats fast and hunched."
+     }
+    ],
+    "mistakes": [
+     "Leaning heavily on the rails",
+     "Tiptoe steps"
+    ],
+    "breathing": "Steady rhythmic breathing.",
+    "variations": [
+     {
+      "level": "easier",
+      "name": "Incline walk",
+      "note": "Treadmill incline.",
+      "exerciseId": "treadmill_walk"
+     }
+    ]
+   }
+  },
+  {
+   "id": "jump_rope",
+   "name": "Jump Rope",
+   "muscleGroup": "CARDIO",
+   "trackingType": "DURATION",
+   "equipment": "other",
+   "level": "intermediate",
+   "secondaryMuscles": [
+    "calves",
+    "hamstrings"
+   ],
+   "instructions": [
+    "Hold an end of the rope in each hand. Position the rope behind you on the ground. Raise your arms up and turn the rope over your head bringing it down in front of you. When it reaches the ground, jump over it. Find a good turning pace that can be maintained. Different speeds and techniques can be used to introduce variation.",
+    "Rope jumping is exciting, challenges your coordination, and requires a lot of energy. A 150 lb person will burn about 350 calories jumping rope for 30 minutes, compared to over 450 calories running."
+   ],
+   "images": [
+    "exercises/img/jump_rope_0.webp",
+    "exercises/img/jump_rope_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/e1e76I2.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Posture",
+      "cue": "Tall, slight bend in the knees."
+     },
+     {
+      "area": "Jumps",
+      "cue": "Small hops on the balls of the feet."
+     },
+     {
+      "area": "Arms",
+      "cue": "Elbows close to the body; turn the rope with the wrists."
+     },
+     {
+      "area": "Rope",
+      "cue": "Handles reach your armpits when standing on the rope."
+     }
+    ],
+    "mistakes": [
+     "Jumping too high",
+     "Big arm circles",
+     "Landing flat-footed"
+    ],
+    "breathing": "Relaxed, rhythmic breathing.",
+    "variations": [
+     {
+      "level": "easier",
+      "name": "Jumping jacks",
+      "note": "No rope.",
+      "exerciseId": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "cat_cow",
+   "name": "Cat Stretch",
+   "muscleGroup": "MOBILITY",
+   "trackingType": "DURATION",
+   "equipment": "none",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "middle back",
+    "traps"
+   ],
+   "instructions": [
+    "Position yourself on the floor on your hands and knees.",
+    "Pull your belly in and round your spine, lower back, shoulders, and neck, letting your head drop.",
+    "Hold for 15 seconds."
+   ],
+   "images": [
+    "exercises/img/cat_cow_0.webp",
+    "exercises/img/cat_cow_1.webp"
+   ],
+   "gifUrl": null,
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Position",
+      "cue": "Hands under shoulders, knees under hips."
+     },
+     {
+      "area": "Cow",
+      "cue": "Inhale, drop the belly, lift the chest and tailbone."
+     },
+     {
+      "area": "Cat",
+      "cue": "Exhale, round the spine, tuck chin and tailbone."
+     },
+     {
+      "area": "Tempo",
+      "cue": "Slow, flowing movement."
+     }
+    ],
+    "mistakes": [
+     "Rushing",
+     "Moving only the neck"
+    ],
+    "breathing": "Inhale into cow, exhale into cat.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Child's pose",
+      "note": "Gentle back release.",
+      "exerciseId": "childs_pose"
+     }
+    ]
+   }
+  },
+  {
+   "id": "childs_pose",
+   "name": "Child's Pose",
+   "muscleGroup": "MOBILITY",
+   "trackingType": "DURATION",
+   "equipment": "none",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "glutes",
+    "middle back"
+   ],
+   "instructions": [
+    "Get on your hands and knees, walk your hands in front of you.",
+    "Lower your buttocks down to sit on your heels. Let your arms drag along the floor as you sit back to stretch your entire spine.",
+    "Once you settle onto your heels, bring your hands next to your feet and relax. \"breathe\" into your back. Rest your forehead on the floor. Avoid this position if you have knee problems."
+   ],
+   "images": [
+    "exercises/img/childs_pose_0.webp",
+    "exercises/img/childs_pose_1.webp"
+   ],
+   "gifUrl": null,
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Knees",
+      "cue": "Knees wide, big toes touching."
+     },
+     {
+      "area": "Hips",
+      "cue": "Sit hips back toward the heels."
+     },
+     {
+      "area": "Arms",
+      "cue": "Reach arms forward, forehead to the floor."
+     },
+     {
+      "area": "Breath",
+      "cue": "Breathe into your back."
+     }
+    ],
+    "mistakes": [
+     "Forcing the hips down",
+     "Holding your breath"
+    ],
+    "breathing": "Slow, deep breaths.",
+    "variations": [
+     {
+      "level": "easier",
+      "name": "Pillow under hips",
+      "note": "If hips don't reach the heels.",
+      "exerciseId": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "hip_flexor_stretch",
+   "name": "Kneeling Hip Flexor Stretch",
+   "muscleGroup": "MOBILITY",
+   "trackingType": "DURATION",
+   "equipment": "none",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "quadriceps"
+   ],
+   "instructions": [
+    "Kneel on a mat and bring your right knee up so the bottom of your foot is on the floor and extend your left leg out behind you so the top of your foot is on the floor.",
+    "Shift your weight forward until you feel a stretch in your hip. Hold for 15 seconds, then repeat for your other side."
+   ],
+   "images": [
+    "exercises/img/hip_flexor_stretch_0.webp",
+    "exercises/img/hip_flexor_stretch_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/tFGKm99.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Position",
+      "cue": "Half-kneeling, knee padded."
+     },
+     {
+      "area": "Pelvis",
+      "cue": "Tuck the tailbone under before leaning forward."
+     },
+     {
+      "area": "Torso",
+      "cue": "Tall, don't arch the lower back."
+     },
+     {
+      "area": "Hold",
+      "cue": "30–60 s each side."
+     }
+    ],
+    "mistakes": [
+     "Arching the lower back",
+     "Leaning too far forward"
+    ],
+    "breathing": "Breathe slowly; deepen on each exhale.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Couch stretch",
+      "note": "Rear foot up on a bench for a deeper stretch.",
+      "exerciseId": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "hamstring_stretch",
+   "name": "Hamstring Stretch",
+   "muscleGroup": "MOBILITY",
+   "trackingType": "DURATION",
+   "equipment": "none",
+   "level": "beginner",
+   "secondaryMuscles": [],
+   "instructions": [
+    "Lie on your back with one leg extended above you, with the hip at ninety degrees. Keep the other leg flat on the floor.",
+    "Loop a belt, band, or rope over the ball of your foot. This will be your starting position.",
+    "Pull on the belt to create tension in the calves and hamstrings. Hold this stretch for 10-30 seconds, and repeat with the other leg."
+   ],
+   "images": [
+    "exercises/img/hamstring_stretch_0.webp",
+    "exercises/img/hamstring_stretch_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/99rWm7w.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Back",
+      "cue": "Keep the back long; hinge from the hips."
+     },
+     {
+      "area": "Knee",
+      "cue": "Slight knee bend is fine."
+     },
+     {
+      "area": "Intensity",
+      "cue": "Mild stretch, never pain."
+     },
+     {
+      "area": "Hold",
+      "cue": "30–60 s."
+     }
+    ],
+    "mistakes": [
+     "Rounding the back to reach the toes",
+     "Bouncing"
+    ],
+    "breathing": "Breathe out as you ease deeper.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Lying hamstring stretch",
+      "note": "On your back with a strap.",
+      "exerciseId": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "quad_stretch",
+   "name": "Quad Stretch",
+   "muscleGroup": "MOBILITY",
+   "trackingType": "DURATION",
+   "equipment": "body only",
+   "level": "intermediate",
+   "secondaryMuscles": [
+    "quadriceps"
+   ],
+   "instructions": [
+    "Start off on your hands and knees, then lift your leg off the floor and hold the foot with your hand.",
+    "Use your hand to hold the foot or ankle, keeping the knee fully flexed, stretching the quadriceps and hip flexors.",
+    "Focus on extending your hips, thrusting them towards the floor. Hold for 10-20 seconds and then switch sides."
+   ],
+   "images": [
+    "exercises/img/quad_stretch_0.webp",
+    "exercises/img/quad_stretch_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/LzX8YEz.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Knees",
+      "cue": "Keep knees together."
+     },
+     {
+      "area": "Pelvis",
+      "cue": "Tuck pelvis slightly; don't arch."
+     },
+     {
+      "area": "Support",
+      "cue": "Hold a wall for balance if standing."
+     },
+     {
+      "area": "Hold",
+      "cue": "30 s each side."
+     }
+    ],
+    "mistakes": [
+     "Arching the back",
+     "Knee drifting out"
+    ],
+    "breathing": "Slow breathing.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Side-lying quad stretch",
+      "note": "More stable.",
+      "exerciseId": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "chest_shoulder_stretch",
+   "name": "Chest & Shoulder Stretch",
+   "muscleGroup": "MOBILITY",
+   "trackingType": "DURATION",
+   "equipment": "other",
+   "level": "beginner",
+   "secondaryMuscles": [
+    "shoulders"
+   ],
+   "instructions": [
+    "Start off by standing with your legs together, holding a bodybar or a broomstick.",
+    "Take a slightly wider than shoulder width grip on the pole and hold it in front of you with your palms facing down.",
+    "Carefully lift the pole up and behind your head."
+   ],
+   "images": [
+    "exercises/img/chest_shoulder_stretch_0.webp",
+    "exercises/img/chest_shoulder_stretch_1.webp"
+   ],
+   "gifUrl": "https://static.exercisedb.dev/media/iDGtjyi.gif",
+   "form": {
+    "checkpoints": [
+     {
+      "area": "Position",
+      "cue": "Forearm on a door frame or post at shoulder height."
+     },
+     {
+      "area": "Movement",
+      "cue": "Step through gently until you feel the chest stretch."
+     },
+     {
+      "area": "Shoulders",
+      "cue": "Keep the shoulder down, not shrugged."
+     },
+     {
+      "area": "Hold",
+      "cue": "30 s each side."
+     }
+    ],
+    "mistakes": [
+     "Forcing the stretch",
+     "Shrugging"
+    ],
+    "breathing": "Breathe slowly.",
+    "variations": [
+     {
+      "level": "alternative",
+      "name": "Doorway stretch with both arms",
+      "note": "Both forearms on the frame.",
+      "exerciseId": null
+     }
+    ]
+   }
+  }
+ ]
+}
