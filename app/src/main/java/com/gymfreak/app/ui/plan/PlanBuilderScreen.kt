@@ -517,7 +517,7 @@ private fun CreatePlanDialog(onCreate: (String, Int) -> Unit, onDismiss: () -> U
     var weeks by rememberSaveable { mutableIntStateOf(6) }
     FormDialog(
         title = "Blank plan",
-        subtitle = "Start with seven rest days, then assign your trainings to any weekday.",
+        subtitle = "Your week starts empty. Add trainings to whichever weekdays suit you.",
         confirmLabel = "Create",
         confirmEnabled = name.isNotBlank(),
         onConfirm = { onCreate(name.trim(), weeks) },
@@ -598,11 +598,43 @@ private fun ProgramLibrarySheet(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             item {
-                Text("PROGRAM LIBRARY", style = MaterialTheme.typography.headlineSmall)
-                Text(
-                    "Proven routines from r/Fitness, NHS, CDC and coaches. Open one to review every day and exercise with photos.",
-                    style = MaterialTheme.typography.bodySmall, color = Brand.TextDim,
-                )
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("CREATE A PLAN", style = MaterialTheme.typography.headlineSmall)
+                    Text(
+                        "Start with your own blank week, or use one of the programs below as a base. You can customize a program before adding it.",
+                        style = MaterialTheme.typography.bodySmall, color = Brand.TextDim,
+                    )
+                }
+            }
+            item {
+                GlassCard(
+                    Modifier.fillMaxWidth(),
+                    onClick = onBlank,
+                    border = SolidColor(Pop.Lime),
+                    contentPadding = 14.dp,
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.size(46.dp).clip(ScallopShape).background(Pop.Lime), contentAlignment = Alignment.Center) {
+                            Icon(Icons.Rounded.Add, contentDescription = null, tint = Pop.Maroon)
+                        }
+                        Spacer(Modifier.width(12.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text("START FROM SCRATCH", style = MaterialTheme.typography.labelSmall, color = Pop.Teal)
+                            Text("Start with a blank week", style = MaterialTheme.typography.titleMedium)
+                            Text("Name your plan, then add trainings to any day.", style = MaterialTheme.typography.bodySmall, color = Brand.TextDim)
+                        }
+                        Text("Create ›", style = MaterialTheme.typography.labelMedium, color = Pop.Lime)
+                    }
+                }
+            }
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(3.dp), modifier = Modifier.padding(top = 4.dp)) {
+                    Text("OR · USE A PROGRAM AS YOUR BASE", style = MaterialTheme.typography.labelSmall, color = Pop.Teal)
+                    Text(
+                        "Browse these routines for ideas, then adjust the name, length and training days to fit you.",
+                        style = MaterialTheme.typography.bodySmall, color = Brand.TextDim,
+                    )
+                }
             }
             if (recommended.isNotEmpty()) item {
                 Text("RECOMMENDED FOR ${goal!!.label.uppercase()}", style = MaterialTheme.typography.labelSmall, color = Pop.Teal, modifier = Modifier.padding(top = 6.dp))
@@ -610,7 +642,6 @@ private fun ProgramLibrarySheet(
             items(recommended, key = { "r_${it.id}" }) { t -> ProgramCard(t, best = t == recommended.first(), onDetails = { onDetails(t.id) }, onUse = { onUse(t) }) }
             item { Text(if (recommended.isEmpty()) "ALL PROGRAMS" else "MORE PROGRAMS", style = MaterialTheme.typography.labelSmall, color = Brand.TextDim, modifier = Modifier.padding(top = 6.dp)) }
             items(others, key = { "o_${it.id}" }) { t -> ProgramCard(t, best = false, onDetails = { onDetails(t.id) }, onUse = { onUse(t) }) }
-            item { GlassButton("Start with a blank week", onBlank, Modifier.fillMaxWidth().padding(top = 6.dp), icon = Icons.Rounded.Add) }
         }
     }
 }
