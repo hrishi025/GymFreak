@@ -12,6 +12,7 @@ import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gymfreak.app.data.repo.AppSettings
 import com.gymfreak.app.ui.AppRoot
+import com.gymfreak.app.ui.onboarding.OnboardingGate
 import com.gymfreak.app.ui.theme.AccentColor
 import com.gymfreak.app.ui.theme.GymFreakTheme
 import com.gymfreak.app.ui.theme.ThemeMode
@@ -30,7 +31,7 @@ class MainActivity : ComponentActivity() {
                 enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
             }
             val accent = runCatching { AccentColor.valueOf(settings.accent) }.getOrDefault(AccentColor.MAROON)
-            GymFreakTheme(mode, accent) { AppRoot() }
+            GymFreakTheme(mode, accent) { OnboardingGate { AppRoot() } }
         }
     }
 }

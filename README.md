@@ -42,6 +42,13 @@ adapt to a busy gym, and track progress. Workout, health and reward data stays o
 - **Privacy-first rewards**: one manual or automatic check-in per day; points are ledger-backed and capped, and
   weekly consistency (not daily streak pressure) sets the goal.
 
+## Getting started flow
+
+On first launch (no profile yet) a short onboarding asks, one page at a time, for name, age, height, weight, gender and
+workout focus (build muscle, lose weight, get stronger, endurance, stay fit), with looping exercise photos in the
+Feel Strong style. Answers are saved to the on-device profile (weight as today's weigh-in). Existing users with a profile
+skip it; the `onboarding_done` setting records completion. Code: `ui/onboarding/OnboardingScreen.kt`.
+
 See [`docs/FEATURE_SPEC.md`](docs/FEATURE_SPEC.md) for the audit, user journeys, edge cases, data rules, priorities,
 and the P0/P1 roadmap.
 

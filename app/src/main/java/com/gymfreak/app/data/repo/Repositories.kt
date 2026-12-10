@@ -234,6 +234,8 @@ data class AppSettings(
     val weeklyTarget: Int = 0,
     /** Notification + alarm when rest is over, also with the screen off. */
     val restAlerts: Boolean = true,
+    /** The first-launch "getting started" flow has been completed (or skipped by an existing profile). */
+    val onboardingDone: Boolean = false,
 )
 
 class SettingsRepository(private val db: AppDatabase) {
@@ -248,6 +250,7 @@ class SettingsRepository(private val db: AppDatabase) {
             animatedGuides = m[GUIDES]?.toBooleanStrictOrNull() ?: true,
             weeklyTarget = m[WEEKLY_TARGET]?.toIntOrNull()?.coerceIn(0, 7) ?: 0,
             restAlerts = m[REST_ALERTS]?.toBooleanStrictOrNull() ?: true,
+            onboardingDone = m[ONBOARDING_DONE]?.toBooleanStrictOrNull() ?: false,
             accent = m[ACCENT]?.takeIf { it.isNotBlank() } ?: "ORANGE",
             themeMode = when (m[THEME]) {
                 null, "SYSTEM" -> "LIGHT" // SYSTEM was the old default; Sandow's main reference is light mode.
@@ -264,6 +267,7 @@ class SettingsRepository(private val db: AppDatabase) {
     suspend fun setWeeklyTarget(target: Int) = dao.put(SettingEntity(WEEKLY_TARGET, target.coerceIn(0, 7).toString()))
     suspend fun setRestAlerts(on: Boolean) = dao.put(SettingEntity(REST_ALERTS, on.toString()))
     suspend fun setAccent(accent: String) = dao.put(SettingEntity(ACCENT, accent))
+    suspend fun setOnboardingDone(done: Boolean = true) = dao.put(SettingEntity(ONBOARDING_DONE, done.toString()))
     suspend fun setThemeMode(mode: String) =
         dao.put(SettingEntity(THEME, if (mode == "SYSTEM") "FOLLOW_SYSTEM" else mode))
 
@@ -276,5 +280,6 @@ class SettingsRepository(private val db: AppDatabase) {
         const val ACCENT = "accent_color"
         const val WEEKLY_TARGET = "weekly_target"
         const val REST_ALERTS = "rest_alerts"
+        const val ONBOARDING_DONE = "onboarding_done"
     }
 }
