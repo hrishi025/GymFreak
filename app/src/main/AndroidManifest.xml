@@ -22,7 +22,7 @@
     </queries>
 
     <application
-        android:name=".GymFreakApp"
+        android:name="com.gymfreak.app.GymFreakApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -33,7 +33,7 @@
         android:enableOnBackInvokedCallback="false"
         android:theme="@style/Theme.GymFreak">
         <activity
-            android:name=".MainActivity"
+            android:name="com.gymfreak.app.MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -47,21 +47,21 @@
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="${admobAppId}" />
 
-        <receiver android:name=".RestAlarmReceiver" android:exported="false" />
+        <receiver android:name="com.gymfreak.app.RestAlarmReceiver" android:exported="false" />
 
         <!-- Shown by Health Connect when the user asks why GymFreak needs health data. -->
         <activity
-            android:name=".HealthPermissionsActivity"
+            android:name="com.gymfreak.app.HealthPermissionsActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
             </intent-filter>
         </activity>
         <activity-alias
-            android:name="ViewPermissionUsageActivity"
+            android:name="com.gymfreak.app.ViewPermissionUsageActivity"
             android:exported="true"
             android:permission="android.permission.START_VIEW_PERMISSION_USAGE"
-            android:targetActivity=".HealthPermissionsActivity">
+            android:targetActivity="com.gymfreak.app.HealthPermissionsActivity">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
                 <category android:name="android.intent.category.HEALTH_PERMISSIONS" />

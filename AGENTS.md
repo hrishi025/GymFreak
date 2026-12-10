@@ -30,7 +30,7 @@ Verification before finishing a change: `./gradlew :app:testDebugUnitTest :app:a
 
 - Prefix device paths with `MSYS_NO_PATHCONV=1` (otherwise `/sdcard/...` is rewritten to a Windows path).
 - Find tap targets with `adb shell uiautomator dump /sdcard/ui.xml` and read node `bounds`; don't guess from scaled screenshots.
-- App-private files: `adb shell run-as com.gymfreak.app ls files/images`.
+- App-private files: `adb shell run-as fitness.gymfreak.app ls files/images`.
 - Release and debug builds are both signed with the debug key, so they can be installed over each other without losing data.
 
 ## Target design: Feel Strong prototype

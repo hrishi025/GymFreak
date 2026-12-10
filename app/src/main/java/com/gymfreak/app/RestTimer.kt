@@ -13,6 +13,7 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import fitness.gymfreak.app.R
 import com.gymfreak.app.data.repo.SessionRepository
 import com.gymfreak.app.data.repo.SettingsRepository
 import kotlinx.coroutines.flow.first

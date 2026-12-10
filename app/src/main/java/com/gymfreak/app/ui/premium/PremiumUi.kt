@@ -60,7 +60,7 @@ import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.LoadAdError
 import com.gymfreak.app.AppContainer
-import com.gymfreak.app.BuildConfig
+import fitness.gymfreak.app.BuildConfig
 import com.gymfreak.app.ads.Ads
 import com.gymfreak.app.data.premium.Premium
 import com.gymfreak.app.data.premium.Tier

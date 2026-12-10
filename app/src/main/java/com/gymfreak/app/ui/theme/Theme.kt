@@ -26,7 +26,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.googlefonts.GoogleFont
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.gymfreak.app.R
+import fitness.gymfreak.app.R
 
 /** "Feel Strong" palette: warm cream paper, deep maroon ink and bright sticker pops. Identical in light and dark mode. */
 object Pop {

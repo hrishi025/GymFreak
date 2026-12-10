@@ -18,11 +18,11 @@ val admobTestDeviceIds = providers.gradleProperty("ADMOB_TEST_DEVICE_IDS")
     .get()
 
 android {
-    namespace = "com.gymfreak.app"
+    namespace = "fitness.gymfreak.app"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.gymfreak.app"
+        applicationId = "fitness.gymfreak.app"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
