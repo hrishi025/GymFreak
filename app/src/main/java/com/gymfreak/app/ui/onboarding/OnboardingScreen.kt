@@ -89,6 +89,7 @@ import com.gymfreak.app.data.repo.Goal
 import com.gymfreak.app.data.repo.Sex
 import com.gymfreak.app.data.seed.PlanTemplates
 import com.gymfreak.app.domain.Energy
+import com.gymfreak.app.ui.components.paceLabel
 import com.gymfreak.app.ui.appViewModel
 import com.gymfreak.app.ui.stateIn
 import com.gymfreak.app.ui.components.ArchShape
@@ -547,7 +548,11 @@ private fun ColumnScope.ReadyPage(name: String, age: Int, height: Int, weight: F
             StickerPill("🔥 Burn ~${energy.dailyBurnGoal} kcal/day", Pop.Tangerine, style = MaterialTheme.typography.labelMedium, horizontal = 10.dp, vertical = 3.dp)
             StickerPill("BMI ${"%.1f".format(energy.bmi)}", Pop.Lime, style = MaterialTheme.typography.labelMedium, horizontal = 10.dp, vertical = 3.dp)
         }
-        Text(energy.advice, style = MaterialTheme.typography.bodySmall, color = Pop.Cream.copy(alpha = 0.85f))
+        Text(
+            "${energy.strategy.label} · maintenance ${energy.maintenance} kcal · ${energy.paceLabel()}",
+            style = MaterialTheme.typography.labelMedium, color = Pop.Lime,
+        )
+        Text(energy.reason, style = MaterialTheme.typography.bodySmall, color = Pop.Cream.copy(alpha = 0.85f))
         energy.caution?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Pop.Pink) }
     }
     Text("YOUR PLAN", style = MaterialTheme.typography.labelSmall, color = Pop.Teal, modifier = Modifier.padding(top = 20.dp, bottom = 8.dp))

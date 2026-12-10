@@ -109,6 +109,8 @@ import com.gymfreak.app.ui.components.StickerPill
 import com.gymfreak.app.ui.components.EnergySheet
 import com.gymfreak.app.ui.components.color as bmiColor
 import com.gymfreak.app.ui.components.energyPlan
+import com.gymfreak.app.ui.components.paceLabel
+import com.gymfreak.app.ui.components.color as stratColor
 import com.gymfreak.app.ui.components.estimatedKcal
 import com.gymfreak.app.ui.components.color
 import androidx.compose.foundation.layout.offset
@@ -136,6 +138,8 @@ data class TodayState(
     /** Training volume (kg) per day for the last 30 days, oldest first. */
     val volume30: List<Double> = emptyList(),
     val finishedToday: List<com.gymfreak.app.data.db.SessionWithSets> = emptyList(),
+    /** Finished workouts in the last 28 days, used to estimate the real activity level. */
+    val recentSessions: Int = 0,
     val energy: com.gymfreak.app.domain.EnergyPlan? = null,
     /** Estimated workout calories burned today (finished sessions + the running one). */
     val kcalToday: Int = 0,
@@ -158,6 +162,7 @@ class TodayViewModel(private val c: AppContainer) : ViewModel() {
             doneThisWeek = gamification.trainedDays,
             totalWorkouts = finished.size,
             finishedToday = finished.filter { it.session.epochDay == today },
+            recentSessions = finished.count { it.session.epochDay > today - 28 },
             volume30 = (29 downTo 0).map { back ->
                 finished.filter { it.session.epochDay == today - back }
                     .sumOf { s -> s.sets.filter { it.completed }.sumOf { (it.weightKg ?: 0.0) * (it.reps ?: 0) } }
@@ -175,7 +180,7 @@ class TodayViewModel(private val c: AppContainer) : ViewModel() {
         s.copy(
             setsToday = sets, minutesToday = minutes, health = health.firstOrNull { it.epochDay == today },
             steps7 = (6 downTo 0).map { back -> (health.firstOrNull { it.epochDay == today - back }?.steps ?: 0L).toFloat() },
-            energy = profile.energyPlan(s.days.count { it.isTraining() }),
+            energy = profile.energyPlan(s.days.count { it.isTraining() }, s.recentSessions),
             kcalToday = if (weight == null) 0 else s.finishedToday.sumOf { it.estimatedKcal(weight, byId) } + activeKcal,
         )
     }
@@ -330,7 +335,7 @@ fun TodayScreen(
     }
 
     state.energy?.let { plan ->
-        if (showEnergy) EnergySheet(plan, state.kcalToday, profile.goal?.label) { showEnergy = false }
+        if (showEnergy) EnergySheet(plan, state.kcalToday, profile.goal?.label, com.gymfreak.app.ui.components.usesLoggedActivity(state.recentSessions)) { showEnergy = false }
     }
 
     if (showExtraPicker && active == null) {
@@ -702,8 +707,16 @@ private fun CaloriesCard(state: TodayState, goalLabel: String?, modifier: Modifi
                         "EAT ${if (plan.intakeMin == plan.intakeMax) "${plan.intakeMin}" else "${plan.intakeMin}–${plan.intakeMax}"} KCAL",
                         style = MaterialTheme.typography.labelMedium, color = Pop.Teal, modifier = Modifier.padding(top = 4.dp),
                     )
-                    Text(plan.headline + (goalLabel?.let { " · $it" } ?: ""), style = MaterialTheme.typography.bodySmall, color = Brand.TextDim, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        "Maintenance ${plan.maintenance} · ${plan.paceLabel()}",
+                        style = MaterialTheme.typography.bodySmall, color = Brand.TextDim, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    )
                 }
+            }
+            Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                StickerPill(plan.strategy.label.uppercase(), plan.strategy.stratColor, tilt = -2f, style = MaterialTheme.typography.labelSmall, horizontal = 10.dp, vertical = 3.dp)
+                Text(plan.headline + (goalLabel?.let { " · $it" } ?: ""), style = MaterialTheme.typography.bodySmall, color = Brand.TextDim, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                Text("Details ›", style = MaterialTheme.typography.labelMedium, color = Pop.Teal)
             }
         }
     }

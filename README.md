@@ -55,9 +55,14 @@ skip it; the `onboarding_done` setting records completion. Code: `ui/onboarding/
   (strength + cardio), NHS Couch to 5K + strength, Healthy Adult (CDC) and the 6 Week Foundation. Each lists its goals,
   days per week, level, the full week and tappable source links (`data/seed/PlanTemplates.kt`). Programs that fit the
   profile goal are shown first; onboarding activates the best match (or keeps the starter plan).
-- **Energy plan** (`domain/Energy.kt`): BMI with CDC categories, Mifflin-St Jeor BMR, maintenance from planned training
-  days, and a goal-based daily intake (lose fat: ~500 kcal deficit with a safe floor and no deficit when underweight;
-  build muscle: +10–20%; strength: maintenance to +10%) plus a daily exercise burn goal from weekly activity targets.
+- **Energy plan** (`domain/Energy.kt`), recalculated whenever weight, goal or training changes:
+  BMI (CDC categories) and healthy weight range for your height; BMR (Mifflin-St Jeor); maintenance = BMR × FAO/WHO/UNU
+  PAL (1.40–2.00) from your last 4 weeks of workouts (or planned days); a strategy from BMI category × goal
+  (underweight → +300–500 surplus for every goal; healthy → goal-led lean cut / lean gain / maintenance; overweight →
+  ~500 deficit or recomposition; obesity → 500–750 deficit or recomposition), capped at 25% of maintenance and never
+  below 1,200 (women) / 1,500 (men) kcal; expected weekly change (÷7,700 kcal/kg) and weeks to the healthy range;
+  macros (ISSN protein g/kg, on a BMI-25 reference weight when BMI ≥ 30; fat ~28% within the IOM range; carbs the rest)
+  and a weekly activity / daily burn goal (CDC 150 → ACSM 250–300 min).
 - **Calories burned today** on Today: watch calories when synced, otherwise logged/MET cardio estimates plus 3.5 MET
   for lifting time (2024 Compendium). The workout summary shows the same estimate. Tap the card for the breakdown and
   sources. All values are estimates, not medical advice.
