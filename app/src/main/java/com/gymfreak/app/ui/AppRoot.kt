@@ -176,6 +176,14 @@ fun AppRoot() {
                         mode = BuilderMode.Plans,
                         openTraining = { nav.navigate(TrainingEditorRoute(it)) },
                         openLibrary = { nav.navigate(LibraryRoute()) },
+                        openProgram = { nav.navigate(ProgramDetailRoute(it)) },
+                    )
+                }
+                composable<ProgramDetailRoute> {
+                    com.gymfreak.app.ui.plan.ProgramDetailScreen(
+                        onBack = nav::popBackStack,
+                        onUsed = nav::popBackStack,
+                        openExercise = { nav.navigate(ExerciseDetailRoute(it)) },
                     )
                 }
                 composable<TrainingsRoute> {
@@ -183,6 +191,7 @@ fun AppRoot() {
                         mode = BuilderMode.Trainings,
                         openTraining = { nav.navigate(TrainingEditorRoute(it)) },
                         openLibrary = { nav.navigate(LibraryRoute()) },
+                        openProgram = { nav.navigate(ProgramDetailRoute(it)) },
                     )
                 }
                 composable<TrainingEditorRoute> {

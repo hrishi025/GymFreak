@@ -118,7 +118,7 @@ private enum class BuilderDialog { New, Library, Details, DeletePlan }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PlanBuilderScreen(mode: BuilderMode, openTraining: (Long) -> Unit, openLibrary: () -> Unit) {
+fun PlanBuilderScreen(mode: BuilderMode, openTraining: (Long) -> Unit, openLibrary: () -> Unit, openProgram: (String) -> Unit = {}) {
     val vm = appViewModel { c, _ -> PlanBuilderViewModel(c) }
     val plans by vm.plans.collectAsStateWithLifecycle()
     val plan by vm.activePlan.collectAsStateWithLifecycle()
@@ -231,6 +231,7 @@ fun PlanBuilderScreen(mode: BuilderMode, openTraining: (Long) -> Unit, openLibra
         BuilderDialog.Library -> ProgramLibrarySheet(
             goal = goal,
             onUse = { template -> vm.createPlan(template, template.name); dialog = null },
+            onDetails = { id -> dialog = null; openProgram(id) },
             onBlank = { dialog = BuilderDialog.New },
             onDismiss = { dialog = null },
         )
@@ -567,13 +568,18 @@ private fun CreateTrainingDialog(onCreate: (String) -> Unit, onDismiss: () -> Un
     }
 }
 
-/** Browse built-in programs; the ones that fit the user's goal come first. */
+/** Browse built-in programs; the ones that fit the user's goal come first. Tap a card for the full program. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ProgramLibrarySheet(goal: com.gymfreak.app.data.repo.Goal?, onUse: (PlanTemplate) -> Unit, onBlank: () -> Unit, onDismiss: () -> Unit) {
+private fun ProgramLibrarySheet(
+    goal: com.gymfreak.app.data.repo.Goal?,
+    onUse: (PlanTemplate) -> Unit,
+    onDetails: (String) -> Unit,
+    onBlank: () -> Unit,
+    onDismiss: () -> Unit,
+) {
     val recommended = PlanTemplates.forGoal(goal).takeIf { goal != null }.orEmpty()
     val others = PlanTemplates.programs - recommended.toSet()
-    var expanded by rememberSaveable { mutableStateOf(recommended.firstOrNull()?.id) }
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = Brand.Night) {
         LazyColumn(
             Modifier.navigationBarsPadding(),
@@ -583,20 +589,16 @@ private fun ProgramLibrarySheet(goal: com.gymfreak.app.data.repo.Goal?, onUse: (
             item {
                 Text("PROGRAM LIBRARY", style = MaterialTheme.typography.headlineSmall)
                 Text(
-                    "Proven routines from r/Fitness, NHS, CDC and coaches. Tap one to see the week and its sources.",
+                    "Proven routines from r/Fitness, NHS, CDC and coaches. Open one to review every day and exercise with photos.",
                     style = MaterialTheme.typography.bodySmall, color = Brand.TextDim,
                 )
             }
             if (recommended.isNotEmpty()) item {
                 Text("RECOMMENDED FOR ${goal!!.label.uppercase()}", style = MaterialTheme.typography.labelSmall, color = Pop.Teal, modifier = Modifier.padding(top = 6.dp))
             }
-            items(recommended, key = { "r_${it.id}" }) { t ->
-                ProgramCard(t, best = t == recommended.first(), expanded = expanded == t.id, onToggle = { expanded = if (expanded == t.id) null else t.id }, onUse = { onUse(t) })
-            }
+            items(recommended, key = { "r_${it.id}" }) { t -> ProgramCard(t, best = t == recommended.first(), onDetails = { onDetails(t.id) }, onUse = { onUse(t) }) }
             item { Text(if (recommended.isEmpty()) "ALL PROGRAMS" else "MORE PROGRAMS", style = MaterialTheme.typography.labelSmall, color = Brand.TextDim, modifier = Modifier.padding(top = 6.dp)) }
-            items(others, key = { "o_${it.id}" }) { t ->
-                ProgramCard(t, best = false, expanded = expanded == t.id, onToggle = { expanded = if (expanded == t.id) null else t.id }, onUse = { onUse(t) })
-            }
+            items(others, key = { "o_${it.id}" }) { t -> ProgramCard(t, best = false, onDetails = { onDetails(t.id) }, onUse = { onUse(t) }) }
             item { GlassButton("Start with a blank week", onBlank, Modifier.fillMaxWidth().padding(top = 6.dp), icon = Icons.Rounded.Add) }
         }
     }
@@ -604,37 +606,37 @@ private fun ProgramLibrarySheet(goal: com.gymfreak.app.data.repo.Goal?, onUse: (
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ProgramCard(t: PlanTemplate, best: Boolean, expanded: Boolean, onToggle: () -> Unit, onUse: () -> Unit) {
-    GlassCard(Modifier.fillMaxWidth(), onClick = onToggle, border = SolidColor(if (best) Brand.Text else Brand.Stroke), contentPadding = 14.dp) {
+private fun ProgramCard(t: PlanTemplate, best: Boolean, onDetails: () -> Unit, onUse: () -> Unit) {
+    val cover = t.days.firstOrNull { !it.isRestDay && it.items.isNotEmpty() }?.items?.firstOrNull()?.exerciseId
+    GlassCard(Modifier.fillMaxWidth(), onClick = onDetails, border = SolidColor(if (best) Brand.Text else Brand.Stroke), contentPadding = 14.dp) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(t.name.uppercase(), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (best) StickerPill("BEST MATCH", Pop.Lime, tilt = 2f, style = MaterialTheme.typography.labelSmall, horizontal = 10.dp, vertical = 3.dp)
+            Box(Modifier.size(56.dp).clip(ScallopShape).background(Pop.Maroon)) {
+                if (cover != null) coil3.compose.AsyncImage(
+                    model = "file:///android_asset/exercises/img/${cover}_0.webp", contentDescription = null,
+                    contentScale = androidx.compose.ui.layout.ContentScale.Crop, modifier = Modifier.matchParentSize(),
+                )
+            }
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(t.name.uppercase(), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f, fill = false), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    if (best) StickerPill("BEST", Pop.Lime, Modifier.padding(start = 6.dp), tilt = 2f, style = MaterialTheme.typography.labelSmall, horizontal = 8.dp, vertical = 2.dp)
+                }
+                Text(
+                    t.days.filter { !it.isRestDay && it.items.isNotEmpty() }.map { it.title }.distinct().joinToString(" · "),
+                    style = MaterialTheme.typography.bodySmall, color = Brand.TextDim, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
-        FlowRow(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        FlowRow(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             StickerPill("${t.trainingDays} days/wk", Pop.Tangerine, style = MaterialTheme.typography.labelSmall, horizontal = 8.dp, vertical = 2.dp)
             StickerPill("${t.totalWeeks} wk", Pop.Pink, style = MaterialTheme.typography.labelSmall, horizontal = 8.dp, vertical = 2.dp)
             StickerPill(t.level, Pop.Lavender, style = MaterialTheme.typography.labelSmall, horizontal = 8.dp, vertical = 2.dp)
-            t.goals.forEach { StickerPill(it.label, Brand.GlassStrong, content = Brand.TextDim, style = MaterialTheme.typography.labelSmall, horizontal = 8.dp, vertical = 2.dp) }
+            if (t.references.isNotEmpty()) StickerPill("📚 ${plural(t.references.size, "source")}", Brand.GlassStrong, content = Brand.TextDim, style = MaterialTheme.typography.labelSmall, horizontal = 8.dp, vertical = 2.dp)
         }
-        if (expanded) {
-            Text(t.description, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 10.dp))
-            Column(Modifier.padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                (1..7).forEach { d ->
-                    val day = t.days.firstOrNull { it.dayOfWeek == d }?.takeIf { !it.isRestDay && it.items.isNotEmpty() }
-                    Row {
-                        Text(ProgramCalendar.dayName(d).take(3).uppercase(), style = MaterialTheme.typography.labelSmall, color = Brand.TextDim, modifier = Modifier.width(40.dp))
-                        Text(
-                            day?.let { "${it.title} · ${plural(it.items.size, "exercise")}" } ?: "Rest",
-                            style = MaterialTheme.typography.bodySmall, color = if (day == null) Brand.TextDim else Brand.Text,
-                        )
-                    }
-                }
-            }
-            if (t.references.isNotEmpty()) {
-                Text("SOURCES", style = MaterialTheme.typography.labelSmall, color = Brand.TextDim, modifier = Modifier.padding(top = 10.dp))
-                com.gymfreak.app.ui.components.ReferenceList(t.references)
-            }
-            PillCta("Use this program", onUse, Modifier.fillMaxWidth().padding(top = 10.dp))
+        Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            GlassButton("View details", onDetails, Modifier.weight(1f))
+            PillCta("Use", onUse, Modifier.weight(1f))
         }
     }
 }

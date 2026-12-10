@@ -104,6 +104,7 @@ import com.gymfreak.app.ui.theme.Brand
 import com.gymfreak.app.ui.theme.Pop
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
@@ -113,6 +114,7 @@ class OnboardingGateViewModel(private val c: AppContainer) : ViewModel() {
     /** null while loading, then true when the getting-started flow should be shown. */
     val needsOnboarding = combine(c.settings.settings, c.profile.profile) { s, p -> (!s.onboardingDone && p.isEmpty) as Boolean? }
         .stateIn(this, null)
+    val exercises = c.exercises.observeAll().map { list -> list.associateBy { it.id } }.stateIn(this, emptyMap())
 
     suspend fun finish(answers: OnboardingAnswers) {
         val current = c.profile.profile.first()
@@ -149,11 +151,13 @@ data class OnboardingAnswers(
 fun OnboardingGate(content: @Composable () -> Unit) {
     val vm = appViewModel { c, _ -> OnboardingGateViewModel(c) }
     val needs by vm.needsOnboarding.collectAsStateWithLifecycle()
+    val exercises by vm.exercises.collectAsStateWithLifecycle()
     var finishedNow by rememberSaveable { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     when {
         needs == null -> Box(Modifier.fillMaxSize().background(Brand.Night))
         needs == true && !finishedNow -> OnboardingScreen(
+            exercises = exercises,
             onFinish = { answers -> scope.launch { vm.finish(answers); finishedNow = true } },
             onSkip = { scope.launch { vm.skip(); finishedNow = true } },
         )
@@ -166,7 +170,7 @@ private enum class Step { Welcome, Name, Age, Height, Weight, Gender, Focus, Rea
 private fun frames(name: String) = listOf("file:///android_asset/exercises/img/${name}_0.webp", "file:///android_asset/exercises/img/${name}_1.webp")
 
 @Composable
-fun OnboardingScreen(onFinish: (OnboardingAnswers) -> Unit, onSkip: () -> Unit) {
+fun OnboardingScreen(exercises: Map<String, com.gymfreak.app.data.db.ExerciseEntity>, onFinish: (OnboardingAnswers) -> Unit, onSkip: () -> Unit) {
     var step by rememberSaveable { mutableStateOf(Step.Welcome) }
     var name by rememberSaveable { mutableStateOf("") }
     var age by rememberSaveable { mutableIntStateOf(25) }
@@ -175,6 +179,7 @@ fun OnboardingScreen(onFinish: (OnboardingAnswers) -> Unit, onSkip: () -> Unit) 
     var sex by rememberSaveable { mutableStateOf<Sex?>(null) }
     var goal by rememberSaveable { mutableStateOf<Goal?>(null) }
     var templateId by rememberSaveable(goal) { mutableStateOf<String?>(PlanTemplates.recommended(goal).id) }
+    var previewId by rememberSaveable { mutableStateOf<String?>(null) }
     val haptics = androidx.compose.ui.platform.LocalHapticFeedback.current
     val questionSteps = Step.entries.filter { it != Step.Welcome && it != Step.Ready }
     val canContinue = when (step) {
@@ -190,6 +195,18 @@ fun OnboardingScreen(onFinish: (OnboardingAnswers) -> Unit, onSkip: () -> Unit) 
     }
     fun back() { if (step.ordinal > 0) step = Step.entries[step.ordinal - 1] }
     BackHandler(enabled = step != Step.Welcome) { back() }
+    PlanTemplates.all.firstOrNull { it.id == previewId }?.let { preview ->
+        BackHandler { previewId = null }
+        com.gymfreak.app.ui.plan.ProgramDetailContent(
+            template = preview,
+            exercises = exercises,
+            onBack = { previewId = null },
+            useLabel = if (templateId == preview.id || (templateId == null && preview == PlanTemplates.foundation)) "Keep this plan" else "Choose this plan",
+            onUse = { templateId = preview.id.takeIf { preview != PlanTemplates.foundation }; previewId = null },
+            openExercise = null,
+        )
+        return
+    }
 
     Column(Modifier.fillMaxSize().background(Brand.Night).statusBarsPadding().navigationBarsPadding().imePadding()) {
         if (step != Step.Welcome) {
@@ -241,7 +258,7 @@ fun OnboardingScreen(onFinish: (OnboardingAnswers) -> Unit, onSkip: () -> Unit) 
                     ) { weight = it }
                     Step.Gender -> GenderPage(sex) { sex = it }
                     Step.Focus -> FocusPage(goal) { goal = it }
-                    Step.Ready -> ReadyPage(name.trim(), age, height, weight, sex, goal, templateId) { templateId = it }
+                    Step.Ready -> ReadyPage(name.trim(), age, height, weight, sex, goal, templateId, onPreview = { previewId = it }) { templateId = it }
                 }
                 Spacer(Modifier.height(16.dp))
             }
@@ -497,7 +514,7 @@ private fun ColumnScope.FocusPage(selected: Goal?, onSelect: (Goal) -> Unit) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ColumnScope.ReadyPage(name: String, age: Int, height: Int, weight: Float, sex: Sex?, goal: Goal?, templateId: String?, onPick: (String?) -> Unit) {
+private fun ColumnScope.ReadyPage(name: String, age: Int, height: Int, weight: Float, sex: Sex?, goal: Goal?, templateId: String?, onPreview: (String) -> Unit, onPick: (String?) -> Unit) {
     val option = focusOptions.firstOrNull { it.goal == goal }
     var shown by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { shown = true }
@@ -537,9 +554,9 @@ private fun ColumnScope.ReadyPage(name: String, age: Int, height: Int, weight: F
     val options = PlanTemplates.forGoal(goal).take(3)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         options.forEachIndexed { i, t ->
-            PlanOption(t.name, "${t.trainingDays} days/wk · ${t.totalWeeks} weeks · ${t.level}", best = i == 0, selected = templateId == t.id) { onPick(t.id) }
+            PlanOption(t.name, "${t.trainingDays} days/wk · ${t.totalWeeks} weeks · ${t.level}", best = i == 0, selected = templateId == t.id, onPreview = { onPreview(t.id) }) { onPick(t.id) }
         }
-        PlanOption("Keep the starter plan", "6 Week Foundation, 5 days/wk", best = false, selected = templateId == null) { onPick(null) }
+        PlanOption("Keep the starter plan", "6 Week Foundation, 5 days/wk", best = false, selected = templateId == null, onPreview = { onPreview(PlanTemplates.foundation.id) }) { onPick(null) }
     }
     Text(
         "Plans are based on r/Fitness, NHS, CDC and coach-published programs; see the sources in Plans → Program Library. Calorie numbers are estimates, so adjust them as you go.",
@@ -548,7 +565,7 @@ private fun ColumnScope.ReadyPage(name: String, age: Int, height: Int, weight: F
 }
 
 @Composable
-private fun PlanOption(title: String, subtitle: String, best: Boolean, selected: Boolean, onClick: () -> Unit) {
+private fun PlanOption(title: String, subtitle: String, best: Boolean, selected: Boolean, onPreview: () -> Unit, onClick: () -> Unit) {
     val shape = RoundedCornerShape(20.dp)
     Row(
         Modifier.fillMaxWidth().clip(shape).background(if (selected) Pop.Lime else Brand.Glass)
@@ -561,6 +578,11 @@ private fun PlanOption(title: String, subtitle: String, best: Boolean, selected:
                 if (best) StickerPill("BEST MATCH", if (selected) Pop.Maroon else Pop.Lime, Modifier.padding(start = 8.dp), tilt = 2f, style = MaterialTheme.typography.labelSmall, horizontal = 8.dp, vertical = 2.dp)
             }
             Text(subtitle, style = MaterialTheme.typography.bodySmall, color = if (selected) Pop.Maroon.copy(alpha = 0.8f) else Brand.TextDim)
+            Text(
+                "View plan ›", style = MaterialTheme.typography.labelMedium, color = if (selected) Pop.Maroon else Pop.Teal,
+                modifier = Modifier.padding(top = 6.dp).clip(CircleShape).clickable(onClick = onPreview)
+                    .background(if (selected) Pop.Cream.copy(alpha = 0.6f) else Pop.Teal.copy(alpha = 0.12f)).padding(horizontal = 10.dp, vertical = 4.dp),
+            )
         }
         Box(
             Modifier.size(24.dp).clip(CircleShape).background(if (selected) Pop.Maroon else Color.Transparent)
