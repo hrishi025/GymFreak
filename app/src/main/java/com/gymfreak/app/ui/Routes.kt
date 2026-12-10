@@ -10,6 +10,7 @@ import kotlinx.serialization.Serializable
 @Serializable data object ProfileRoute
 @Serializable data object AchievementsRoute
 @Serializable data object HealthRoute
+@Serializable data object PremiumRoute
 
 /** Exercise library. When a pick target is set (> 0) it acts as a multi-select picker. */
 @Serializable data class LibraryRoute(val pickForTraining: Long = -1, val pickForSession: Long = -1)

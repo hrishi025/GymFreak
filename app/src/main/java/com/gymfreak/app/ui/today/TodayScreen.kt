@@ -286,6 +286,7 @@ fun TodayScreen(
             item { CaloriesCard(state, profile.goal?.label, inset, onOpen = { showEnergy = true }, onSetup = openProfile) }
             item { ExtraWorkoutCard(prominent = false, modifier = inset, onClick = openExtra) }
             item { WeeklyGoalCard(state.gamification, inset, openStats) }
+            item { com.gymfreak.app.ui.premium.AdBanner(inset) }
             return@LazyColumn
         }
         item { WeekStrip(state.days, todayDow, selectedDow, state.doneThisWeek, inset) { selectedDow = it } }
@@ -332,6 +333,7 @@ fun TodayScreen(
         item { CaloriesCard(state, profile.goal?.label, inset, onOpen = { showEnergy = true }, onSetup = openProfile) }
         item { ExtraWorkoutCard(prominent = doneToday, modifier = inset, onClick = openExtra) }
         item { WeeklyGoalCard(state.gamification, inset, openStats) }
+        item { com.gymfreak.app.ui.premium.AdBanner(inset) }
     }
 
     state.energy?.let { plan ->
@@ -689,6 +691,7 @@ private fun CaloriesCard(state: TodayState, goalLabel: String?, modifier: Modifi
             return
         }
         val watch = state.health?.activeKcal?.toInt()
+            ?.takeIf { com.gymfreak.app.ui.premium.LocalTier.current == com.gymfreak.app.data.premium.Tier.PREMIUM }
         val progress = (state.kcalToday.toFloat() / plan.dailyBurnGoal.coerceAtLeast(1)).coerceIn(0f, 1f)
         GlassCard(Modifier.fillMaxWidth(), onClick = onOpen, contentPadding = 16.dp) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -708,7 +711,7 @@ private fun CaloriesCard(state: TodayState, goalLabel: String?, modifier: Modifi
                         style = MaterialTheme.typography.labelMedium, color = Pop.Teal, modifier = Modifier.padding(top = 4.dp),
                     )
                     Text(
-                        "Maintenance ${plan.maintenance} · ${plan.paceLabel()}",
+                        if (com.gymfreak.app.ui.premium.LocalTier.current == com.gymfreak.app.data.premium.Tier.PREMIUM) "Maintenance ${plan.maintenance} · ${plan.paceLabel()}" else "Maintenance ${plan.maintenance} kcal",
                         style = MaterialTheme.typography.bodySmall, color = Brand.TextDim, maxLines = 1, overflow = TextOverflow.Ellipsis,
                     )
                 }

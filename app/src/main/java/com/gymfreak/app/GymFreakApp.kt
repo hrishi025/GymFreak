@@ -44,6 +44,8 @@ class AppContainer(context: Context, scope: CoroutineScope) {
     val seeder = Seeder(context, db)
     val haptics = Haptics(context)
     val health = HealthRepository(context, db, scope)
+    val premium: com.gymfreak.app.data.premium.PremiumEntitlementProvider =
+        com.gymfreak.app.data.premium.PremiumRepository(db)
 }
 
 class Haptics(private val context: Context) {

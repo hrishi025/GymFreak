@@ -8,8 +8,9 @@ adapt to a busy gym, and track progress. Workout, health and reward data stays o
 - **Weekly plan editor**: 7 days per plan with a title, notes and a rest-day toggle. Add, reorder and remove
   exercises. Each exercise has per-set targets (`3 × 12`, pyramids like `15 / 12 / 10`, or timed sets),
   an optional target weight, a rest timer, an "each side" flag and notes.
-- **Multiple plans + templates**: ships with the *6 Week Foundation* program. You can create blank plans,
-  duplicate a plan, switch between plans, set the program length and restart the program.
+- **Multiple plans + templates**: ships with the *6 Week Foundation* program. Plans can be created from a blank week
+  or used as a base, and you can assign trainings, switch plans and restart a program. Duplicate, extend, swap-day,
+  unique-copy and template-customization tools are Premium.
 - **Exercise library**: 74 bundled exercises with real start/end photos (shown as a looping animation) and
   step-by-step instructions. You can add custom exercises, attach your own photo, and edit or hide any exercise.
 - **Workout logging**: start today's workout and the weights are pre-filled from your last session.
@@ -66,6 +67,44 @@ skip it; the `onboarding_done` setting records completion. Code: `ui/onboarding/
 - **Calories burned today** on Today: watch calories when synced, otherwise logged/MET cardio estimates plus 3.5 MET
   for lifting time (2024 Compendium). The workout summary shows the same estimate. Tap the card for the breakdown and
   sources. All values are estimates, not medical advice.
+
+## Basic and Premium distribution (prototype)
+
+Both tiers use the same Play Store app and on-device database. Basic is ad-supported; Premium removes ads and unlocks
+the features listed below. The membership comparison and code-entry flow are in Settings → Membership.
+
+| Feature | Basic | Premium |
+|---|---|---|
+| Workout logging and exercise library | Full access | Full access |
+| Weekly plans | Starter + one custom plan; assign days, rename and restart | Unlimited; duplicate, extend, swap days and create unique training copies |
+| Programs | Basic Beginner, Fat Loss: Strength + Cardio, Healthy Adult; preview the rest | All programs; customize name, length, week start and training days |
+| Energy plan | BMI category, calorie intake target and daily exercise-burn goal | Adds macros, expected weekly pace and estimated time to the healthy BMI range |
+| Stats | Points, consistency, weekly muscle focus, records and history | Adds all-time muscle focus |
+| Health & watch sync | Not included | Health Connect and Apple Health import |
+| Ads | Google AdMob banners in the Today, Trainings, Plans and Stats tabs | No ads |
+| Backup | Local `.zip` export/restore | Same |
+
+For this prototype, `PremiumRepository` uses a fixed local code list (`FEELSTRONG2026`, `GYMFREAKPRO`,
+`FSPREMIUMEARLY`) and stores the unlocked state on-device. This is deliberately not a secure entitlement system: the
+codes are present in the app binary, and local state can be modified or copied. Do not sell access or rely on these
+codes in a public release. The interface is isolated behind `PremiumEntitlementProvider` so it can later be replaced
+with Play Billing plus server-side purchase-token validation, or server-issued, account-bound promotional licenses.
+The user should keep one app package; a verified entitlement changes the tier, rather than shipping separate Basic and
+Premium APKs.
+
+Google's demo AdMob app/banner IDs are used by default, so development builds display test ads and earn no revenue.
+Before publishing, configure an AdMob app ID and banner unit ID in Gradle properties (never replace them with real IDs
+in checked-in source):
+
+```properties
+ADMOB_APP_ID=ca-app-pub-...~...
+ADMOB_BANNER_ID=ca-app-pub-.../...
+```
+
+Ad requests wait for the Google User Messaging Platform (UMP) consent flow. Production also needs an AdMob account,
+published UMP privacy/consent messages, a privacy policy, and a Play Console Data safety declaration that reflects
+Google Mobile Ads' data collection. Workout, profile and health records remain on-device; the ad SDK may receive
+advertising/device data. Premium does not initialize AdMob or request ads.
 
 See [`docs/FEATURE_SPEC.md`](docs/FEATURE_SPEC.md) for the audit, user journeys, edge cases, data rules, priorities,
 and the P0/P1 roadmap.

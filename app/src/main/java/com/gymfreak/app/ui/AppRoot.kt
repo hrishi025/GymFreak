@@ -122,6 +122,7 @@ private fun isTabSwitch(from: androidx.navigation.NavDestination, to: androidx.n
 /** App-wide actions that don't belong to a single screen. */
 class ShellViewModel(private val c: com.gymfreak.app.AppContainer) : androidx.lifecycle.ViewModel() {
     val active = c.sessions.observeActive().stateIn(this, null)
+    val tier = c.premium.tier.stateIn(this, null)
 }
 
 @Composable
@@ -134,6 +135,16 @@ fun AppRoot() {
         entry?.toRoute<LibraryRoute>()?.let { it.pickForTraining > 0 || it.pickForSession > 0 } == true
     val showDock = !isPicker && tabs.any { tab -> destination?.hasRoute(tab.type) == true }
     val active by shell.active.collectAsStateWithLifecycle()
+    val loadedTier by shell.tier.collectAsStateWithLifecycle()
+    val tier = loadedTier ?: com.gymfreak.app.data.premium.Tier.BASIC
+    val activity = androidx.activity.compose.LocalActivity.current
+    // Ads (and the consent prompt) only start once we know the user is on Basic.
+    LaunchedEffect(loadedTier) {
+        if (loadedTier == com.gymfreak.app.data.premium.Tier.BASIC && activity != null) com.gymfreak.app.ads.Ads.start(activity)
+    }
+    val openPremium = remember(nav) { { nav.navigate(PremiumRoute) { launchSingleTop = true } } }
+    // Health & watch sync is a Premium feature; Basic users land on the Premium screen instead.
+    val openHealth: () -> Unit = { if (tier == com.gymfreak.app.data.premium.Tier.PREMIUM) nav.navigate(HealthRoute) else openPremium() }
     val showResume = showDock && active != null
     val dockPadding = when {
         !showDock -> 0.dp
@@ -142,7 +153,11 @@ fun AppRoot() {
     }
 
     AuroraBackground {
-        CompositionLocalProvider(LocalDockPadding provides dockPadding) {
+        CompositionLocalProvider(
+            LocalDockPadding provides dockPadding,
+            com.gymfreak.app.ui.premium.LocalTier provides tier,
+            com.gymfreak.app.ui.premium.LocalOpenPremium provides openPremium,
+        ) {
             NavHost(
                 navController = nav,
                 startDestination = TodayRoute,
@@ -162,7 +177,7 @@ fun AppRoot() {
                 composable<TodayRoute> {
                     TodayScreen(
                         openSession = { nav.navigate(SessionRoute(it)) },
-                        openHealth = { nav.navigate(HealthRoute) },
+                        openHealth = openHealth,
                         openStats = { nav.navigate(ProgressRoute) { launchSingleTop = true } },
                         openSettings = { nav.navigate(SettingsRoute) },
                         openProfile = { nav.navigate(ProfileRoute) },
@@ -242,7 +257,7 @@ fun AppRoot() {
                 composable<ProgressRoute> {
                     ProgressScreen(
                         openTrophies = { nav.navigate(AchievementsRoute) },
-                        openHealth = { nav.navigate(HealthRoute) },
+                        openHealth = openHealth,
                         openSession = { nav.navigate(SessionRoute(it)) },
                         openExercise = { id, name -> nav.navigate(ExerciseProgressRoute(id, name)) },
                     )
@@ -253,14 +268,24 @@ fun AppRoot() {
                 composable<SettingsRoute> {
                     SettingsScreen(
                         onBack = nav::popBackStack,
-                        openHealth = { nav.navigate(HealthRoute) },
+                        openHealth = openHealth,
                         openProfile = { nav.navigate(ProfileRoute) },
                     )
                 }
                 composable<ProfileRoute> { ProfileOverviewScreen(onBack = nav::popBackStack) }
                 composable<SummaryRoute> { SummaryScreen(onDone = nav::popBackStack) }
                 composable<AchievementsRoute> { AchievementsScreen(onBack = nav::popBackStack) }
-                composable<HealthRoute> { HealthScreen(onBack = nav::popBackStack) }
+                composable<HealthRoute> {
+                    if (tier == com.gymfreak.app.data.premium.Tier.PREMIUM) {
+                        HealthScreen(onBack = nav::popBackStack)
+                    } else {
+                        LaunchedEffect(Unit) {
+                            nav.popBackStack()
+                            openPremium()
+                        }
+                    }
+                }
+                composable<PremiumRoute> { com.gymfreak.app.ui.premium.PremiumScreen(onBack = nav::popBackStack) }
             }
         }
 

@@ -5,7 +5,7 @@
     <!-- Rest timer: countdown notification and "rest over" alert. Exact alarms are used only when the user allows them. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
-    <!-- Only used to stream exercise animations (ExerciseDB). Personal data never leaves the phone. -->
+    <!-- Streams exercise animations and Basic-tier AdMob ads. Health, workout and profile records stay on-device. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
     <!-- Health Connect: read watch data, write GymFreak workouts. -->
@@ -41,6 +41,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- AdMob app ID (Google demo ID for now, set in app/build.gradle.kts). -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobAppId}" />
 
         <receiver android:name=".RestAlarmReceiver" android:exported="false" />
 

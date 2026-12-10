@@ -118,6 +118,8 @@ fun SettingsScreen(onBack: () -> Unit, openHealth: () -> Unit, openProfile: () -
         Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 24.dp)) {
             ScreenHeader("Settings", eyebrow = "Make it yours", onBack = onBack)
 
+            PremiumSettingsCard(inset)
+
             SectionTitle("Appearance", inset, emoji = "🎨")
             GlassCard(inset.fillMaxWidth()) {
                 Text("Theme", style = MaterialTheme.typography.titleMedium)
@@ -198,13 +200,23 @@ fun SettingsScreen(onBack: () -> Unit, openHealth: () -> Unit, openProfile: () -
 
             SectionTitle("Connected apps", inset, emoji = "⌚")
             GlassCard(inset.fillMaxWidth(), contentPadding = 6.dp) {
-                ActionRow("💚", "Health & Watch", "Health Connect (Galaxy/Wear OS/Fitbit/Garmin) and Apple Health import", Brand.mint, openHealth)
+                ActionRow(
+                    "💚", "Health & Watch",
+                    if (com.gymfreak.app.ui.premium.LocalTier.current == com.gymfreak.app.data.premium.Tier.PREMIUM) "Health Connect (Galaxy/Wear OS/Fitbit/Garmin) and Apple Health import"
+                    else "★ Premium · Health Connect and Apple Health import",
+                    Brand.mint,
+                    openHealth,
+                )
             }
 
             SectionTitle("Your data", inset, emoji = "🔐")
             GlassCard(inset.fillMaxWidth(), contentPadding = 6.dp) {
                 ActionRow("👤", "Profile", "Name, body weight, goals and training experience", Brand.ember, openProfile)
-                ActionRow("🔒", "Stored only on this phone", "No account, no cloud. Internet is only used to download exercise animations.", Brand.mint, null)
+                ActionRow("🔒", "Workout and health data stay on this phone", "No account or workout-data server. Basic ads may send ad-request and device data to Google AdMob; exercise animations are streamed.", Brand.mint, null)
+                val activity = androidx.activity.compose.LocalActivity.current
+                if (activity != null && com.gymfreak.app.ads.Ads.privacyOptionsRequired(context)) {
+                    ActionRow("🛡️", "Ad privacy", "Change your ad consent choices", Brand.violet) { com.gymfreak.app.ads.Ads.showPrivacyOptions(activity) }
+                }
                 ActionRow("📤", "Export backup", "Plans, exercises, photos & history in one .zip", Brand.ember) {
                     exportLauncher.launch("gymfreak-backup-${ProgramCalendar.format(ProgramCalendar.todayEpochDay(), "yyyy-MM-dd")}.zip")
                 }
@@ -260,5 +272,26 @@ private fun ActionRow(emoji: String, title: String, subtitle: String, brush: Bru
             Text(subtitle, style = MaterialTheme.typography.bodySmall, color = Brand.TextDim)
         }
         if (onClick != null) Icon(Icons.Rounded.ChevronRight, null, tint = Brand.TextDim)
+    }
+}
+
+/** Membership card at the top of Settings: current tier and a way to unlock or manage Premium. */
+@Composable
+private fun PremiumSettingsCard(modifier: Modifier) {
+    val premium = com.gymfreak.app.ui.premium.LocalTier.current == com.gymfreak.app.data.premium.Tier.PREMIUM
+    val open = com.gymfreak.app.ui.premium.LocalOpenPremium.current
+    Row(
+        modifier.fillMaxWidth().clip(MaterialTheme.shapes.large).background(com.gymfreak.app.ui.theme.Pop.Maroon).clickable(onClick = open).padding(18.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(if (premium) "★ PREMIUM ACTIVE" else "YOU'RE ON BASIC", style = MaterialTheme.typography.labelSmall, color = com.gymfreak.app.ui.theme.Pop.Lime)
+            Text(if (premium) "Thanks for going Premium" else "Go Premium", style = MaterialTheme.typography.titleLarge, color = com.gymfreak.app.ui.theme.Pop.Cream)
+            Text(
+                if (premium) "No ads · all programs and tools unlocked" else "No ads, every program, plan tools, full energy plan and watch sync",
+                style = MaterialTheme.typography.bodySmall, color = com.gymfreak.app.ui.theme.Pop.Cream.copy(alpha = 0.8f),
+            )
+        }
+        Text(if (premium) "Manage ›" else "Unlock ›", style = MaterialTheme.typography.labelMedium, color = com.gymfreak.app.ui.theme.Pop.Lime)
     }
 }

@@ -129,7 +129,9 @@ class OnboardingGateViewModel(private val c: AppContainer) : ViewModel() {
             targetWeightKg = current.targetWeightKg,
         )
         c.profile.logWeight(answers.weightKg)
-        answers.templateId?.let { id -> PlanTemplates.all.firstOrNull { it.id == id } }?.let { c.plans.createFromTemplate(it, it.name) }
+        answers.templateId?.let { id -> PlanTemplates.all.firstOrNull { it.id == id } }
+            ?.takeIf { com.gymfreak.app.data.premium.Premium.isProgramFree(it) }
+            ?.let { c.plans.createFromTemplate(it, it.name) }
         c.settings.setOnboardingDone()
     }
 
@@ -179,7 +181,10 @@ fun OnboardingScreen(exercises: Map<String, com.gymfreak.app.data.db.ExerciseEnt
     var weight by rememberSaveable { mutableFloatStateOf(70f) }
     var sex by rememberSaveable { mutableStateOf<Sex?>(null) }
     var goal by rememberSaveable { mutableStateOf<Goal?>(null) }
-    var templateId by rememberSaveable(goal) { mutableStateOf<String?>(PlanTemplates.recommended(goal).id) }
+    // New users start on Basic, so the default is the best free program for the goal (null = keep the starter plan).
+    var templateId by rememberSaveable(goal) {
+        mutableStateOf<String?>(com.gymfreak.app.data.premium.Premium.bestAvailable(goal, com.gymfreak.app.data.premium.Tier.BASIC).id.takeIf { it != PlanTemplates.foundation.id })
+    }
     var previewId by rememberSaveable { mutableStateOf<String?>(null) }
     val haptics = androidx.compose.ui.platform.LocalHapticFeedback.current
     val questionSteps = Step.entries.filter { it != Step.Welcome && it != Step.Ready }
@@ -202,8 +207,15 @@ fun OnboardingScreen(exercises: Map<String, com.gymfreak.app.data.db.ExerciseEnt
             template = preview,
             exercises = exercises,
             onBack = { previewId = null },
-            useLabel = if (templateId == preview.id || (templateId == null && preview == PlanTemplates.foundation)) "Keep this plan" else "Choose this plan",
-            onUse = { templateId = preview.id.takeIf { preview != PlanTemplates.foundation }; previewId = null },
+            useLabel = when {
+                !com.gymfreak.app.data.premium.Premium.isProgramFree(preview) -> "★ Premium program · back"
+                templateId == preview.id || (templateId == null && preview == PlanTemplates.foundation) -> "Keep this plan"
+                else -> "Choose this plan"
+            },
+            onUse = {
+                if (com.gymfreak.app.data.premium.Premium.isProgramFree(preview)) templateId = preview.id.takeIf { preview != PlanTemplates.foundation }
+                previewId = null
+            },
             openExercise = null,
         )
         return
@@ -549,28 +561,34 @@ private fun ColumnScope.ReadyPage(name: String, age: Int, height: Int, weight: F
             StickerPill("BMI ${"%.1f".format(energy.bmi)}", Pop.Lime, style = MaterialTheme.typography.labelMedium, horizontal = 10.dp, vertical = 3.dp)
         }
         Text(
-            "${energy.strategy.label} · maintenance ${energy.maintenance} kcal · ${energy.paceLabel()}",
+            "${energy.strategy.label} · maintenance ${energy.maintenance} kcal",
             style = MaterialTheme.typography.labelMedium, color = Pop.Lime,
         )
         Text(energy.reason, style = MaterialTheme.typography.bodySmall, color = Pop.Cream.copy(alpha = 0.85f))
         energy.caution?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Pop.Pink) }
     }
     Text("YOUR PLAN", style = MaterialTheme.typography.labelSmall, color = Pop.Teal, modifier = Modifier.padding(top = 20.dp, bottom = 8.dp))
-    val options = PlanTemplates.forGoal(goal).take(3)
+    val bestFree = com.gymfreak.app.data.premium.Premium.bestAvailable(goal, com.gymfreak.app.data.premium.Tier.BASIC)
+    val options = (PlanTemplates.forGoal(goal).take(3) + bestFree).distinct().filter { it != PlanTemplates.foundation }
+        .sortedBy { if (com.gymfreak.app.data.premium.Premium.isProgramFree(it)) 0 else 1 }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        options.forEachIndexed { i, t ->
-            PlanOption(t.name, "${t.trainingDays} days/wk · ${t.totalWeeks} weeks · ${t.level}", best = i == 0, selected = templateId == t.id, onPreview = { onPreview(t.id) }) { onPick(t.id) }
+        options.forEach { t ->
+            val free = com.gymfreak.app.data.premium.Premium.isProgramFree(t)
+            PlanOption(
+                t.name, "${t.trainingDays} days/wk · ${t.totalWeeks} weeks · ${t.level}", best = t == bestFree, selected = templateId == t.id,
+                locked = !free, onPreview = { onPreview(t.id) },
+            ) { if (free) onPick(t.id) else onPreview(t.id) }
         }
-        PlanOption("Keep the starter plan", "6 Week Foundation, 5 days/wk", best = false, selected = templateId == null, onPreview = { onPreview(PlanTemplates.foundation.id) }) { onPick(null) }
+        PlanOption("Keep the starter plan", "6 Week Foundation, 5 days/wk", best = bestFree == PlanTemplates.foundation, selected = templateId == null, onPreview = { onPreview(PlanTemplates.foundation.id) }) { onPick(null) }
     }
     Text(
-        "Plans are based on r/Fitness, NHS, CDC and coach-published programs; see the sources in Plans → Program Library. Calorie numbers are estimates, so adjust them as you go.",
+        "★ Premium programs can be unlocked later from Plans. Plans are based on r/Fitness, NHS, CDC and coach-published programs; see the sources in Plans → Program Library. Calorie numbers are estimates, so adjust them as you go.",
         style = MaterialTheme.typography.bodySmall, color = Brand.TextDim, modifier = Modifier.padding(top = 14.dp),
     )
 }
 
 @Composable
-private fun PlanOption(title: String, subtitle: String, best: Boolean, selected: Boolean, onPreview: () -> Unit, onClick: () -> Unit) {
+private fun PlanOption(title: String, subtitle: String, best: Boolean, selected: Boolean, onPreview: () -> Unit, locked: Boolean = false, onClick: () -> Unit) {
     val shape = RoundedCornerShape(20.dp)
     Row(
         Modifier.fillMaxWidth().clip(shape).background(if (selected) Pop.Lime else Brand.Glass)
@@ -581,6 +599,7 @@ private fun PlanOption(title: String, subtitle: String, best: Boolean, selected:
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(title.uppercase(), style = MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp), color = if (selected) Pop.Maroon else Brand.Text)
                 if (best) StickerPill("BEST MATCH", if (selected) Pop.Maroon else Pop.Lime, Modifier.padding(start = 8.dp), tilt = 2f, style = MaterialTheme.typography.labelSmall, horizontal = 8.dp, vertical = 2.dp)
+                if (locked) com.gymfreak.app.ui.premium.PremiumBadge(Modifier.padding(start = 8.dp))
             }
             Text(subtitle, style = MaterialTheme.typography.bodySmall, color = if (selected) Pop.Maroon.copy(alpha = 0.8f) else Brand.TextDim)
             Text(

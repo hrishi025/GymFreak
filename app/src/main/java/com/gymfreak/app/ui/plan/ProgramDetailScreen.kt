@@ -99,7 +99,16 @@ import kotlinx.coroutines.launch
 class ProgramDetailViewModel(private val c: AppContainer, templateId: String) : ViewModel() {
     val template: PlanTemplate? = PlanTemplates.all.firstOrNull { it.id == templateId }
     val exercises = c.exercises.observeAll().map { list -> list.associateBy { it.id } }.stateIn(this, emptyMap())
-    suspend fun use(t: PlanTemplate, activate: Boolean) = c.plans.createFromTemplate(t, t.name, activate)
+    val plans = c.plans.observePlans().stateIn(this, emptyList())
+    suspend fun use(t: PlanTemplate, activate: Boolean, customized: Boolean = false) {
+        if (!customized && t.id == PlanTemplates.foundation.id && t.name == PlanTemplates.foundation.name) {
+            plans.value.firstOrNull { it.name == t.name }?.let { existing ->
+                if (activate) c.plans.setActive(existing.id)
+                return
+            }
+        }
+        c.plans.createFromTemplate(t, t.name, activate)
+    }
 }
 
 /** Full-screen program review reached from the Program Library. */
@@ -113,17 +122,31 @@ fun ProgramDetailScreen(onBack: () -> Unit, onUsed: () -> Unit, openExercise: (S
         return
     }
     var customizing by rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
+    val plans by vm.plans.collectAsStateWithLifecycle()
+    val tier = com.gymfreak.app.ui.premium.LocalTier.current
+    val openPremium = com.gymfreak.app.ui.premium.LocalOpenPremium.current
+    val allowed = com.gymfreak.app.data.premium.Premium.canUseProgram(template, tier)
     ProgramDetailContent(
         template = template,
         exercises = exercises,
         onBack = onBack,
-        useLabel = "Use this program",
-        onUse = { customizing = true },
+        useLabel = if (allowed) "Use this program" else "★ Unlock with Premium",
+        onUse = {
+            when {
+                !allowed -> openPremium()
+                tier == com.gymfreak.app.data.premium.Tier.BASIC &&
+                    template.id == PlanTemplates.foundation.id &&
+                    plans.any { it.name == template.name } -> scope.launch { vm.use(template, true); onUsed() }
+                !com.gymfreak.app.data.premium.Premium.canAddPlan(plans.size, tier) -> openPremium()
+                tier == com.gymfreak.app.data.premium.Tier.PREMIUM -> customizing = true
+                else -> scope.launch { vm.use(template, true); onUsed() }
+            }
+        },
         openExercise = openExercise,
     )
     if (customizing) CustomizeProgramSheet(
         template,
-        onCreate = { custom, activate -> scope.launch { vm.use(custom, activate); customizing = false; onUsed() } },
+        onCreate = { custom, activate -> scope.launch { vm.use(custom, activate, customized = true); customizing = false; onUsed() } },
         onDismiss = { customizing = false },
     )
 }

@@ -39,7 +39,7 @@ class HealthPermissionsActivity : ComponentActivity() {
                                     "👟 Steps and resting heart rate show on your Home and Stats screens.",
                                     "⌚ Workouts from your watch appear in your history.",
                                     "🏋️ Finished GymFreak workouts are saved to Health Connect as strength training so other apps can see them.",
-                                    "🔒 Your health data stays on this phone. GymFreak has no account or servers; internet is only used to download exercise animations.",
+                                    "🔒 Your health data stays on this phone. Basic-tier ads are served by Google AdMob, which may receive ad-request and device data; exercise animations are also streamed.",
                                 ).forEach { Text(it, style = MaterialTheme.typography.bodyLarge) }
                                 Text("You can revoke access anytime in Health Connect settings.", style = MaterialTheme.typography.bodySmall, color = Brand.TextDim)
                             }

@@ -95,7 +95,7 @@ object Energy {
     private const val MAX_DEFICIT_SHARE = 0.25
 
     val references = listOf(
-        Reference("Mifflin-St Jeor resting energy equation (Am J Clin Nutr, 1990)", "https://pubmed.ncbi.nlm.nih.gov/2305711/"),
+        Reference("Mifflin-St Jeor resting energy estimate (Am J Clin Nutr, 1990)", "https://pubmed.ncbi.nlm.nih.gov/2305711/"),
         Reference("FAO/WHO/UNU · Human energy requirements: physical activity levels (2004)", "https://www.fao.org/4/y5686e/y5686e07.htm"),
         Reference("CDC · Adult BMI categories", "https://cdc.gov/bmi/adult-calculator/bmi-categories.html"),
         Reference("CDC · Steps for losing weight (1–2 lb a week, 3,500 kcal per lb)", "https://www.cdc.gov/healthy-weight-growth/losing-weight/index.html"),
@@ -106,16 +106,6 @@ object Energy {
         Reference("ACSM Position Stand on physical activity for weight loss (2009)", "https://pubmed.ncbi.nlm.nih.gov/19127177/"),
         Reference("CDC · Physical activity guidelines for adults", "https://www.cdc.gov/physical-activity-basics/guidelines/adults.html"),
         Reference("2024 Adult Compendium of Physical Activities (MET values)", "https://pacompendium.com/adult-compendium/"),
-    )
-
-    /** Plain-language formulas shown in the app. */
-    val formulas = listOf(
-        "BMI = weight (kg) ÷ height (m)²",
-        "BMR (men) = 10·kg + 6.25·cm − 5·age + 5",
-        "BMR (women) = 10·kg + 6.25·cm − 5·age − 161",
-        "Maintenance (TDEE) = BMR × PAL (1.40–2.00)",
-        "Weekly change (kg) = daily surplus/deficit × 7 ÷ 7,700",
-        "Exercise kcal = MET × kg × hours",
     )
 
     fun bmi(weightKg: Double, heightCm: Double): Double = weightKg / ((heightCm / 100) * (heightCm / 100))

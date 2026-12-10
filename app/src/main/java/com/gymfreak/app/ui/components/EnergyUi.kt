@@ -37,7 +37,6 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -170,6 +169,7 @@ fun EnergySheet(plan: EnergyPlan, burnedToday: Int, goalLabel: String?, loggedAc
             Modifier.navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            val premium = com.gymfreak.app.ui.premium.LocalTier.current == com.gymfreak.app.data.premium.Tier.PREMIUM
             Text("YOUR ENERGY PLAN", style = MaterialTheme.typography.headlineSmall)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 StickerPill(plan.strategy.label.uppercase(), plan.strategy.color, tilt = -2f, style = MaterialTheme.typography.labelMedium, horizontal = 12.dp, vertical = 4.dp)
@@ -193,16 +193,16 @@ fun EnergySheet(plan: EnergyPlan, burnedToday: Int, goalLabel: String?, loggedAc
             }
 
             Section("2 · What you burn") {
-                Line("Resting burn (BMR, Mifflin-St Jeor)", "${plan.bmr} kcal")
+                Line("Resting burn", "${plan.bmr} kcal")
                 Line(
-                    "Activity: ${plan.activity.label} (PAL ${"%.2f".format(plan.activity.pal)})",
+                    "Activity level: ${plan.activity.label}",
                     "${plan.sessionsPerWeek}×/wk",
                 )
                 Text(
                     if (loggedActivity) "Based on your workouts from the last 4 weeks." else "Based on your planned training days until you've logged a few workouts.",
                     style = MaterialTheme.typography.bodySmall, color = Brand.TextDim,
                 )
-                Line("Maintenance (TDEE = BMR × PAL)", "${plan.maintenance} kcal", strong = true)
+                Line("Estimated daily maintenance", "${plan.maintenance} kcal", strong = true)
             }
 
             Section("3 · Your daily target") {
@@ -210,17 +210,22 @@ fun EnergySheet(plan: EnergyPlan, burnedToday: Int, goalLabel: String?, loggedAc
                 Text(plan.reason, style = MaterialTheme.typography.bodySmall, color = Brand.TextDim, modifier = Modifier.padding(bottom = 6.dp))
                 Line("Eat per day", plan.intakeLabel(), strong = true)
                 Line("vs maintenance", (if (plan.dailyDelta >= 0) "+" else "−") + "${abs(plan.dailyDelta)} kcal")
-                Line("Expected pace", plan.paceLabel())
-                plan.weeksToHealthy?.let { Line("Reach healthy range in", "~$it weeks") }
+                if (premium) {
+                    Line("Expected pace", plan.paceLabel())
+                    plan.weeksToHealthy?.let { Line("Reach healthy range in", "~$it weeks") }
+                }
                 Text(plan.advice, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp))
             }
 
-            Section("4 · Macros") {
+            if (!premium) com.gymfreak.app.ui.premium.LockedFeatureCard(
+                "Macros, weekly pace & time to goal",
+                "See your protein, fat and carb targets and how fast you'll reach your goal.",
+            ) else Section("4 · Macros") {
                 val m = plan.macros
                 MacroBar(m.proteinMin, m.proteinMax, m.fat, m.carbs)
-                Line("Protein (${m.proteinPerKg}${if (m.proteinBasisKg != plan.weightKg) " of ${formatWeight(m.proteinBasisKg.roundTo1())} kg ref." else ""})", "${m.proteinMin}–${m.proteinMax} g")
-                Line("Fat (~28% of calories)", "${m.fat} g")
-                Line("Carbs (the rest)", "${m.carbs} g")
+                Line("Protein target", "${m.proteinMin}–${m.proteinMax} g")
+                Line("Fat target", "${m.fat} g")
+                Line("Carbohydrate target", "${m.carbs} g")
             }
 
             Section("5 · Exercise") {
@@ -237,11 +242,6 @@ fun EnergySheet(plan: EnergyPlan, burnedToday: Int, goalLabel: String?, loggedAc
                 Text(it, style = MaterialTheme.typography.bodySmall, color = Pop.Maroon, modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).background(Pop.Pink.copy(alpha = 0.55f)).padding(12.dp))
             }
 
-            Section("Formulas used") {
-                Energy.formulas.forEach { f ->
-                    Text(f, style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace), modifier = Modifier.padding(vertical = 2.dp))
-                }
-            }
             Text(
                 "Estimates for healthy adults (±10% or more for most people). BMI is a screening measure, not a diagnosis. Re-check every couple of weeks: as your weight and training change, this plan updates automatically. Not medical advice.",
                 style = MaterialTheme.typography.bodySmall, color = Brand.TextDim,

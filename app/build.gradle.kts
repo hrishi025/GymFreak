@@ -6,6 +6,13 @@ plugins {
     alias(libs.plugins.room)
 }
 
+val admobAppId = providers.gradleProperty("ADMOB_APP_ID")
+    .orElse("ca-app-pub-3940256099942544~3347511713")
+    .get()
+val admobBannerId = providers.gradleProperty("ADMOB_BANNER_ID")
+    .orElse("ca-app-pub-3940256099942544/9214589741")
+    .get()
+
 android {
     namespace = "com.gymfreak.app"
     compileSdk = 37
@@ -16,6 +23,10 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0.0"
+
+        // Google demo IDs are safe for development. Supply real IDs as Gradle properties before publishing.
+        manifestPlaceholders["admobAppId"] = admobAppId
+        buildConfigField("String", "ADMOB_BANNER_ID", "\"$admobBannerId\"")
     }
 
     buildTypes {
@@ -32,6 +43,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
@@ -65,6 +77,8 @@ dependencies {
     implementation(libs.coil.network.okhttp)
     implementation(libs.androidx.exifinterface)
     implementation(libs.androidx.health.connect)
+    implementation(libs.play.services.ads)
+    implementation(libs.ump)
 
     testImplementation(libs.junit)
     testImplementation(libs.kxml2)

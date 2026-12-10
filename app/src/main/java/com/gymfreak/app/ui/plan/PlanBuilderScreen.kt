@@ -144,6 +144,11 @@ fun PlanBuilderScreen(mode: BuilderMode, openTraining: (Long) -> Unit, openLibra
     var deletingTraining by remember { mutableStateOf<TrainingEntity?>(null) }
     var editingTrainingId by rememberSaveable { mutableStateOf<Long?>(null) }
     val targetPlan = plans.firstOrNull { it.id == targetPlanId }
+    val tier = com.gymfreak.app.ui.premium.LocalTier.current
+    val openPremium = com.gymfreak.app.ui.premium.LocalOpenPremium.current
+    val canAddPlan = com.gymfreak.app.data.premium.Premium.canAddPlan(plans.size, tier)
+    /** Runs [create] when another plan fits the tier's limit, otherwise opens the Premium screen. */
+    val withPlanRoom: (() -> Unit) -> Unit = { create -> if (canAddPlan) create() else { dialog = null; openPremium() } }
 
     LazyColumn(
         contentPadding = PaddingValues(bottom = LocalDockPadding.current + 18.dp),
@@ -162,6 +167,7 @@ fun PlanBuilderScreen(mode: BuilderMode, openTraining: (Long) -> Unit, openLibra
 
         if (mode == BuilderMode.Trainings) {
             item { LibraryShortcut(openLibrary, inset.fillMaxWidth()) }
+            item { com.gymfreak.app.ui.premium.AdBanner(inset) }
             if (trainings.isEmpty()) {
                 item { EmptyPlanNote("No trainings yet", "Create your first custom workout template above.", inset) }
             } else {
@@ -181,13 +187,20 @@ fun PlanBuilderScreen(mode: BuilderMode, openTraining: (Long) -> Unit, openLibra
                 item { EmptyPlanNote("No weekly plans yet", "Map your trainings to Monday–Sunday. Start blank or from a template.", inset) }
             }
             item { ProgramLibraryBanner(goal, inset.fillMaxWidth()) { dialog = BuilderDialog.Library } }
+            if (tier == com.gymfreak.app.data.premium.Tier.BASIC) item {
+                Row(inset.fillMaxWidth().clip(CircleShape).background(Brand.GlassStrong).clickable(onClick = openPremium).padding(horizontal = 14.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text("Basic · ${plans.size} of ${com.gymfreak.app.data.premium.Premium.BASIC_PLAN_LIMIT} total plans", style = MaterialTheme.typography.labelMedium, modifier = Modifier.weight(1f))
+                    Text("Unlimited with Premium ›", style = MaterialTheme.typography.labelSmall, color = Pop.Teal)
+                }
+            }
+            item { com.gymfreak.app.ui.premium.AdBanner(inset) }
             items(plans, key = { "plan_${it.id}" }) { candidate ->
                 PlanCard(
                     plan = candidate,
                     trainingDays = daysByPlan[candidate.id].orEmpty().filter { it.trainingId != null && trainingById.containsKey(it.trainingId) }.map { it.dayOfWeek }.toSet(),
                     onActivate = { vm.activate(candidate.id) },
                     onEdit = { openPlanEditor(candidate.id) },
-                    onDuplicate = { duplicating = candidate.id },
+                    onDuplicate = { if (tier == com.gymfreak.app.data.premium.Tier.PREMIUM) duplicating = candidate.id else openPremium() },
                     onDelete = { targetPlanId = candidate.id; dialog = BuilderDialog.DeletePlan },
                     modifier = inset.fillMaxWidth(),
                 )
@@ -237,9 +250,23 @@ fun PlanBuilderScreen(mode: BuilderMode, openTraining: (Long) -> Unit, openLibra
     when (dialog) {
         BuilderDialog.Library -> ProgramLibrarySheet(
             goal = goal,
-            onUse = { template -> dialog = null; customizing = template.id },
+            tier = tier,
+            onUse = { template ->
+                dialog = null
+                when {
+                    !com.gymfreak.app.data.premium.Premium.canUseProgram(template, tier) -> openPremium()
+                    tier == com.gymfreak.app.data.premium.Tier.BASIC && template.id == PlanTemplates.foundation.id ->
+                        plans.firstOrNull { it.name == template.name }?.let { existing ->
+                            vm.activate(existing.id)
+                            openPlanEditor(existing.id)
+                        } ?: withPlanRoom { vm.createCustom(template, true) { id -> openPlanEditor(id) } }
+                    tier == com.gymfreak.app.data.premium.Tier.PREMIUM -> withPlanRoom { customizing = template.id }
+                    // Basic: free programs are added as they are; customizing is a Premium tool.
+                    else -> withPlanRoom { vm.createCustom(template, true) { id -> openPlanEditor(id) } }
+                }
+            },
             onDetails = { id -> dialog = null; openProgram(id) },
-            onBlank = { dialog = BuilderDialog.New },
+            onBlank = { withPlanRoom { dialog = BuilderDialog.New } },
             onDismiss = { dialog = null },
         )
         BuilderDialog.New -> CreatePlanDialog(
@@ -515,6 +542,7 @@ private fun EmptyPlanNote(title: String, body: String, modifier: Modifier = Modi
 private fun CreatePlanDialog(onCreate: (String, Int) -> Unit, onDismiss: () -> Unit) {
     var name by rememberSaveable { mutableStateOf("") }
     var weeks by rememberSaveable { mutableIntStateOf(6) }
+    val premium = com.gymfreak.app.ui.premium.LocalTier.current == com.gymfreak.app.data.premium.Tier.PREMIUM
     FormDialog(
         title = "Blank plan",
         subtitle = "Your week starts empty. Add trainings to whichever weekdays suit you.",
@@ -534,7 +562,15 @@ private fun CreatePlanDialog(onCreate: (String, Int) -> Unit, onDismiss: () -> U
             modifier = Modifier.fillMaxWidth(),
         )
         Text("Program length", style = MaterialTheme.typography.labelLarge)
-        com.gymfreak.app.ui.components.Stepper(weeks, { weeks = it }, min = 1, max = 52, label = { plural(it, "week") })
+        if (premium) {
+            com.gymfreak.app.ui.components.Stepper(weeks, { weeks = it }, min = 1, max = 52, label = { plural(it, "week") })
+        } else {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("6 weeks", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                com.gymfreak.app.ui.premium.PremiumBadge()
+            }
+            Text("Choose a custom length with Premium.", style = MaterialTheme.typography.bodySmall, color = Brand.TextDim)
+        }
     }
 }
 
@@ -552,7 +588,12 @@ internal fun EditPlanDialog(plan: PlanEntity, onSave: (PlanEntity) -> Unit, onDi
         androidx.compose.material3.OutlinedTextField(name, { name = it.take(40) }, label = { Text("Plan name") }, singleLine = true, colors = glassFieldColors(), shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth())
         androidx.compose.material3.OutlinedTextField(description, { description = it.take(200) }, label = { Text("Description") }, minLines = 2, colors = glassFieldColors(), shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth())
         Text("Program length", style = MaterialTheme.typography.labelLarge)
-        com.gymfreak.app.ui.components.Stepper(weeks, { weeks = it }, min = 1, max = 52, label = { plural(it, "week") })
+        if (com.gymfreak.app.ui.premium.LocalTier.current == com.gymfreak.app.data.premium.Tier.PREMIUM) {
+            com.gymfreak.app.ui.components.Stepper(weeks, { weeks = it }, min = 1, max = 52, label = { plural(it, "week") })
+        } else Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(plural(weeks, "week"), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+            com.gymfreak.app.ui.premium.PremiumBadge()
+        }
     }
 }
 
@@ -584,6 +625,7 @@ internal fun CreateTrainingDialog(onCreate: (String) -> Unit, onDismiss: () -> U
 @Composable
 private fun ProgramLibrarySheet(
     goal: com.gymfreak.app.data.repo.Goal?,
+    tier: com.gymfreak.app.data.premium.Tier,
     onUse: (PlanTemplate) -> Unit,
     onDetails: (String) -> Unit,
     onBlank: () -> Unit,
@@ -601,7 +643,7 @@ private fun ProgramLibrarySheet(
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("CREATE A PLAN", style = MaterialTheme.typography.headlineSmall)
                     Text(
-                        "Start with your own blank week, or use one of the programs below as a base. You can customize a program before adding it.",
+                        "Start with your own blank week, or use one of the programs below as a base. Premium members can also customize a program before adding it.",
                         style = MaterialTheme.typography.bodySmall, color = Brand.TextDim,
                     )
                 }
@@ -639,16 +681,16 @@ private fun ProgramLibrarySheet(
             if (recommended.isNotEmpty()) item {
                 Text("RECOMMENDED FOR ${goal!!.label.uppercase()}", style = MaterialTheme.typography.labelSmall, color = Pop.Teal, modifier = Modifier.padding(top = 6.dp))
             }
-            items(recommended, key = { "r_${it.id}" }) { t -> ProgramCard(t, best = t == recommended.first(), onDetails = { onDetails(t.id) }, onUse = { onUse(t) }) }
+            items(recommended, key = { "r_${it.id}" }) { t -> ProgramCard(t, best = t == recommended.first(), locked = !com.gymfreak.app.data.premium.Premium.canUseProgram(t, tier), onDetails = { onDetails(t.id) }, onUse = { onUse(t) }) }
             item { Text(if (recommended.isEmpty()) "ALL PROGRAMS" else "MORE PROGRAMS", style = MaterialTheme.typography.labelSmall, color = Brand.TextDim, modifier = Modifier.padding(top = 6.dp)) }
-            items(others, key = { "o_${it.id}" }) { t -> ProgramCard(t, best = false, onDetails = { onDetails(t.id) }, onUse = { onUse(t) }) }
+            items(others, key = { "o_${it.id}" }) { t -> ProgramCard(t, best = false, locked = !com.gymfreak.app.data.premium.Premium.canUseProgram(t, tier), onDetails = { onDetails(t.id) }, onUse = { onUse(t) }) }
         }
     }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ProgramCard(t: PlanTemplate, best: Boolean, onDetails: () -> Unit, onUse: () -> Unit) {
+private fun ProgramCard(t: PlanTemplate, best: Boolean, locked: Boolean, onDetails: () -> Unit, onUse: () -> Unit) {
     val cover = t.days.firstOrNull { !it.isRestDay && it.items.isNotEmpty() }?.items?.firstOrNull()?.exerciseId
     GlassCard(Modifier.fillMaxWidth(), onClick = onDetails, border = SolidColor(if (best) Brand.Text else Brand.Stroke), contentPadding = 14.dp) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -663,6 +705,7 @@ private fun ProgramCard(t: PlanTemplate, best: Boolean, onDetails: () -> Unit, o
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(t.name.uppercase(), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f, fill = false), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     if (best) StickerPill("BEST", Pop.Lime, Modifier.padding(start = 6.dp), tilt = 2f, style = MaterialTheme.typography.labelSmall, horizontal = 8.dp, vertical = 2.dp)
+                    if (locked) com.gymfreak.app.ui.premium.PremiumBadge(Modifier.padding(start = 6.dp))
                 }
                 Text(
                     t.days.filter { !it.isRestDay && it.items.isNotEmpty() }.map { it.title }.distinct().joinToString(" · "),
@@ -678,7 +721,7 @@ private fun ProgramCard(t: PlanTemplate, best: Boolean, onDetails: () -> Unit, o
         }
         Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             GlassButton("View details", onDetails, Modifier.weight(1f))
-            PillCta("Use", onUse, Modifier.weight(1f))
+            PillCta(if (locked) "★ Unlock" else "Use", onUse, Modifier.weight(1f))
         }
     }
 }

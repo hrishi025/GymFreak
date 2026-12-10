@@ -275,6 +275,8 @@ fun PlanEditorScreen(onBack: () -> Unit, openTraining: (Long) -> Unit, openPlan:
     val byId = trainings.associateBy { it.training.id }
     val sharedCount = { trainingId: Long, dow: Int -> allDays.count { it.trainingId == trainingId && !(it.planId == p.id && it.dayOfWeek == dow) } }
     val week = ProgramCalendar.weekNumber(p)
+    val gate = com.gymfreak.app.ui.premium.rememberPremiumGate()
+    val premium = com.gymfreak.app.ui.premium.LocalTier.current == com.gymfreak.app.data.premium.Tier.PREMIUM
 
     LazyColumn(contentPadding = PaddingValues(bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
@@ -298,19 +300,22 @@ fun PlanEditorScreen(onBack: () -> Unit, openTraining: (Long) -> Unit, openPlan:
                 if (p.description.isNotBlank()) Text(p.description, style = MaterialTheme.typography.bodySmall, color = Brand.TextDim, modifier = Modifier.padding(top = 8.dp))
             }
         }
-        item { ActionGrid(p, onDetails = { dialog = EditorDialog.Details }, onDuplicate = { dialog = EditorDialog.Duplicate }, onDelete = { dialog = EditorDialog.Delete }, vm = vm) }
+        item { ActionGrid(p, premium, onDetails = { dialog = EditorDialog.Details }, onDuplicate = { gate { dialog = EditorDialog.Duplicate } }, onDelete = { dialog = EditorDialog.Delete }, vm = vm) }
         item {
             GlassCard(Modifier.fillMaxWidth().padding(horizontal = 20.dp), contentPadding = 16.dp) {
-                Text("Program length", style = MaterialTheme.typography.titleLarge)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("Program length", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                    if (!premium) com.gymfreak.app.ui.premium.PremiumBadge()
+                }
                 Text(
                     if (week == null) "Starts next week." else if (week > p.totalWeeks) "Finished. Extend it or restart from this week."
                     else "You're in week $week of ${p.totalWeeks}.",
                     style = MaterialTheme.typography.bodySmall, color = Brand.TextDim,
                 )
                 Row(Modifier.fillMaxWidth().padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    GlassButton("+1 week", { vm.extend(p, 1) }, Modifier.weight(1f))
-                    GlassButton("+4 weeks", { vm.extend(p, 4) }, Modifier.weight(1f))
-                    GlassButton("−1", { vm.extend(p, -1) }, Modifier.weight(0.6f))
+                    GlassButton("+1 week", { gate { vm.extend(p, 1) } }, Modifier.weight(1f))
+                    GlassButton("+4 weeks", { gate { vm.extend(p, 4) } }, Modifier.weight(1f))
+                    GlassButton("−1", { gate { vm.extend(p, -1) } }, Modifier.weight(0.6f))
                 }
                 GlassButton("Restart from this week", { vm.restart(p) }, Modifier.fillMaxWidth().padding(top = 8.dp))
             }
@@ -329,8 +334,9 @@ fun PlanEditorScreen(onBack: () -> Unit, openTraining: (Long) -> Unit, openPlan:
                     shared = training?.let { sharedCount(it.training.id, dow) } ?: 0,
                     onAssign = { dialog = EditorDialog.Assign(dow) },
                     onEdit = training?.let { t -> { openTraining(t.training.id) } },
-                    onMakeUnique = training?.let { { vm.makeUnique(dow) { id -> openTraining(id) } } },
-                    onMove = { dialog = EditorDialog.Move(dow) },
+                    onMakeUnique = training?.let { { gate { vm.makeUnique(dow) { id -> openTraining(id) } } } },
+                    onMove = { gate { dialog = EditorDialog.Move(dow) } },
+                    premium = premium,
                     onClear = training?.let { { vm.assign(dow, null) } },
                     modifier = Modifier.padding(horizontal = 20.dp),
                 )
@@ -367,10 +373,10 @@ fun PlanEditorScreen(onBack: () -> Unit, openTraining: (Long) -> Unit, openPlan:
 }
 
 @Composable
-private fun ActionGrid(p: PlanEntity, onDetails: () -> Unit, onDuplicate: () -> Unit, onDelete: () -> Unit, vm: PlanEditorViewModel) {
+private fun ActionGrid(p: PlanEntity, premium: Boolean, onDetails: () -> Unit, onDuplicate: () -> Unit, onDelete: () -> Unit, vm: PlanEditorViewModel) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Action("✏️", "Details", Pop.Lime, Modifier.weight(1f), onDetails)
-        Action("📄", "Duplicate", Pop.Tangerine, Modifier.weight(1f), onDuplicate)
+        Action(if (premium) "📄" else "🔒", "Duplicate", Pop.Tangerine, Modifier.weight(1f), onDuplicate)
         if (p.isActive) Action("✓", "Active", Pop.Teal, Modifier.weight(1f)) {}
         else Action("⚡", "Set active", Pop.Teal, Modifier.weight(1f)) { vm.activate() }
         Action("🗑", "Delete", Pop.Pink, Modifier.weight(1f), onDelete)
@@ -398,8 +404,10 @@ private fun DayRow(
     onMakeUnique: (() -> Unit)?,
     onMove: () -> Unit,
     onClear: (() -> Unit)?,
+    premium: Boolean,
     modifier: Modifier,
 ) {
+    val lock = if (premium) "" else "  ★"
     var menu by remember { mutableStateOf(false) }
     GlassCard(modifier.fillMaxWidth(), onClick = onEdit ?: onAssign, contentPadding = 12.dp, shape = MaterialTheme.shapes.medium) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -426,10 +434,10 @@ private fun DayRow(
                 DropdownMenu(menu, onDismissRequest = { menu = false }, containerColor = Brand.Night) {
                     if (onEdit != null) DropdownMenuItem(text = { Text("Edit exercises") }, onClick = { menu = false; onEdit() })
                     if (onMakeUnique != null) DropdownMenuItem(
-                        text = { Text(if (shared > 0) "Make a unique copy to edit" else "Duplicate this training") },
+                        text = { Text((if (shared > 0) "Make a unique copy to edit" else "Duplicate this training") + lock) },
                         onClick = { menu = false; onMakeUnique() },
                     )
-                    DropdownMenuItem(text = { Text("Move / swap with another day") }, onClick = { menu = false; onMove() })
+                    DropdownMenuItem(text = { Text("Move / swap with another day$lock") }, onClick = { menu = false; onMove() })
                     if (onClear != null) DropdownMenuItem(text = { Text("Make it a rest day") }, onClick = { menu = false; onClear() })
                 }
             }

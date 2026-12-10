@@ -24,6 +24,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -139,7 +140,9 @@ fun ProgressScreen(openTrophies: () -> Unit, openHealth: () -> Unit, openSession
     var allTime by rememberSaveable { mutableStateOf(false) }
     var showGuide by rememberSaveable { mutableStateOf(false) }
     val inset = Modifier.padding(horizontal = 20.dp)
+    val premium = com.gymfreak.app.ui.premium.LocalTier.current == com.gymfreak.app.data.premium.Tier.PREMIUM
     val sessionPoints = remember(summary.recent) { summary.recent.filter { it.sessionId != null }.groupBy { it.sessionId }.mapValues { (_, v) -> v.sumOf { it.points } } }
+    LaunchedEffect(premium) { if (!premium) allTime = false }
 
     LazyColumn(contentPadding = PaddingValues(bottom = LocalDockPadding.current + 16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item {
@@ -160,10 +163,12 @@ fun ProgressScreen(openTrophies: () -> Unit, openHealth: () -> Unit, openSession
             val from = if (allTime) Long.MIN_VALUE else ProgramCalendar.currentWeekStart()
             val counts = state.sessions.filter { it.session.epochDay >= from }.flatMap { s -> s.sets.filter { it.completed } }
                 .groupingBy { state.exercises[it.exerciseId]?.muscleGroup ?: MuscleGroup.OTHER }.eachCount()
-            MuscleFocusCard(counts, allTime, { allTime = it }, inset)
+            val gate = com.gymfreak.app.ui.premium.rememberPremiumGate()
+            MuscleFocusCard(counts, allTime, { wanted -> if (wanted) gate { allTime = true } else allTime = false }, inset, allTimeLabel = if (premium) "All Time" else "All Time ★")
         }
         item { PersonalRecordsCard(state, inset) { id, name -> openExercise(id, name) } }
         item { TrophyCard(achievements, inset, openTrophies) }
+        item { com.gymfreak.app.ui.premium.AdBanner(inset) }
         state.plan?.let { plan -> item { ProgramGrid(plan, state.days, state.sessions, inset) } }
         if (state.sessions.isNotEmpty()) item {
             StatsCard("Weekly Volume", inset) {
@@ -176,18 +181,24 @@ fun ProgressScreen(openTrophies: () -> Unit, openHealth: () -> Unit, openSession
             }
         }
         item {
-            StatsCard("Watch & Health", inset, onClick = openHealth) {
-                if (watch.isEmpty()) {
-                    Text("Connect Health Connect or import Apple Health to see heart rate and watch workouts here.", style = MaterialTheme.typography.bodySmall, color = Brand.TextDim)
-                } else watch.take(3).forEach { w ->
-                    Row(Modifier.padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Glyph(if (w.source == com.gymfreak.app.data.db.HealthSource.APPLE_HEALTH) "🍎" else "⌚", 18.dp, tint = Brand.TextDim)
-                        Spacer(Modifier.width(10.dp))
-                        Text(w.title, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
-                        Text(ProgramCalendar.format(java.time.Instant.ofEpochMilli(w.startMs).atZone(java.time.ZoneId.systemDefault()).toLocalDate().toEpochDay()), style = MaterialTheme.typography.bodySmall, color = Brand.TextDim)
+            if (premium) {
+                StatsCard("Watch & Health", inset, onClick = openHealth) {
+                    if (watch.isEmpty()) {
+                        Text("Connect Health Connect or import Apple Health to see heart rate and watch workouts here.", style = MaterialTheme.typography.bodySmall, color = Brand.TextDim)
+                    } else watch.take(3).forEach { w ->
+                        Row(Modifier.padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Glyph(if (w.source == com.gymfreak.app.data.db.HealthSource.APPLE_HEALTH) "🍎" else "⌚", 18.dp, tint = Brand.TextDim)
+                            Spacer(Modifier.width(10.dp))
+                            Text(w.title, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                            Text(ProgramCalendar.format(java.time.Instant.ofEpochMilli(w.startMs).atZone(java.time.ZoneId.systemDefault()).toLocalDate().toEpochDay()), style = MaterialTheme.typography.bodySmall, color = Brand.TextDim)
+                        }
                     }
                 }
-            }
+            } else com.gymfreak.app.ui.premium.LockedFeatureCard(
+                "Health & Watch sync",
+                "Connect Health Connect or import Apple Health with Premium.",
+                inset,
+            )
         }
         if (state.sessions.isEmpty()) {
             item { EmptyState("🚀", "No workouts logged yet", "Finish your first workout and your stats, personal bests and history light up here.") }
@@ -303,11 +314,11 @@ private fun ConsistencyCard(sessions: List<SessionWithSets>, checkIns: Set<Long>
 }
 
 @Composable
-private fun MuscleFocusCard(counts: Map<MuscleGroup, Int>, allTime: Boolean, onToggle: (Boolean) -> Unit, modifier: Modifier) {
+private fun MuscleFocusCard(counts: Map<MuscleGroup, Int>, allTime: Boolean, onToggle: (Boolean) -> Unit, modifier: Modifier, allTimeLabel: String = "All Time") {
     val total = counts.values.sum().coerceAtLeast(1)
     StatsCard("Muscle Focus", modifier, trailing = {
         Row(Modifier.clip(CircleShape).background(Brand.GlassStrong).border(1.dp, Brand.Stroke, CircleShape).padding(2.dp)) {
-            listOf(false to "Week", true to "All Time").forEach { (value, label) ->
+            listOf(false to "Week", true to allTimeLabel).forEach { (value, label) ->
                 Text(
                     label, style = MaterialTheme.typography.labelSmall, color = if (allTime == value) Brand.OnEmber else Brand.TextDim,
                     modifier = Modifier.clip(CircleShape).background(if (allTime == value) Brand.Ember else Color.Transparent)
