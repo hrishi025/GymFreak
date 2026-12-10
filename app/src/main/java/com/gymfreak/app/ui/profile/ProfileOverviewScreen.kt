@@ -130,6 +130,11 @@ fun ProfileOverviewScreen(onBack: () -> Unit) {
             }
         }
 
+        com.gymfreak.app.ui.premium.MembershipBadgeCard(
+            memberName = profile.name,
+            modifier = Modifier.padding(horizontal = 18.dp),
+        )
+
         GlassCard(Modifier.fillMaxWidth().padding(horizontal = 18.dp), contentPadding = 16.dp) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {

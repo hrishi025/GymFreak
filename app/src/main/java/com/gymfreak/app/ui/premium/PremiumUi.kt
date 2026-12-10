@@ -1,5 +1,6 @@
 package com.gymfreak.app.ui.premium
 
+import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -93,6 +94,57 @@ fun rememberPremiumGate(): (action: () -> Unit) -> Unit {
 @Composable
 fun PremiumBadge(modifier: Modifier = Modifier) {
     StickerPill("★ PREMIUM", Pop.Maroon, modifier, content = Pop.Lime, tilt = -2f, style = MaterialTheme.typography.labelSmall, horizontal = 8.dp, vertical = 2.dp)
+}
+
+/** A shareable membership flex badge for the user's profile. Shares only their chosen display name and tier. */
+@Composable
+fun MembershipBadgeCard(memberName: String, modifier: Modifier = Modifier) {
+    val tier = LocalTier.current
+    val premium = tier.isPremium
+    val context = LocalContext.current
+    val accent = if (premium) Pop.Lime else Pop.Pink
+    val title = if (premium) "GYMFREAK ELITE" else "GYMFREAK MEMBER"
+    val memberType = if (premium) "PREMIUM MEMBER" else "BASIC MEMBER"
+    val shareText = buildString {
+        if (memberName.isNotBlank()) append(memberName.trim()).append(" · ")
+        append("I'm a GymFreak ${tier.label} member 💪🏆")
+        append("\n$title · TRAIN HARD, FEEL STRONG")
+        append("\n#GymFreak #FeelStrong")
+    }
+
+    GlassCard(modifier.fillMaxWidth(), border = androidx.compose.ui.graphics.SolidColor(accent), contentPadding = 16.dp) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                Modifier.size(64.dp).clip(CircleShape).background(accent)
+                    .border(2.dp, Pop.Maroon, CircleShape),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(if (premium) "✦" else "★", style = MaterialTheme.typography.displaySmall, color = Pop.Maroon)
+            }
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                StickerPill(memberType, if (premium) Pop.Maroon else Pop.Teal, content = if (premium) Pop.Lime else Pop.Cream, style = MaterialTheme.typography.labelSmall, horizontal = 9.dp, vertical = 3.dp)
+                Text(title, style = MaterialTheme.typography.titleLarge)
+                Text(
+                    if (premium) "All access. No ads. All yours to flex."
+                    else "Building strength, one workout at a time.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Brand.TextDim,
+                )
+            }
+        }
+        GlassButton(
+            "Share my badge ↗",
+            {
+                val intent = Intent(Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_TEXT, shareText)
+                }
+                context.startActivity(Intent.createChooser(intent, "Show off your GymFreak badge"))
+            },
+            Modifier.fillMaxWidth().padding(top = 14.dp),
+        )
+    }
 }
 
 /** Placeholder card for a Premium-only section; tapping it opens the Premium screen. */
