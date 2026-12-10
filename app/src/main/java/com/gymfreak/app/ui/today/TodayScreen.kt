@@ -106,6 +106,10 @@ import com.gymfreak.app.ui.components.ScallopButton
 import com.gymfreak.app.ui.components.ScallopThumb
 import com.gymfreak.app.ui.components.Starburst
 import com.gymfreak.app.ui.components.StickerPill
+import com.gymfreak.app.ui.components.EnergySheet
+import com.gymfreak.app.ui.components.color as bmiColor
+import com.gymfreak.app.ui.components.energyPlan
+import com.gymfreak.app.ui.components.estimatedKcal
 import com.gymfreak.app.ui.components.color
 import androidx.compose.foundation.layout.offset
 import androidx.compose.ui.text.style.TextAlign
@@ -131,6 +135,10 @@ data class TodayState(
     val steps7: List<Float> = emptyList(),
     /** Training volume (kg) per day for the last 30 days, oldest first. */
     val volume30: List<Double> = emptyList(),
+    val finishedToday: List<com.gymfreak.app.data.db.SessionWithSets> = emptyList(),
+    val energy: com.gymfreak.app.domain.EnergyPlan? = null,
+    /** Estimated workout calories burned today (finished sessions + the running one). */
+    val kcalToday: Int = 0,
 )
 
 class TodayViewModel(private val c: AppContainer) : ViewModel() {
@@ -149,16 +157,26 @@ class TodayViewModel(private val c: AppContainer) : ViewModel() {
             activeSession = active, gamification = gamification,
             doneThisWeek = gamification.trainedDays,
             totalWorkouts = finished.size,
+            finishedToday = finished.filter { it.session.epochDay == today },
             volume30 = (29 downTo 0).map { back ->
                 finished.filter { it.session.epochDay == today - back }
                     .sumOf { s -> s.sets.filter { it.completed }.sumOf { (it.weightKg ?: 0.0) * (it.reps ?: 0) } }
             },
         )
     }
-    val state = combine(base, activity) { s, (sets, minutes, health) ->
+    val state = combine(base, activity, c.profile.profile, c.exercises.observeAll()) { s, (sets, minutes, health), profile, all ->
+        val byId = all.associateBy { it.id }
+        val weight = profile.weightKg
+        val activeKcal = s.activeSession?.takeIf { weight != null }?.let {
+            com.gymfreak.app.domain.Energy.kcal(
+                com.gymfreak.app.domain.Energy.MET_RESISTANCE, weight!!, ((System.currentTimeMillis() - it.startedAt) / 60000.0).coerceIn(0.0, 300.0),
+            ).toInt()
+        } ?: 0
         s.copy(
             setsToday = sets, minutesToday = minutes, health = health.firstOrNull { it.epochDay == today },
             steps7 = (6 downTo 0).map { back -> (health.firstOrNull { it.epochDay == today - back }?.steps ?: 0L).toFloat() },
+            energy = profile.energyPlan(s.days.count { it.isTraining() }),
+            kcalToday = if (weight == null) 0 else s.finishedToday.sumOf { it.estimatedKcal(weight, byId) } + activeKcal,
         )
     }
         .stateIn(this, TodayState())
@@ -227,6 +245,7 @@ fun TodayScreen(
     var selectedDow by rememberSaveable { mutableIntStateOf(todayDow) }
     var showExtraPicker by rememberSaveable { mutableStateOf(false) }
     var showSwapSheet by rememberSaveable { mutableStateOf(false) }
+    var showEnergy by rememberSaveable { mutableStateOf(false) }
     val todaySlot = state.weekSchedule?.today
     val todayDay = todaySlot?.day
     val plan = state.plan
@@ -259,6 +278,7 @@ fun TodayScreen(
         if (state.loading) return@LazyColumn
         if (plan == null) {
             item { NoPlanCard(inset, openPlan, onQuick = { start(null) }, hasActive = active != null) }
+            item { CaloriesCard(state, profile.goal?.label, inset, onOpen = { showEnergy = true }, onSetup = openProfile) }
             item { ExtraWorkoutCard(prominent = false, modifier = inset, onClick = openExtra) }
             item { WeeklyGoalCard(state.gamification, inset, openStats) }
             return@LazyColumn
@@ -304,8 +324,13 @@ fun TodayScreen(
                 item { GroupPreview(workout, inset, openExercise) }
             }
         }
+        item { CaloriesCard(state, profile.goal?.label, inset, onOpen = { showEnergy = true }, onSetup = openProfile) }
         item { ExtraWorkoutCard(prominent = doneToday, modifier = inset, onClick = openExtra) }
         item { WeeklyGoalCard(state.gamification, inset, openStats) }
+    }
+
+    state.energy?.let { plan ->
+        if (showEnergy) EnergySheet(plan, state.kcalToday, profile.goal?.label) { showEnergy = false }
     }
 
     if (showExtraPicker && active == null) {
@@ -635,6 +660,51 @@ private fun GoalArc(done: Int, target: Int, modifier: Modifier) {
                 180f + i * (sweep + gap), sweep, false, topLeft, arc,
                 style = androidx.compose.ui.graphics.drawscope.Stroke(stroke, cap = androidx.compose.ui.graphics.StrokeCap.Round),
             )
+        }
+    }
+}
+
+/** Today's burn vs the goal-based daily burn target, plus the suggested intake. */
+@Composable
+private fun CaloriesCard(state: TodayState, goalLabel: String?, modifier: Modifier, onOpen: () -> Unit, onSetup: () -> Unit) {
+    val plan = state.energy
+    Column(modifier.fillMaxWidth().padding(top = 6.dp)) {
+        Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text("Calories", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
+            if (plan != null) StickerPill(
+                "BMI ${"%.1f".format(plan.bmi)}", plan.bmiCategory.bmiColor, tilt = 2f,
+                style = MaterialTheme.typography.labelSmall, horizontal = 10.dp, vertical = 3.dp,
+            )
+        }
+        if (plan == null) {
+            GlassCard(Modifier.fillMaxWidth(), onClick = onSetup, contentPadding = 16.dp) {
+                Text("Add your age, height and weight", style = MaterialTheme.typography.titleMedium)
+                Text("We'll suggest a daily calorie target and burn goal for your focus.", style = MaterialTheme.typography.bodySmall, color = Brand.TextDim)
+            }
+            return
+        }
+        val watch = state.health?.activeKcal?.toInt()
+        val progress = (state.kcalToday.toFloat() / plan.dailyBurnGoal.coerceAtLeast(1)).coerceIn(0f, 1f)
+        GlassCard(Modifier.fillMaxWidth(), onClick = onOpen, contentPadding = 16.dp) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                ProgressRing(progress, size = 92.dp, stroke = 11.dp, brush = androidx.compose.ui.graphics.SolidColor(Pop.Tangerine), track = Brand.GlassStrong) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text("${state.kcalToday}", style = MaterialTheme.typography.headlineSmall)
+                        Text("kcal", style = MaterialTheme.typography.labelSmall, color = Brand.TextDim)
+                    }
+                }
+                Spacer(Modifier.width(16.dp))
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text("BURNED IN WORKOUTS", style = MaterialTheme.typography.labelSmall, color = Brand.TextDim)
+                    Text("${state.kcalToday} / ${plan.dailyBurnGoal} kcal", style = MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp))
+                    if (watch != null) Text("⌚ $watch kcal active (watch)", style = MaterialTheme.typography.bodySmall, color = Brand.TextDim)
+                    Text(
+                        "EAT ${if (plan.intakeMin == plan.intakeMax) "${plan.intakeMin}" else "${plan.intakeMin}–${plan.intakeMax}"} KCAL",
+                        style = MaterialTheme.typography.labelMedium, color = Pop.Teal, modifier = Modifier.padding(top = 4.dp),
+                    )
+                    Text(plan.headline + (goalLabel?.let { " · $it" } ?: ""), style = MaterialTheme.typography.bodySmall, color = Brand.TextDim, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+            }
         }
     }
 }

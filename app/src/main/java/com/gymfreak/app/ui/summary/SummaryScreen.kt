@@ -70,6 +70,7 @@ import com.gymfreak.app.ui.components.popOn
 import com.gymfreak.app.ui.components.success
 import com.gymfreak.app.ui.stateIn
 import com.gymfreak.app.ui.theme.Brand
+import com.gymfreak.app.ui.components.estimatedKcal
 import kotlinx.coroutines.flow.combine
 
 data class SummaryState(
@@ -154,6 +155,7 @@ fun SummaryScreen(onDone: () -> Unit) {
                     Text(s?.title ?: "", style = MaterialTheme.typography.displaySmall, textAlign = TextAlign.Center)
                     Text(
                         s?.kcal?.let { "You burned ${it.toInt()} kcal" }
+                            ?: profile.weightKg?.let { w -> i?.data?.estimatedKcal(w, exerciseMap)?.let { "You burned ~$it kcal (est.)" } }
                             ?: (if (state.workoutNumber > 0) "Workout #${state.workoutNumber} · great work" else "Great work"),
                         style = MaterialTheme.typography.titleMedium, color = Brand.TextDim,
                     )

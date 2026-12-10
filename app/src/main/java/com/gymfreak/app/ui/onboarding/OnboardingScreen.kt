@@ -87,6 +87,8 @@ import coil3.compose.AsyncImage
 import com.gymfreak.app.AppContainer
 import com.gymfreak.app.data.repo.Goal
 import com.gymfreak.app.data.repo.Sex
+import com.gymfreak.app.data.seed.PlanTemplates
+import com.gymfreak.app.domain.Energy
 import com.gymfreak.app.ui.appViewModel
 import com.gymfreak.app.ui.stateIn
 import com.gymfreak.app.ui.components.ArchShape
@@ -124,6 +126,7 @@ class OnboardingGateViewModel(private val c: AppContainer) : ViewModel() {
             targetWeightKg = current.targetWeightKg,
         )
         c.profile.logWeight(answers.weightKg)
+        answers.templateId?.let { id -> PlanTemplates.all.firstOrNull { it.id == id } }?.let { c.plans.createFromTemplate(it, it.name) }
         c.settings.setOnboardingDone()
     }
 
@@ -137,6 +140,8 @@ data class OnboardingAnswers(
     val weightKg: Double,
     val sex: Sex?,
     val goal: Goal?,
+    /** Program to create and activate; null keeps the starter plan. */
+    val templateId: String?,
 )
 
 /** Shows the getting-started flow on first launch, otherwise [content]. */
@@ -169,6 +174,7 @@ fun OnboardingScreen(onFinish: (OnboardingAnswers) -> Unit, onSkip: () -> Unit) 
     var weight by rememberSaveable { mutableFloatStateOf(70f) }
     var sex by rememberSaveable { mutableStateOf<Sex?>(null) }
     var goal by rememberSaveable { mutableStateOf<Goal?>(null) }
+    var templateId by rememberSaveable(goal) { mutableStateOf<String?>(PlanTemplates.recommended(goal).id) }
     val haptics = androidx.compose.ui.platform.LocalHapticFeedback.current
     val questionSteps = Step.entries.filter { it != Step.Welcome && it != Step.Ready }
     val canContinue = when (step) {
@@ -179,7 +185,7 @@ fun OnboardingScreen(onFinish: (OnboardingAnswers) -> Unit, onSkip: () -> Unit) 
     }
     fun next() {
         haptics.tick()
-        if (step == Step.Ready) onFinish(OnboardingAnswers(name.trim(), age, height, (weight * 10).roundToInt() / 10.0, sex, goal))
+        if (step == Step.Ready) onFinish(OnboardingAnswers(name.trim(), age, height, (weight * 10).roundToInt() / 10.0, sex, goal, templateId))
         else step = Step.entries[step.ordinal + 1]
     }
     fun back() { if (step.ordinal > 0) step = Step.entries[step.ordinal - 1] }
@@ -235,7 +241,7 @@ fun OnboardingScreen(onFinish: (OnboardingAnswers) -> Unit, onSkip: () -> Unit) 
                     ) { weight = it }
                     Step.Gender -> GenderPage(sex) { sex = it }
                     Step.Focus -> FocusPage(goal) { goal = it }
-                    Step.Ready -> ReadyPage(name.trim(), age, height, weight, goal)
+                    Step.Ready -> ReadyPage(name.trim(), age, height, weight, sex, goal, templateId) { templateId = it }
                 }
                 Spacer(Modifier.height(16.dp))
             }
@@ -491,7 +497,7 @@ private fun ColumnScope.FocusPage(selected: Goal?, onSelect: (Goal) -> Unit) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ColumnScope.ReadyPage(name: String, age: Int, height: Int, weight: Float, goal: Goal?) {
+private fun ColumnScope.ReadyPage(name: String, age: Int, height: Int, weight: Float, sex: Sex?, goal: Goal?, templateId: String?, onPick: (String?) -> Unit) {
     val option = focusOptions.firstOrNull { it.goal == goal }
     var shown by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { shown = true }
@@ -506,8 +512,60 @@ private fun ColumnScope.ReadyPage(name: String, age: Int, height: Int, weight: F
         StickerPill("⚖️ ${if (weight % 1f == 0f) weight.roundToInt().toString() else "%.1f".format(weight)} kg", Pop.Lime, tilt = -3f)
         option?.let { StickerPill("🎯 ${it.title}", it.color, tilt = 3f) }
     }
+    val picked = PlanTemplates.all.firstOrNull { it.id == templateId }
+    val energy = Energy.plan(weight.toDouble(), height.toDouble(), age, sex ?: Sex.UNSPECIFIED, goal, picked?.trainingDays ?: 5)
+    Column(
+        Modifier.fillMaxWidth().padding(top = 18.dp).clip(RoundedCornerShape(24.dp)).background(Pop.Maroon).padding(18.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Text("YOUR DAILY TARGETS", style = MaterialTheme.typography.labelSmall, color = Pop.Cream.copy(alpha = 0.75f))
+        Row(verticalAlignment = Alignment.Bottom) {
+            Text(
+                if (energy.intakeMin == energy.intakeMax) "${energy.intakeMin}" else "${energy.intakeMin}–${energy.intakeMax}",
+                style = MaterialTheme.typography.displaySmall, color = Pop.Cream,
+            )
+            Text(" kcal to eat", style = MaterialTheme.typography.titleMedium, color = Pop.Cream.copy(alpha = 0.8f), modifier = Modifier.padding(bottom = 6.dp))
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            StickerPill("🔥 Burn ~${energy.dailyBurnGoal} kcal/day", Pop.Tangerine, style = MaterialTheme.typography.labelMedium, horizontal = 10.dp, vertical = 3.dp)
+            StickerPill("BMI ${"%.1f".format(energy.bmi)}", Pop.Lime, style = MaterialTheme.typography.labelMedium, horizontal = 10.dp, vertical = 3.dp)
+        }
+        Text(energy.advice, style = MaterialTheme.typography.bodySmall, color = Pop.Cream.copy(alpha = 0.85f))
+        energy.caution?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Pop.Pink) }
+    }
+    Text("YOUR PLAN", style = MaterialTheme.typography.labelSmall, color = Pop.Teal, modifier = Modifier.padding(top = 20.dp, bottom = 8.dp))
+    val options = PlanTemplates.forGoal(goal).take(3)
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        options.forEachIndexed { i, t ->
+            PlanOption(t.name, "${t.trainingDays} days/wk · ${t.totalWeeks} weeks · ${t.level}", best = i == 0, selected = templateId == t.id) { onPick(t.id) }
+        }
+        PlanOption("Keep the starter plan", "6 Week Foundation, 5 days/wk", best = false, selected = templateId == null) { onPick(null) }
+    }
     Text(
-        "Next, pick a weekly plan or start a quick workout from Today. You can edit these details any time in your profile.",
-        style = MaterialTheme.typography.bodyMedium, color = Brand.TextDim, modifier = Modifier.padding(top = 16.dp),
+        "Plans are based on r/Fitness, NHS, CDC and coach-published programs; see the sources in Plans → Program Library. Calorie numbers are estimates, so adjust them as you go.",
+        style = MaterialTheme.typography.bodySmall, color = Brand.TextDim, modifier = Modifier.padding(top = 14.dp),
     )
+}
+
+@Composable
+private fun PlanOption(title: String, subtitle: String, best: Boolean, selected: Boolean, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(20.dp)
+    Row(
+        Modifier.fillMaxWidth().clip(shape).background(if (selected) Pop.Lime else Brand.Glass)
+            .border(if (selected) 0.dp else 1.5.dp, Brand.Stroke, shape).clickable(onClick = onClick).padding(14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(title.uppercase(), style = MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp), color = if (selected) Pop.Maroon else Brand.Text)
+                if (best) StickerPill("BEST MATCH", if (selected) Pop.Maroon else Pop.Lime, Modifier.padding(start = 8.dp), tilt = 2f, style = MaterialTheme.typography.labelSmall, horizontal = 8.dp, vertical = 2.dp)
+            }
+            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = if (selected) Pop.Maroon.copy(alpha = 0.8f) else Brand.TextDim)
+        }
+        Box(
+            Modifier.size(24.dp).clip(CircleShape).background(if (selected) Pop.Maroon else Color.Transparent)
+                .border(2.dp, if (selected) Color.Transparent else Brand.TextDim.copy(alpha = 0.5f), CircleShape),
+            contentAlignment = Alignment.Center,
+        ) { if (selected) Icon(Icons.Rounded.Check, null, tint = Pop.Lime, modifier = Modifier.size(14.dp)) }
+    }
 }

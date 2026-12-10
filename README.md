@@ -49,6 +49,19 @@ workout focus (build muscle, lose weight, get stronger, endurance, stay fit), wi
 Feel Strong style. Answers are saved to the on-device profile (weight as today's weigh-in). Existing users with a profile
 skip it; the `onboarding_done` setting records completion. Code: `ui/onboarding/OnboardingScreen.kt`.
 
+## Goal-based programs and calories
+
+- **Program library** (Plans → Program Library): r/Fitness Basic Beginner, GZCLP, Reddit PPL, PHUL, Fat Loss
+  (strength + cardio), NHS Couch to 5K + strength, Healthy Adult (CDC) and the 6 Week Foundation. Each lists its goals,
+  days per week, level, the full week and tappable source links (`data/seed/PlanTemplates.kt`). Programs that fit the
+  profile goal are shown first; onboarding activates the best match (or keeps the starter plan).
+- **Energy plan** (`domain/Energy.kt`): BMI with CDC categories, Mifflin-St Jeor BMR, maintenance from planned training
+  days, and a goal-based daily intake (lose fat: ~500 kcal deficit with a safe floor and no deficit when underweight;
+  build muscle: +10–20%; strength: maintenance to +10%) plus a daily exercise burn goal from weekly activity targets.
+- **Calories burned today** on Today: watch calories when synced, otherwise logged/MET cardio estimates plus 3.5 MET
+  for lifting time (2024 Compendium). The workout summary shows the same estimate. Tap the card for the breakdown and
+  sources. All values are estimates, not medical advice.
+
 See [`docs/FEATURE_SPEC.md`](docs/FEATURE_SPEC.md) for the audit, user journeys, edge cases, data rules, priorities,
 and the P0/P1 roadmap.
 
