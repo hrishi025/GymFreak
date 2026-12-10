@@ -309,6 +309,7 @@ fun SummaryScreen(onDone: () -> Unit) {
                     }
                     context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text.trim()), "Share workout"))
                 }, Modifier.fillMaxWidth(), icon = Icons.Rounded.Share)
+                com.gymfreak.app.ui.premium.AdBanner(Modifier.fillMaxWidth())
             }
         }
     }

@@ -7,10 +7,14 @@ plugins {
 }
 
 val admobAppId = providers.gradleProperty("ADMOB_APP_ID")
-    .orElse("ca-app-pub-3940256099942544~3347511713")
+    .orElse("ca-app-pub-1227870778686447~4006881854")
     .get()
 val admobBannerId = providers.gradleProperty("ADMOB_BANNER_ID")
-    .orElse("ca-app-pub-3940256099942544/9214589741")
+    .orElse("ca-app-pub-1227870778686447/7772409031")
+    .get()
+// Optional hashed device IDs (comma-separated) that receive Google's test ads. Empty = live ads everywhere.
+val admobTestDeviceIds = providers.gradleProperty("ADMOB_TEST_DEVICE_IDS")
+    .orElse("")
     .get()
 
 android {
@@ -23,10 +27,9 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0.0"
-
-        // Google demo IDs are safe for development. Supply real IDs as Gradle properties before publishing.
         manifestPlaceholders["admobAppId"] = admobAppId
         buildConfigField("String", "ADMOB_BANNER_ID", "\"$admobBannerId\"")
+        buildConfigField("String", "ADMOB_TEST_DEVICE_IDS", "\"$admobTestDeviceIds\"")
     }
 
     buildTypes {

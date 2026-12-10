@@ -81,7 +81,7 @@ the features listed below. The membership comparison and code-entry flow are in 
 | Energy plan | BMI category, calorie intake target and daily exercise-burn goal | Adds macros, expected weekly pace and estimated time to the healthy BMI range |
 | Stats | Points, consistency, weekly muscle focus, records and history | Adds all-time muscle focus |
 | Health & watch sync | Not included | Health Connect and Apple Health import |
-| Ads | Google AdMob banners in the Today, Trainings, Plans and Stats tabs | No ads |
+| Ads | AdMob placements in Today, Trainings, Plans and Stats, during rest timers, and after workouts | No ads |
 | Backup | Local `.zip` export/restore | Same |
 
 For this prototype, `PremiumRepository` uses a fixed local code list (`FEELSTRONG2026`, `GYMFREAKPRO`,
@@ -92,19 +92,18 @@ with Play Billing plus server-side purchase-token validation, or server-issued, 
 The user should keep one app package; a verified entitlement changes the tier, rather than shipping separate Basic and
 Premium APKs.
 
-Google's demo AdMob app/banner IDs are used by default, so development builds display test ads and earn no revenue.
-Before publishing, configure an AdMob app ID and banner unit ID in Gradle properties (never replace them with real IDs
-in checked-in source):
+All build variants use the configured live AdMob account IDs and may request real ads. The IDs can be overridden with
+Gradle properties for each environment:
 
 ```properties
 ADMOB_APP_ID=ca-app-pub-...~...
 ADMOB_BANNER_ID=ca-app-pub-.../...
 ```
 
-Ad requests wait for the Google User Messaging Platform (UMP) consent flow. Production also needs an AdMob account,
-published UMP privacy/consent messages, a privacy policy, and a Play Console Data safety declaration that reflects
-Google Mobile Ads' data collection. Workout, profile and health records remain on-device; the ad SDK may receive
-advertising/device data. Premium does not initialize AdMob or request ads.
+Ad requests wait for the Google User Messaging Platform (UMP) consent flow. An active AdMob account, published UMP
+privacy/consent messages, a privacy policy, and a Play Console Data safety declaration reflecting Google Mobile Ads'
+data collection are required. Avoid clicking ads during development. Workout, profile and health records remain
+on-device; the ad SDK may receive advertising/device data. Premium does not initialize AdMob or request ads.
 
 See [`docs/FEATURE_SPEC.md`](docs/FEATURE_SPEC.md) for the audit, user journeys, edge cases, data rules, priorities,
 and the P0/P1 roadmap.

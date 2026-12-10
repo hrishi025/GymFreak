@@ -127,6 +127,7 @@ fun SessionScreen(onBack: () -> Unit, onFinished: (Long) -> Unit, openExercise: 
     val settings by vm.settings.collectAsStateWithLifecycle()
     val timer by vm.timer.collectAsStateWithLifecycle()
     val recentIds by vm.recentIds.collectAsStateWithLifecycle()
+    val adsReady by com.gymfreak.app.ads.Ads.ready.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     var menu by remember { mutableStateOf(false) }
     var finishDialog by rememberSaveable { mutableStateOf(false) }
@@ -145,6 +146,9 @@ fun SessionScreen(onBack: () -> Unit, onFinished: (Long) -> Unit, openExercise: 
     val volume = countable.filter { it.completed }.sumOf { (it.weightKg ?: 0.0) * (it.reps ?: 0) }
     val plannedDone = planned.isNotEmpty() && planned.all { block -> block.all { it.completed || it.skipped } }
     val extraMuscles = extras.mapNotNull { it.first().muscleGroup }.distinct()
+    val showRestAd = timer?.isRest == true &&
+        com.gymfreak.app.ui.premium.LocalTier.current == com.gymfreak.app.data.premium.Tier.BASIC &&
+        adsReady
 
     val view = LocalView.current
     DisposableEffect(finished, settings.keepScreenOn) {
@@ -177,7 +181,15 @@ fun SessionScreen(onBack: () -> Unit, onFinished: (Long) -> Unit, openExercise: 
 
     Box(Modifier.fillMaxSize()) {
         LazyColumn(
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = if (timer != null) 220.dp else 40.dp),
+            contentPadding = PaddingValues(
+                start = 16.dp,
+                end = 16.dp,
+                bottom = when {
+                    showRestAd -> 380.dp
+                    timer != null -> 220.dp
+                    else -> 40.dp
+                },
+            ),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             item {
@@ -276,12 +288,19 @@ fun SessionScreen(onBack: () -> Unit, onFinished: (Long) -> Unit, openExercise: 
             exit = slideOutVertically(tween(120)) { it } + fadeOut(tween(90)),
         ) {
             timer?.let {
-                TimerPanel(
-                    it,
-                    onAdjust = vm::adjustTimer,
-                    onPause = vm::togglePause,
-                    onSkip = vm::stopTimer,
-                )
+                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (it.isRest) {
+                        com.gymfreak.app.ui.premium.AdBanner(
+                            Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                        )
+                    }
+                    TimerPanel(
+                        it,
+                        onAdjust = vm::adjustTimer,
+                        onPause = vm::togglePause,
+                        onSkip = vm::stopTimer,
+                    )
+                }
             }
         }
     }

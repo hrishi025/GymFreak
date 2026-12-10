@@ -42,7 +42,7 @@
             </intent-filter>
         </activity>
 
-        <!-- AdMob app ID (Google demo ID for now, set in app/build.gradle.kts). -->
+        <!-- AdMob app ID is configured for every build type through Gradle. -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="${admobAppId}" />

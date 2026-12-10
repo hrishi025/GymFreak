@@ -3,6 +3,8 @@ package com.gymfreak.app.ads
 import android.app.Activity
 import android.content.Context
 import com.google.android.gms.ads.MobileAds
+import com.google.android.gms.ads.RequestConfiguration
+import com.gymfreak.app.BuildConfig
 import com.google.android.ump.ConsentInformation
 import com.google.android.ump.ConsentRequestParameters
 import com.google.android.ump.UserMessagingPlatform
@@ -42,6 +44,10 @@ object Ads {
 
     private fun initialize(context: Context) {
         if (!initialized.compareAndSet(false, true)) return
+        val testDevices = BuildConfig.ADMOB_TEST_DEVICE_IDS.split(',').map { it.trim() }.filter { it.isNotEmpty() }
+        if (testDevices.isNotEmpty()) {
+            MobileAds.setRequestConfiguration(RequestConfiguration.Builder().setTestDeviceIds(testDevices).build())
+        }
         MobileAds.initialize(context) { _ready.value = true }
     }
 

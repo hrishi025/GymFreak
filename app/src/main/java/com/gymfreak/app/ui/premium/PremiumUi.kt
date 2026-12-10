@@ -1,6 +1,7 @@
 package com.gymfreak.app.ui.premium
 
 import android.content.Intent
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -52,9 +54,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.google.android.gms.ads.AdListener
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
+import com.google.android.gms.ads.LoadAdError
 import com.gymfreak.app.AppContainer
 import com.gymfreak.app.BuildConfig
 import com.gymfreak.app.ads.Ads
@@ -169,35 +173,107 @@ fun LockedFeatureCard(title: String, body: String, modifier: Modifier = Modifier
 }
 
 /**
- * Anchored adaptive AdMob banner for Basic users, labelled as an ad with a "Go ad-free" link.
+ * Inline adaptive AdMob banner for Basic users in scrollable content, clearly separated from app UI.
  * Renders nothing for Premium users or until consent + SDK initialization are done.
  */
+private enum class BannerLoadState { LOADING, LOADED, FAILED }
+
 @Composable
 fun AdBanner(modifier: Modifier = Modifier) {
     if (LocalTier.current.isPremium) return
     val ready by Ads.ready.collectAsStateWithLifecycle()
     if (!ready) return
-    val open = LocalOpenPremium.current
-    Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        Row(Modifier.fillMaxWidth().padding(bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text("AD", style = MaterialTheme.typography.labelSmall, color = Brand.TextDim)
-            Spacer(Modifier.weight(1f))
-            Text("Go ad-free ›", style = MaterialTheme.typography.labelSmall, color = Pop.Teal, modifier = Modifier.clickable(onClick = open))
-        }
-        BoxWithConstraints(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))) {
-            val context = LocalContext.current
-            val width = maxWidth.value.toInt()
-            val adView = remember(width) {
-                AdView(context).apply {
-                    adUnitId = BuildConfig.ADMOB_BANNER_ID
-                    setAdSize(AdSize.getLargeAnchoredAdaptiveBannerAdSize(context, width))
-                    loadAd(AdRequest.Builder().build())
+    val openPremium = LocalOpenPremium.current
+    val shape = RoundedCornerShape(12.dp)
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        val context = LocalContext.current
+        val width = (maxWidth - 16.dp).value.toInt().coerceAtLeast(1)
+        var loadState by remember(context, width) { mutableStateOf(BannerLoadState.LOADING) }
+        var errorCode by remember(context, width) { mutableStateOf<Int?>(null) }
+        val retryHandler = remember { android.os.Handler(android.os.Looper.getMainLooper()) }
+        val adView = remember(context, width) {
+            AdView(context).apply {
+                adUnitId = BuildConfig.ADMOB_BANNER_ID
+                setAdSize(AdSize.getInlineAdaptiveBannerAdSize(width, 120))
+                var attempt = 0
+                adListener = object : AdListener() {
+                    override fun onAdLoaded() {
+                        attempt = 0
+                        loadState = BannerLoadState.LOADED
+                        Log.i("GymFreakAds", "Inline banner loaded.")
+                    }
+
+                    override fun onAdFailedToLoad(error: LoadAdError) {
+                        loadState = BannerLoadState.FAILED
+                        errorCode = error.code
+                        Log.w("GymFreakAds", "Inline banner failed (${error.domain}/${error.code}): ${error.message}")
+                        // No fill is common for new ad units; retry a few times, spaced out to avoid AdMob throttling.
+                        if (attempt < BANNER_RETRY_DELAYS_MS.size) {
+                            val delayMs = BANNER_RETRY_DELAYS_MS[attempt++]
+                            retryHandler.postDelayed({ loadAd(AdRequest.Builder().build()) }, delayMs)
+                        }
+                    }
                 }
+                loadAd(AdRequest.Builder().build())
             }
-            DisposableEffect(adView) { onDispose { adView.destroy() } }
-            AndroidView(factory = { adView }, modifier = Modifier.fillMaxWidth())
+        }
+        DisposableEffect(adView) {
+            onDispose {
+                retryHandler.removeCallbacksAndMessages(null)
+                adView.destroy()
+            }
+        }
+        val loaded = loadState == BannerLoadState.LOADED
+        val failed = loadState == BannerLoadState.FAILED
+        // Release builds collapse an unfilled slot; the AdView stays alive so a retry can still fill it.
+        if (failed && !BuildConfig.DEBUG) {
+            AndroidView(factory = { adView }, modifier = Modifier.fillMaxWidth().height(0.dp))
+            return@BoxWithConstraints
+        }
+        Column(
+            Modifier.fillMaxWidth().then(
+                if (loaded) {
+                    Modifier.clip(shape).border(1.dp, Brand.Stroke, shape).padding(horizontal = 8.dp, vertical = 8.dp)
+                } else Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+            ),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Row(Modifier.fillMaxWidth().padding(bottom = if (loaded) 6.dp else 0.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    when (loadState) {
+                        BannerLoadState.LOADING -> "LOADING AD"
+                        BannerLoadState.LOADED -> "ADVERTISEMENT"
+                        BannerLoadState.FAILED -> "AD UNAVAILABLE · ${adErrorLabel(errorCode)}"
+                    },
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Brand.TextDim,
+                )
+                Spacer(Modifier.weight(1f))
+                Text(
+                    "Go ad-free ›",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Pop.Teal,
+                    modifier = Modifier.clickable(onClick = openPremium),
+                )
+            }
+            AndroidView(factory = { adView }, modifier = Modifier.fillMaxWidth().then(if (failed) Modifier.height(0.dp) else Modifier))
         }
     }
+}
+
+private val BANNER_RETRY_DELAYS_MS = longArrayOf(30_000, 60_000, 120_000)
+
+/** Google Mobile Ads load error codes (AdRequest.ERROR_CODE_*). */
+private fun adErrorLabel(code: Int?) = when (code) {
+    AdRequest.ERROR_CODE_INTERNAL_ERROR -> "0 INTERNAL"
+    AdRequest.ERROR_CODE_INVALID_REQUEST -> "1 INVALID REQUEST"
+    AdRequest.ERROR_CODE_NETWORK_ERROR -> "2 NETWORK"
+    AdRequest.ERROR_CODE_NO_FILL -> "3 NO FILL"
+    AdRequest.ERROR_CODE_APP_ID_MISSING -> "8 APP ID MISSING"
+    AdRequest.ERROR_CODE_REQUEST_ID_MISMATCH -> "10 REQUEST ID MISMATCH"
+    AdRequest.ERROR_CODE_INVALID_AD_STRING -> "11 INVALID AD STRING"
+    AdRequest.ERROR_CODE_MEDIATION_NO_FILL -> "9 MEDIATION NO FILL"
+    else -> "CODE ${code ?: "?"}"
 }
 
 // ---------------------------------------------------------------------------------------------
