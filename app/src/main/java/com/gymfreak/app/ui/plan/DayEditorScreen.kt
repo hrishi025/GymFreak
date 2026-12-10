@@ -1,5 +1,6 @@
 package com.gymfreak.app.ui.plan
 
+import com.gymfreak.app.ui.components.AppBottomSheet
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -231,7 +232,7 @@ private fun PlanExerciseSheet(pe: PlanExerciseWithExercise, onSave: (PlanExercis
     var perSide by remember(pe.item.id) { mutableStateOf(pe.item.perSide) }
     var notes by remember(pe.item.id) { mutableStateOf(pe.item.notes) }
 
-    ModalBottomSheet(
+    AppBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         containerColor = MaterialTheme.colorScheme.surfaceContainer,

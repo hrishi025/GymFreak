@@ -1,5 +1,6 @@
 package com.gymfreak.app.ui.session
 
+import com.gymfreak.app.ui.components.AppBottomSheet
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -81,11 +82,9 @@ val pickerMuscles = listOf(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SessionSheet(onDismiss: () -> Unit, content: @Composable () -> Unit) {
-    ModalBottomSheet(
+    AppBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
     ) { content() }
 }
 

@@ -102,8 +102,11 @@ class PlanRepository(private val db: AppDatabase) {
     suspend fun setActive(planId: Long) = dao.setActive(planId)
     suspend fun restartProgram(plan: PlanEntity) = dao.updatePlan(plan.copy(startEpochDay = ProgramCalendar.currentWeekStart()))
 
-    suspend fun createFromTemplate(template: PlanTemplate, name: String) =
-        Seeder.createPlanFromTemplate(db, template, activate = true, name = name)
+    suspend fun createFromTemplate(template: PlanTemplate, name: String, activate: Boolean = true) =
+        Seeder.createPlanFromTemplate(db, template, activate = activate, name = name)
+
+    /** Adds (or removes, when negative) weeks to the program length. */
+    suspend fun extend(plan: PlanEntity, weeks: Int) = dao.updatePlan(plan.copy(totalWeeks = (plan.totalWeeks + weeks).coerceIn(1, 52)))
 
     /** Blank plan: seven rest days the user fills by assigning trainings. */
     suspend fun createBlank(name: String, weeks: Int): Long = db.withTransaction {
@@ -113,12 +116,50 @@ class PlanRepository(private val db: AppDatabase) {
         planId
     }
 
-    /** Copies the weekly schedule; trainings are shared, so the copy keeps pointing at the same workouts. */
-    suspend fun duplicate(plan: PlanEntity, name: String): Long = db.withTransaction {
+    /**
+     * Copies the weekly schedule. With [independent] every training is copied too, so editing the copy never changes
+     * the original plan; otherwise the copy keeps pointing at the same (shared) trainings.
+     */
+    suspend fun duplicate(plan: PlanEntity, name: String, independent: Boolean = false, activate: Boolean = true): Long = db.withTransaction {
         val newId = dao.insertPlan(plan.copy(id = 0, name = name, isActive = false, createdAt = System.currentTimeMillis()))
-        dao.getDays(plan.id).forEach { d -> dao.insertDay(d.day.copy(id = 0, planId = newId)) }
-        dao.setActive(newId)
+        val copies = mutableMapOf<Long, Long>()
+        dao.getDays(plan.id).forEach { d ->
+            val trainingId = d.day.trainingId?.let { id -> if (independent) copies.getOrPut(id) { copyTraining(id, null) ?: id } else id }
+            dao.insertDay(d.day.copy(id = 0, planId = newId, trainingId = trainingId))
+        }
+        if (activate) dao.setActive(newId)
         newId
+    }
+
+    /** Gives one weekday its own copy of its training, so edits there don't affect other days or plans. */
+    suspend fun makeDayUnique(planId: Long, dayOfWeek: Int): Long? = db.withTransaction {
+        val day = dao.dayFor(planId, dayOfWeek) ?: return@withTransaction null
+        val source = day.trainingId ?: return@withTransaction null
+        val copy = copyTraining(source, null) ?: return@withTransaction null
+        dao.updateDay(day.copy(trainingId = copy))
+        copy
+    }
+
+    /** Swaps two weekdays of a plan (training, title, notes and rest flag). */
+    suspend fun swapDays(planId: Long, a: Int, b: Int) = db.withTransaction {
+        if (a == b) return@withTransaction
+        suspend fun row(dow: Int) = dao.dayFor(planId, dow)
+            ?: PlanDayEntity(planId = planId, dayOfWeek = dow, title = REST, isRestDay = true).let { it.copy(id = dao.insertDay(it)) }
+        val x = row(a)
+        val y = row(b)
+        dao.updateDays(
+            listOf(
+                x.copy(title = y.title, notes = y.notes, isRestDay = y.isRestDay, trainingId = y.trainingId),
+                y.copy(title = x.title, notes = x.notes, isRestDay = x.isRestDay, trainingId = x.trainingId),
+            )
+        )
+    }
+
+    private suspend fun copyTraining(id: Long, name: String?): Long? {
+        val source = dao.getTraining(id) ?: return null
+        val newId = dao.insertTraining(source.training.copy(id = 0, name = name ?: source.training.name, createdAt = System.currentTimeMillis()))
+        dao.insertPlanExercises(source.exercises.map { it.item.copy(id = 0, trainingId = newId) })
+        return newId
     }
 
     suspend fun deletePlan(plan: PlanEntity) = db.withTransaction {

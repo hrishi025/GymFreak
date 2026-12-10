@@ -99,7 +99,7 @@ import kotlinx.coroutines.launch
 class ProgramDetailViewModel(private val c: AppContainer, templateId: String) : ViewModel() {
     val template: PlanTemplate? = PlanTemplates.all.firstOrNull { it.id == templateId }
     val exercises = c.exercises.observeAll().map { list -> list.associateBy { it.id } }.stateIn(this, emptyMap())
-    suspend fun use(t: PlanTemplate) = c.plans.createFromTemplate(t, t.name)
+    suspend fun use(t: PlanTemplate, activate: Boolean) = c.plans.createFromTemplate(t, t.name, activate)
 }
 
 /** Full-screen program review reached from the Program Library. */
@@ -112,13 +112,19 @@ fun ProgramDetailScreen(onBack: () -> Unit, onUsed: () -> Unit, openExercise: (S
         androidx.compose.runtime.LaunchedEffect(Unit) { onBack() }
         return
     }
+    var customizing by rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
     ProgramDetailContent(
         template = template,
         exercises = exercises,
         onBack = onBack,
         useLabel = "Use this program",
-        onUse = { scope.launch { vm.use(template); onUsed() } },
+        onUse = { customizing = true },
         openExercise = openExercise,
+    )
+    if (customizing) CustomizeProgramSheet(
+        template,
+        onCreate = { custom, activate -> scope.launch { vm.use(custom, activate); customizing = false; onUsed() } },
+        onDismiss = { customizing = false },
     )
 }
 

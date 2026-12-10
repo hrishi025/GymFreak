@@ -1,5 +1,6 @@
 package com.gymfreak.app.ui.plan
 
+import com.gymfreak.app.ui.components.AppBottomSheet
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -180,7 +181,7 @@ fun PlanScreen(openDay: (Long) -> Unit) {
     }
 
     if (switcher) {
-        ModalBottomSheet(onDismissRequest = { switcher = false }, containerColor = MaterialTheme.colorScheme.surfaceContainer) {
+        AppBottomSheet(onDismissRequest = { switcher = false }, containerColor = MaterialTheme.colorScheme.surfaceContainer) {
             Column(Modifier.navigationBarsPadding().padding(horizontal = 20.dp).padding(bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text("Your plans", style = MaterialTheme.typography.headlineSmall)
                 plans.forEach { p ->

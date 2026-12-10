@@ -177,6 +177,14 @@ fun AppRoot() {
                         openTraining = { nav.navigate(TrainingEditorRoute(it)) },
                         openLibrary = { nav.navigate(LibraryRoute()) },
                         openProgram = { nav.navigate(ProgramDetailRoute(it)) },
+                        openPlanEditor = { nav.navigate(PlanEditorRoute(it)) },
+                    )
+                }
+                composable<PlanEditorRoute> {
+                    com.gymfreak.app.ui.plan.PlanEditorScreen(
+                        onBack = nav::popBackStack,
+                        openTraining = { nav.navigate(TrainingEditorRoute(it)) },
+                        openPlan = { id -> nav.navigate(PlanEditorRoute(id)) { popUpTo<PlanEditorRoute> { inclusive = true } } },
                     )
                 }
                 composable<ProgramDetailRoute> {

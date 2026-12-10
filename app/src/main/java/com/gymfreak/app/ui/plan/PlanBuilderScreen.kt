@@ -1,5 +1,6 @@
 package com.gymfreak.app.ui.plan
 
+import com.gymfreak.app.ui.components.AppBottomSheet
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -101,12 +102,16 @@ private class PlanBuilderViewModel(private val c: AppContainer) : ViewModel() {
     fun activate(id: Long) = viewModelScope.launch { c.plans.setActive(id) }
     fun assign(planId: Long, weekday: Int, trainingId: Long?) = viewModelScope.launch { c.plans.assign(planId, weekday, trainingId) }
     fun createPlan(template: PlanTemplate, name: String) = viewModelScope.launch { c.plans.createFromTemplate(template, name) }
+    fun createBlank(name: String, weeks: Int) = viewModelScope.launch { c.plans.createBlank(name, weeks) }
     fun createTraining(name: String, onCreated: (Long) -> Unit) = viewModelScope.launch {
         onCreated(c.plans.createTraining(name))
     }
     fun duplicateTraining(id: Long) = viewModelScope.launch { c.plans.duplicateTraining(id) }
     fun deleteTraining(training: TrainingEntity) = viewModelScope.launch { c.plans.deleteTraining(training) }
-    fun duplicatePlan(plan: PlanEntity) = viewModelScope.launch { c.plans.duplicate(plan, "${plan.name} (copy)") }
+    fun duplicatePlan(plan: PlanEntity, name: String, independent: Boolean, activate: Boolean, then: (Long) -> Unit) =
+        viewModelScope.launch { then(c.plans.duplicate(plan, name, independent, activate)) }
+    fun createCustom(template: PlanTemplate, activate: Boolean, then: (Long) -> Unit) =
+        viewModelScope.launch { then(c.plans.createFromTemplate(template, template.name, activate)) }
     fun updatePlan(plan: PlanEntity) = viewModelScope.launch { c.plans.updatePlan(plan) }
     fun deletePlan(plan: PlanEntity) = viewModelScope.launch { c.plans.deletePlan(plan) }
 }
@@ -118,7 +123,7 @@ private enum class BuilderDialog { New, Library, Details, DeletePlan }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PlanBuilderScreen(mode: BuilderMode, openTraining: (Long) -> Unit, openLibrary: () -> Unit, openProgram: (String) -> Unit = {}) {
+fun PlanBuilderScreen(mode: BuilderMode, openTraining: (Long) -> Unit, openLibrary: () -> Unit, openProgram: (String) -> Unit = {}, openPlanEditor: (Long) -> Unit = {}) {
     val vm = appViewModel { c, _ -> PlanBuilderViewModel(c) }
     val plans by vm.plans.collectAsStateWithLifecycle()
     val plan by vm.activePlan.collectAsStateWithLifecycle()
@@ -133,6 +138,8 @@ fun PlanBuilderScreen(mode: BuilderMode, openTraining: (Long) -> Unit, openLibra
     var assignWeekday by rememberSaveable { mutableIntStateOf(0) }
     var dialog by rememberSaveable { mutableStateOf<BuilderDialog?>(null) }
     var targetPlanId by rememberSaveable { mutableStateOf<Long?>(null) }
+    var customizing by rememberSaveable { mutableStateOf<String?>(null) }
+    var duplicating by rememberSaveable { mutableStateOf<Long?>(null) }
     var creatingTraining by rememberSaveable { mutableStateOf(false) }
     var deletingTraining by remember { mutableStateOf<TrainingEntity?>(null) }
     var editingTrainingId by rememberSaveable { mutableStateOf<Long?>(null) }
@@ -179,8 +186,8 @@ fun PlanBuilderScreen(mode: BuilderMode, openTraining: (Long) -> Unit, openLibra
                     plan = candidate,
                     trainingDays = daysByPlan[candidate.id].orEmpty().filter { it.trainingId != null && trainingById.containsKey(it.trainingId) }.map { it.dayOfWeek }.toSet(),
                     onActivate = { vm.activate(candidate.id) },
-                    onEdit = { targetPlanId = candidate.id; dialog = BuilderDialog.Details },
-                    onDuplicate = { vm.duplicatePlan(candidate) },
+                    onEdit = { openPlanEditor(candidate.id) },
+                    onDuplicate = { duplicating = candidate.id },
                     onDelete = { targetPlanId = candidate.id; dialog = BuilderDialog.DeletePlan },
                     modifier = inset.fillMaxWidth(),
                 )
@@ -230,13 +237,13 @@ fun PlanBuilderScreen(mode: BuilderMode, openTraining: (Long) -> Unit, openLibra
     when (dialog) {
         BuilderDialog.Library -> ProgramLibrarySheet(
             goal = goal,
-            onUse = { template -> vm.createPlan(template, template.name); dialog = null },
+            onUse = { template -> dialog = null; customizing = template.id },
             onDetails = { id -> dialog = null; openProgram(id) },
             onBlank = { dialog = BuilderDialog.New },
             onDismiss = { dialog = null },
         )
         BuilderDialog.New -> CreatePlanDialog(
-            onCreate = { template, name -> vm.createPlan(template, name); dialog = null },
+            onCreate = { name, weeks -> vm.createBlank(name, weeks); dialog = null },
             onDismiss = { dialog = null },
         )
         BuilderDialog.Details -> targetPlan?.let { current ->
@@ -272,6 +279,20 @@ fun PlanBuilderScreen(mode: BuilderMode, openTraining: (Long) -> Unit, openLibra
             "Delete",
             onConfirm = { vm.deleteTraining(training); deletingTraining = null },
             onDismiss = { deletingTraining = null },
+        )
+    }
+    PlanTemplates.all.firstOrNull { it.id == customizing }?.let { template ->
+        CustomizeProgramSheet(
+            template,
+            onCreate = { custom, activate -> vm.createCustom(custom, activate) { id -> customizing = null; openPlanEditor(id) } },
+            onDismiss = { customizing = null },
+        )
+    }
+    plans.firstOrNull { it.id == duplicating }?.let { plan ->
+        DuplicatePlanDialog(
+            plan,
+            onDuplicate = { name, independent, activate -> vm.duplicatePlan(plan, name, independent, activate) { id -> duplicating = null; openPlanEditor(id) } },
+            onDismiss = { duplicating = null },
         )
     }
     editingTrainingId?.let { id ->
@@ -319,7 +340,7 @@ private fun PlanCard(
     onDelete: () -> Unit,
     modifier: Modifier,
 ) {
-    GlassCard(modifier, border = SolidColor(if (plan.isActive) Brand.Text else Brand.Stroke), contentPadding = 16.dp) {
+    GlassCard(modifier, onClick = onEdit, border = SolidColor(if (plan.isActive) Brand.Text else Brand.Stroke), contentPadding = 16.dp) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
                 Text(plan.name.uppercase(), style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
@@ -426,9 +447,10 @@ private fun TrainingLibraryCard(
     }
 }
 
+/** Pick a saved training (or rest) for one weekday. The list scrolls inside the sheet. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun AssignTrainingSheet(
+internal fun AssignTrainingSheet(
     weekday: Int,
     trainings: List<TrainingWithExercises>,
     selectedId: Long?,
@@ -436,46 +458,46 @@ private fun AssignTrainingSheet(
     onCreate: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-    ) {
-        Column(Modifier.padding(horizontal = 18.dp).navigationBarsPadding().padding(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Assign ${ProgramCalendar.dayName(weekday)}", style = MaterialTheme.typography.headlineSmall)
-            Text("Choose a saved training or keep this as a rest day.", style = MaterialTheme.typography.bodyMedium, color = Brand.TextDim)
-            LazyColumn(Modifier.height(440.dp), contentPadding = PaddingValues(vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                item {
-                    AssignmentOption(
-                        title = "Rest day",
-                        subtitle = "Leave this weekday open",
-                        selected = selectedId == null,
-                        onClick = { onAssign(null) },
-                    )
-                }
+    AppBottomSheet(onDismissRequest = onDismiss) {
+        Column(Modifier.navigationBarsPadding().padding(horizontal = 20.dp).padding(bottom = 16.dp)) {
+            com.gymfreak.app.ui.components.SheetTitle("Assign ${ProgramCalendar.dayName(weekday)}", "Choose a saved training or keep this as a rest day.")
+            LazyColumn(
+                Modifier.weight(1f, fill = false),
+                contentPadding = PaddingValues(vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                item { AssignmentOption(null, "Rest day", "Recovery · leave this weekday open", selectedId == null) { onAssign(null) } }
                 items(trainings, key = { it.training.id }) { training ->
                     AssignmentOption(
-                        title = training.training.name,
-                        subtitle = "${plural(training.exercises.size, "exercise")} · ~${training.estimatedMinutes()} min",
-                        selected = selectedId == training.training.id,
-                        onClick = { onAssign(training.training.id) },
-                    )
+                        training,
+                        training.training.name,
+                        "${plural(training.exercises.size, "exercise")} · ~${training.estimatedMinutes()} min",
+                        selectedId == training.training.id,
+                    ) { onAssign(training.training.id) }
                 }
             }
-            GradientButton("Create a training", onCreate, Modifier.fillMaxWidth(), icon = Icons.Rounded.Add)
+            GlassButton("Create a new training", onCreate, Modifier.fillMaxWidth().padding(top = 8.dp), icon = Icons.Rounded.Add)
         }
     }
 }
 
 @Composable
-private fun AssignmentOption(title: String, subtitle: String, selected: Boolean, onClick: () -> Unit) {
-    GlassCard(Modifier.fillMaxWidth(), onClick = onClick, border = if (selected) Brand.ember else Brand.glassStroke, contentPadding = 12.dp) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            RadioButton(selected, onClick, colors = RadioButtonDefaults.colors(selectedColor = Brand.Ember))
-            Column(Modifier.weight(1f)) {
-                Text(title, style = MaterialTheme.typography.titleSmall)
-                Text(subtitle, style = MaterialTheme.typography.bodySmall, color = Brand.TextDim)
-            }
+private fun AssignmentOption(training: TrainingWithExercises?, title: String, subtitle: String, selected: Boolean, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(20.dp)
+    Row(
+        Modifier.fillMaxWidth().clip(shape).background(if (selected) Pop.Lime else Brand.Glass)
+            .border(if (selected) 0.dp else 1.5.dp, Brand.Stroke, shape).clickable(onClick = onClick).padding(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (training == null) Box(Modifier.size(42.dp).clip(ScallopShape).background(Pop.Lavender), contentAlignment = Alignment.Center) { Glyph("😴", 18.dp, tint = Color.White) }
+        else ScallopThumb(training.sorted.firstOrNull()?.exercise, 42.dp)
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.titleSmall, color = if (selected) Pop.Maroon else Brand.Text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = if (selected) Pop.Maroon.copy(alpha = 0.8f) else Brand.TextDim, maxLines = 1)
+        }
+        if (selected) Box(Modifier.size(24.dp).clip(CircleShape).background(Pop.Maroon), contentAlignment = Alignment.Center) {
+            Text("✓", style = MaterialTheme.typography.labelMedium, color = Pop.Lime)
         }
     }
 }
@@ -488,43 +510,36 @@ private fun EmptyPlanNote(title: String, body: String, modifier: Modifier = Modi
     }
 }
 
+/** Blank week: just a name and a length; trainings are assigned afterwards. */
 @Composable
-private fun CreatePlanDialog(onCreate: (PlanTemplate, String) -> Unit, onDismiss: () -> Unit) {
-    var selectedId by rememberSaveable { mutableStateOf(PlanTemplates.blank.id) }
+private fun CreatePlanDialog(onCreate: (String, Int) -> Unit, onDismiss: () -> Unit) {
     var name by rememberSaveable { mutableStateOf("") }
-    val template = PlanTemplates.all.firstOrNull { it.id == selectedId } ?: PlanTemplates.blank
+    var weeks by rememberSaveable { mutableIntStateOf(6) }
     FormDialog(
-        title = "Create a plan",
-        confirmLabel = "Create plan",
+        title = "Blank plan",
+        subtitle = "Start with seven rest days, then assign your trainings to any weekday.",
+        confirmLabel = "Create",
         confirmEnabled = name.isNotBlank(),
-        onConfirm = { onCreate(template, name.trim()) },
+        onConfirm = { onCreate(name.trim(), weeks) },
         onDismiss = onDismiss,
     ) {
         androidx.compose.material3.OutlinedTextField(
             value = name,
             onValueChange = { name = it.take(40) },
             label = { Text("Plan name") },
-            placeholder = { Text(template.name) },
+            placeholder = { Text("e.g. Summer Cut") },
             singleLine = true,
             colors = glassFieldColors(),
             shape = MaterialTheme.shapes.medium,
             modifier = Modifier.fillMaxWidth(),
         )
-        Text("Start from", style = MaterialTheme.typography.labelLarge)
-        PlanTemplates.all.forEach { item ->
-            Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                RadioButton(item.id == selectedId, { selectedId = item.id }, colors = RadioButtonDefaults.colors(selectedColor = Brand.Ember))
-                Column {
-                    Text(item.name, style = MaterialTheme.typography.titleSmall)
-                    if (item.description.isNotBlank()) Text(item.description, style = MaterialTheme.typography.bodySmall, color = Brand.TextDim)
-                }
-            }
-        }
+        Text("Program length", style = MaterialTheme.typography.labelLarge)
+        com.gymfreak.app.ui.components.Stepper(weeks, { weeks = it }, min = 1, max = 52, label = { plural(it, "week") })
     }
 }
 
 @Composable
-private fun EditPlanDialog(plan: PlanEntity, onSave: (PlanEntity) -> Unit, onDismiss: () -> Unit) {
+internal fun EditPlanDialog(plan: PlanEntity, onSave: (PlanEntity) -> Unit, onDismiss: () -> Unit) {
     var name by rememberSaveable(plan.id) { mutableStateOf(plan.name) }
     var description by rememberSaveable(plan.id) { mutableStateOf(plan.description) }
     var weeks by rememberSaveable(plan.id) { mutableIntStateOf(plan.totalWeeks) }
@@ -536,17 +551,13 @@ private fun EditPlanDialog(plan: PlanEntity, onSave: (PlanEntity) -> Unit, onDis
     ) {
         androidx.compose.material3.OutlinedTextField(name, { name = it.take(40) }, label = { Text("Plan name") }, singleLine = true, colors = glassFieldColors(), shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth())
         androidx.compose.material3.OutlinedTextField(description, { description = it.take(200) }, label = { Text("Description") }, minLines = 2, colors = glassFieldColors(), shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth())
-        Text("Plan length", style = MaterialTheme.typography.labelLarge)
-        androidx.compose.foundation.layout.Row(verticalAlignment = Alignment.CenterVertically) {
-            androidx.compose.material3.TextButton(onClick = { weeks = (weeks - 1).coerceAtLeast(1) }) { Text("−") }
-            Text("$weeks weeks", style = MaterialTheme.typography.titleMedium)
-            androidx.compose.material3.TextButton(onClick = { weeks = (weeks + 1).coerceAtMost(52) }) { Text("+") }
-        }
+        Text("Program length", style = MaterialTheme.typography.labelLarge)
+        com.gymfreak.app.ui.components.Stepper(weeks, { weeks = it }, min = 1, max = 52, label = { plural(it, "week") })
     }
 }
 
 @Composable
-private fun CreateTrainingDialog(onCreate: (String) -> Unit, onDismiss: () -> Unit) {
+internal fun CreateTrainingDialog(onCreate: (String) -> Unit, onDismiss: () -> Unit) {
     var name by rememberSaveable { mutableStateOf("") }
     FormDialog(
         title = "Create training",
@@ -580,7 +591,7 @@ private fun ProgramLibrarySheet(
 ) {
     val recommended = PlanTemplates.forGoal(goal).takeIf { goal != null }.orEmpty()
     val others = PlanTemplates.programs - recommended.toSet()
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = Brand.Night) {
+    AppBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = Brand.Night) {
         LazyColumn(
             Modifier.navigationBarsPadding(),
             contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 24.dp),

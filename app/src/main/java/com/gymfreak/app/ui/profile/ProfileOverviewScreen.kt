@@ -1,5 +1,6 @@
 package com.gymfreak.app.ui.profile
 
+import com.gymfreak.app.ui.components.AppBottomSheet
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -259,7 +260,7 @@ private fun ProfileEditSheet(profile: Profile, onSave: (String, Int?, Sex, Doubl
     var sex by rememberSaveable { mutableStateOf(profile.sex) }
     var goal by rememberSaveable { mutableStateOf(profile.goal) }
     var experience by rememberSaveable { mutableStateOf(profile.experience) }
-    ModalBottomSheet(
+    AppBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         containerColor = MaterialTheme.colorScheme.surfaceContainer,

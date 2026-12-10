@@ -16,6 +16,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable data class TrainingEditorRoute(val trainingId: Long)
 @Serializable data class ProgramDetailRoute(val templateId: String)
+@Serializable data class PlanEditorRoute(val planId: Long)
 @Serializable data class ExerciseDetailRoute(val exerciseId: String)
 @Serializable data class ExerciseEditRoute(val exerciseId: String = "")
 @Serializable data class SessionRoute(val sessionId: Long)

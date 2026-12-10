@@ -1,5 +1,6 @@
 package com.gymfreak.app.ui.progress
 
+import com.gymfreak.app.ui.components.AppBottomSheet
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -218,7 +219,7 @@ fun ProgressScreen(openTrophies: () -> Unit, openHealth: () -> Unit, openSession
     }
 
     if (showGuide) {
-        androidx.compose.material3.ModalBottomSheet(onDismissRequest = { showGuide = false }, containerColor = Brand.Night) {
+        AppBottomSheet(onDismissRequest = { showGuide = false }, containerColor = Brand.Night) {
             PointsGuide(Modifier.navigationBarsPadding().padding(horizontal = 20.dp).padding(bottom = 20.dp))
         }
     }

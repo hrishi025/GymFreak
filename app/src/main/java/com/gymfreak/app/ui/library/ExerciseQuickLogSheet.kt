@@ -1,5 +1,6 @@
 package com.gymfreak.app.ui.library
 
+import com.gymfreak.app.ui.components.AppBottomSheet
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -76,7 +77,7 @@ fun ExerciseQuickLogSheet(
     val durationValid = durationSeconds in 1..21_600
     val canSubmit = !completed || if (timed) durationValid else repsValid
 
-    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = Brand.Night) {
+    AppBottomSheet(onDismissRequest = onDismiss, containerColor = Brand.Night) {
         Column(
             Modifier.fillMaxWidth().navigationBarsPadding().imePadding()
                 .verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 8.dp),
